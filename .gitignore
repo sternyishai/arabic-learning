@@ -1,0 +1,14 @@
+# Secrets
+.env
+*.session
+*.session-journal
+
+# Python
+__pycache__/
+.venv/
+
+# macOS
+.DS_Store
+.messenger_state.json
+recordings/
+.cache/
