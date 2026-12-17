@@ -1,0 +1,13 @@
+{
+  "name": "arabic-learning",
+  "private": true,
+  "workspaces": ["apps/*", "libs/*", "libs/lessons/*"],
+  "scripts": {
+    "dev": "nx dev web",
+    "build": "nx build web",
+    "typecheck": "nx run-many -t typecheck"
+  },
+  "devDependencies": {
+    "nx": "^24.1.1"
+  }
+}

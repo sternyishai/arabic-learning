@@ -1,12 +1,43 @@
 # Arabic Learning
 
-Practice spoken (Palestinian) Arabic vocabulary from your lessons. You record yourself saying a word, and **Instinct** (an AI assistant reached over iMessage) rates your pronunciation. You can practice from a **web page** on your Mac or from a **Telegram bot** on your phone.
+Practice spoken (Palestinian) Arabic vocabulary from your lessons. You record yourself saying a word and check it.
+
+This is an [Nx](https://nx.dev) monorepo with two kinds of apps:
+
+| App | Where it runs | Who rates you |
+|---|---|---|
+| **Website** (`apps/web`, React) | Anywhere, on GitHub Pages | You, or Gemini with your own key |
+| **Local apps** (`apps/local-server`, `apps/telegram-bot`, Python) | Only on this Mac | **Instinct** over iMessage, or Gemini |
+
+## Website (GitHub Pages)
+
+```bash
+npm install          # once
+npm run dev          # http://localhost:5173 while you work on it
+npm run build        # builds apps/web/dist
+```
+
+What it has:
+
+| Tab | What you do there |
+|---|---|
+| **Practice** | See a Hebrew word, click 🎙, say it in Arabic and listen back. Show the answer and rate yourself (*Missed it / Almost / Got it*), or switch **Rate with** to *Gemini 🎧* and paste your own Gemini key: it stays in that browser and goes only to Google. |
+| **Lessons** | The teacher's recordings and the full word list. |
+| **Progress** | Words grouped from *new* to *known*. Saved in the browser, separate from the Mac apps' progress. |
+
+### Publishing
+
+`.github/workflows/deploy-web.yml` builds and publishes the site on every push to `main` that touches the website or a lesson. Once, on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is then at `https://<your-user>.github.io/arabic-learning/`.
+
+## Local apps (Mac only, with Instinct)
+
+You can practice from a **web page** on your Mac or from a **Telegram bot** on your phone, and **Instinct** (an AI assistant reached over iMessage) rates your pronunciation.
 
 ```
 you (browser or Telegram) → this Mac → iMessage → Instinct → score + tip → back to you
 ```
 
-## What you need
+### What you need
 
 - A Mac with the **Messages** app signed in to your Apple ID
 - An Instinct account linked to that Apple ID
@@ -16,7 +47,7 @@ you (browser or Telegram) → this Mac → iMessage → Instinct → score + tip
   - **Full Disk Access** (lets it read Instinct's replies from `~/Library/Messages/chat.db`). Restart VS Code after turning it on.
   - **Microphone** (only for recording in the terminal; the browser asks for its own permission)
 
-## Setup (once)
+### Setup (once)
 
 ```bash
 cp .env.example .env
@@ -33,10 +64,10 @@ Fill in `.env`:
 
 `.env` holds secrets and is never committed to git.
 
-## Option 1: Web page (on this Mac)
+### Option 1: Web page (on this Mac)
 
 ```bash
-python3 app/server.py
+npx nx serve local-server      # or: python3 apps/local-server/server.py
 ```
 
 Then open **http://localhost:8765**. Stop it with `Ctrl+C`.
@@ -48,12 +79,12 @@ Then open **http://localhost:8765**. Stop it with `Ctrl+C`.
 | **Chat with Instinct** | Your iMessage thread with Instinct, updated live. Type to it, click **Explain the rules to Instinct** (do this once first), or start a conversation about family or house. |
 | **Progress** | All words grouped from *new* to *known*. |
 
-## Option 2: Telegram bot (from your phone)
+### Option 2: Telegram bot (from your phone)
 
 1. In Telegram, message **@BotFather** and send `/newbot`. Put the token in `.env` as `TELEGRAM_BOT_TOKEN`.
 2. Start the bot (`caffeinate` keeps the Mac awake):
    ```bash
-   caffeinate -i python3 telegram_bot/bot.py
+   npx nx serve telegram-bot   # or: caffeinate -i python3 apps/telegram-bot/bot.py
    ```
 3. Message your bot `/start`. It replies with your Telegram id. Put it in `.env` as `TELEGRAM_ALLOWED_USER_ID`, then stop the bot (`Ctrl+C`) and start it again.
 
@@ -71,7 +102,7 @@ The bot only works while this Mac is on, awake and signed in to Messages.
 
 You can run the web page and the bot at the same time. They share the same words and progress.
 
-## How scoring works: choose who rates
+### How scoring works: choose who rates
 
 On the Practice tab, use the **Rate with** switch. In Telegram, send `/grader gemini`, `/grader instinct` or `/grader both`.
 
@@ -88,19 +119,33 @@ Each grader is told the target word (Arabic script, Latin, Hebrew letters and me
 ## Project layout
 
 ```
-assets/lesson1/          the teacher's files (Word lists, recordings, slides)
-lessons/lesson1/
-  words.json             the lesson's words (singular, plural, Arabic script, Latin)
-  progress.json          your scores (created when you practice)
-app/                     web page (server.py + index.html)
-telegram_bot/bot.py      Telegram bot
-messenger/imessage.py    sends to / reads from Instinct over iMessage
-practice.py              shared practice logic (also a terminal version: python3 practice.py --help)
-recordings/              your own recordings (not in git)
+apps/
+  web/                     React website for GitHub Pages (no Instinct)
+  local-server/            Mac web page with Instinct (server.py + index.html)
+  telegram-bot/            Telegram bot with Instinct
+libs/
+  lesson-types/            the shape every lesson has (TypeScript)
+  lessons/lesson1/         one lesson = one module:
+    words.json               the words (singular, plural, Arabic script, Latin)
+    teacher/                 the teacher's recordings (.opus)
+    audio/                   the same recordings as .m4a for the website
+    progress.json            your scores from the Mac apps
+    index.ts                 what the website imports
+  python/arabic_core/      shared Python: practice.py, graders.py, imessage.py
+recordings/                your own recordings from the Mac apps (not in git)
+```
+
+Useful Nx commands:
+
+```bash
+npx nx show projects         # every project
+npx nx graph                 # how they depend on each other
+npx nx run-many -t check     # compile-check the Python projects
+npx nx stats arabic-core     # your progress, in the terminal
 ```
 
 ## Notes
 
 - In `words.json`, the Hebrew-letter forms come from the teacher's files. The **Arabic script and Latin spellings were added by Claude, so check them with your teacher.**
 - To protect your Apple account, the app sends at most 1 message every 5 seconds and 100 a day, and only to Instinct.
-- Adding a new lesson: put the files in `assets/lesson2/` (the recordings show up in the Lessons tab right away). Practice currently uses lesson 1 only. Ask Claude Code to create `lessons/lesson2/words.json` from the Word file and add a lesson picker.
+- Adding a new lesson: copy `libs/lessons/lesson1` to `libs/lessons/lesson2`, change its `words.json`, recordings and `package.json` name, add `"@arabic/lesson2": "*"` to `apps/web/package.json`, list it in `apps/web/src/lessons.ts`, and run `npm install`. The website shows a lesson picker once there are two. The Mac apps still use lesson 1 only.

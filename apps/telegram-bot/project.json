@@ -1,0 +1,19 @@
+{
+  "name": "telegram-bot",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/telegram-bot",
+  "tags": ["lang:python", "needs:mac"],
+  "implicitDependencies": ["arabic-core"],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": { "command": "caffeinate -i python3 apps/telegram-bot/bot.py" }
+    },
+    "check": {
+      "executor": "nx:run-commands",
+      "options": { "command": "python3 -m py_compile apps/telegram-bot/bot.py" }
+    }
+  }
+}

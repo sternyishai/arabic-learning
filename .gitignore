@@ -12,3 +12,8 @@ __pycache__/
 .messenger_state.json
 recordings/
 .cache/
+
+# Node / Nx
+node_modules/
+dist/
+.nx/
