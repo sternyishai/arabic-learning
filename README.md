@@ -11,6 +11,8 @@ This is an [Nx](https://nx.dev) monorepo with two kinds of apps:
 
 ## Website (GitHub Pages)
 
+Live: [production](https://sternyishai.github.io/arabic-learning/) · [staging](https://sternyishai.github.io/arabic-learning/staging/) (latest `main`). The repo's **Environments** list (sidebar of the GitHub repo page) also links to each one's current deployment.
+
 ```bash
 nvm use              # Node 26.13 from .nvmrc (semantic-release needs it)
 npm install          # once
@@ -33,8 +35,8 @@ What it has:
 
 | Environment | URL | Updated |
 |---|---|---|
-| Staging | `https://<your-user>.github.io/arabic-learning/staging/` | On every push to `main`, if everything passed |
-| Production | `https://<your-user>.github.io/arabic-learning/` | By hand: **Actions → Deploy to production → Run workflow**. In **Use workflow from**, pick `main` for the latest release, or a release tag (e.g. `v1.1.0`) to roll back to it. |
+| Staging | https://sternyishai.github.io/arabic-learning/staging/ | On every push to `main`, if everything passed |
+| Production | https://sternyishai.github.io/arabic-learning/ | By hand: **Actions → Deploy to production → Run workflow**. In **Use workflow from**, pick `main` for the latest release, or a release tag (e.g. `v1.1.0`) to roll back to it. |
 
 Staging and production share one origin, so they share the browser's saved progress and settings.
 
