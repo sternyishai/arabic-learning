@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+import { LESSONS } from "./lessons";
+
+// Every word clip on disk, as libs/lessons/<lesson id>/audio/words/<name>.mp3
+const clipFiles = Object.keys(import.meta.glob("../../../libs/lessons/*/audio/words/*.mp3"));
+
+describe.each(LESSONS.map((l) => [l.id, l] as const))("lesson %s", (_, lesson) => {
+  it("has unique word ids", () => {
+    const ids = lesson.words.map((w) => w.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("puts every word in one of its topics", () => {
+    const topics = new Set(lesson.topics.map((t) => t.id));
+    for (const w of lesson.words) expect(topics, w.id).toContain(w.topic);
+  });
+
+  it("has Hebrew letters, Arabic and Latin for every form", () => {
+    for (const w of lesson.words) {
+      for (const form of [w.singular, w.plural]) {
+        if (!form) continue;
+        expect(form.hebrew_letters, w.id).toBeTruthy();
+        expect(form.arabic, w.id).toBeTruthy();
+        expect(form.latin, w.id).toBeTruthy();
+      }
+    }
+  });
+
+  it("has a teacher clip for every singular and plural form", () => {
+    const missing = lesson.words.flatMap((w) => [
+      ...(w.singular.audio ? [] : [w.id]),
+      ...(w.plural && !w.plural.audio ? [`${w.id}-pl`] : []),
+    ]);
+    expect(missing).toEqual([]);
+  });
+
+  it("has no clip that matches no word (typo in a file name)", () => {
+    const names = new Set(lesson.words.flatMap((w) => [w.id, ...(w.plural ? [`${w.id}-pl`] : [])]));
+    const orphans = clipFiles
+      .filter((f) => f.includes(`/libs/lessons/${lesson.id}/`))
+      .map((f) => f.split("/").pop()!.replace(/\.mp3$/, ""))
+      .filter((n) => !names.has(n));
+    expect(orphans).toEqual([]);
+  });
+});

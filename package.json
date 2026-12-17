@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "nx dev web",
     "build": "nx build web",
-    "typecheck": "nx run-many -t typecheck"
+    "typecheck": "nx run-many -t typecheck",
+    "test": "nx run-many -t test"
   },
   "devDependencies": {
     "nx": "^24.1.1"

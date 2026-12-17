@@ -15,6 +15,7 @@ This is an [Nx](https://nx.dev) monorepo with two kinds of apps:
 npm install          # once
 npm run dev          # http://localhost:5173 while you work on it
 npm run build        # builds apps/web/dist
+npm test             # unit tests (vitest), also run by CI
 ```
 
 What it has:
@@ -27,7 +28,7 @@ What it has:
 
 ### Publishing
 
-`.github/workflows/deploy-web.yml` builds and publishes the site on every push to `main` that touches the website or a lesson. Once, on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is then at `https://<your-user>.github.io/arabic-learning/`.
+`.github/workflows/ci.yml` runs the typecheck, unit tests and build on every push and pull request. On a push to `main` it then publishes the site, but only if everything passed. Tests live next to the code as `*.test.ts` in `apps/web/src`. Once, on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is then at `https://<your-user>.github.io/arabic-learning/`.
 
 ## Local apps (Mac only, with Instinct)
 

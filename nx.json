@@ -12,6 +12,7 @@
       "outputs": ["{projectRoot}/dist"],
       "cache": true
     },
-    "typecheck": { "cache": true }
+    "typecheck": { "cache": true },
+    "test": { "cache": true }
   }
 }
