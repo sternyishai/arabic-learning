@@ -26,5 +26,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/sternyishai/arabic-learning.git"
+  },
+  "engines": {
+    "node": ">=26.13"
   }
 }

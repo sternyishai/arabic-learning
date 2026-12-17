@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version-file: .nvmrc # semantic-release needs Node >= 26.13
           cache: npm
       - run: npm ci
       # typecheck + vitest + vite build for the web app, py_compile for the Python lib
@@ -53,7 +53,7 @@ jobs:
           fetch-depth: 0 # semantic-release needs every commit and tag
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version-file: .nvmrc # semantic-release needs Node >= 26.13
           cache: npm
       - run: npm ci
         env:

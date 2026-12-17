@@ -12,6 +12,7 @@ This is an [Nx](https://nx.dev) monorepo with two kinds of apps:
 ## Website (GitHub Pages)
 
 ```bash
+nvm use              # Node 26.13 from .nvmrc (semantic-release needs it)
 npm install          # once
 npm run dev          # http://localhost:5173 while you work on it
 npm run build        # builds apps/web/dist
