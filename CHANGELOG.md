@@ -1,3 +1,9 @@
+## [1.2.1](https://github.com/sternyishai/arabic-learning/compare/v1.2.0...v1.2.1) (2026-12-17)
+
+### Bug Fixes
+
+* **nx:** format JSON structure for better readability ([63e24d9](https://github.com/sternyishai/arabic-learning/commit/63e24d9ffa18320fca2119202dce2cacabe41067))
+
 # [1.2.0](https://github.com/sternyishai/arabic-learning/compare/v1.1.0...v1.2.0) (2026-12-17)
 
 ### Features
