@@ -25,9 +25,11 @@ What it has:
 
 | Tab | What you do there |
 |---|---|
-| **Practice** | See a Hebrew word, click 🎙, say it in Arabic and listen back. Show the answer and rate yourself (*Missed it / Almost / Got it*), or, when running locally with `npm run dev`, switch **Rate with** to *Gemini 🎧* and paste your own Gemini key: it stays in that browser and goes only to Google. The GitHub Pages site does not show Gemini for now (`GEMINI_ENABLED` in `apps/web/src/gemini.ts`). |
+| **Practice** | See a Hebrew word, click 🎙, say it in Arabic and listen back. Show the answer and rate yourself (*Missed it / Almost / Got it*), or, when running locally with `npm run dev`, switch **Rate with** to *Gemini 🎧* and paste your own Gemini key: it stays in that browser and goes only to Google. The GitHub Pages site does not show Gemini for now (`GEMINI_ENABLED` in `apps/web/src/features/practice/gemini.ts`). |
 | **Lessons** | The teacher's recordings and the full word list. |
 | **Progress** | Words grouped from *new* to *known*. Saved in the browser, separate from the Mac apps' progress. |
+
+Each page has its own link, so a reload or a shared link opens the same place: `#/lesson1/practice`, `#/lesson1/words`, `#/lesson1/progress`. Practice also keeps its filters in the link, e.g. `#/lesson1/practice?topic=family&form=plural`. All routes are listed in `apps/web/src/app/router.tsx` (React Router, hash mode, because GitHub Pages can't serve a path like `/lesson1/practice` on reload).
 
 ### Publishing
 
@@ -147,6 +149,10 @@ Each grader is told the target word (Arabic script, Latin, Hebrew letters and me
 ```
 apps/
   web/                     React website for GitHub Pages (no Instinct)
+    src/app/                 router (every URL) and the header layout
+    src/lessons/             lesson catalog and the /:lessonId route that loads one
+    src/features/            one folder per page: practice/, words/, progress/
+    src/shared/              used by several pages: i18n, saved progress, Seg
   local-server/            Mac web page with Instinct (server.py + index.html)
   telegram-bot/            Telegram bot with Instinct
 libs/
@@ -156,7 +162,8 @@ libs/
     teacher/                 the teacher's recordings (.opus)
     audio/                   the same recordings as .m4a for the website
     progress.json            your scores from the Mac apps
-    index.ts                 what the website imports
+    meta.ts                  id, number and title: what the lesson picker needs
+    index.ts                 the full lesson, loaded only when it is opened
   python/arabic_core/      shared Python: practice.py, graders.py, imessage.py
 recordings/                your own recordings from the Mac apps (not in git)
 ```
@@ -174,4 +181,4 @@ npx nx stats arabic-core     # your progress, in the terminal
 
 - In `words.json`, the Hebrew-letter forms come from the teacher's files. The **Arabic script and Latin spellings were added by Claude, so check them with your teacher.**
 - To protect your Apple account, the app sends at most 1 message every 5 seconds and 100 a day, and only to Instinct.
-- Adding a new lesson: copy `libs/lessons/lesson1` to `libs/lessons/lesson2`, change its `words.json`, recordings and `package.json` name, add `"@arabic/lesson2": "*"` to `apps/web/package.json`, list it in `apps/web/src/lessons.ts`, and run `npm install`. The website shows a lesson picker once there are two. The Mac apps still use lesson 1 only.
+- Adding a new lesson: copy `libs/lessons/lesson1` to `libs/lessons/lesson2`, change its `words.json`, recordings, `meta.ts` and `package.json` name, add `"@arabic/lesson2": "*"` to `apps/web/package.json`, list it in `apps/web/src/lessons/catalog.ts`, and run `npm install`. Each lesson is a separate download, fetched when it is opened. The website shows a lesson picker once there are two. The Mac apps still use lesson 1 only.

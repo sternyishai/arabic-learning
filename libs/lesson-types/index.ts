@@ -35,11 +35,15 @@ export interface Recording {
   url: string;
 }
 
-export interface Lesson {
-  /** Stable id, also used as the key for saved progress */
+/** The part of a lesson the site lists before loading it (libs/lessons/lessonN/meta.ts) */
+export interface LessonMeta {
+  /** Stable id, also used in the URL and as the key for saved progress */
   id: string;
   number: number;
   title: Localized;
+}
+
+export interface Lesson extends LessonMeta {
   dialect: string;
   topics: Topic[];
   words: Word[];

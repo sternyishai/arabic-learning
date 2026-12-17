@@ -28,6 +28,7 @@ const en = {
   th_hebrew: "Hebrew", th_singular: "Singular", th_plural: "Plural", th_arabic: "Arabic", th_latin: "Latin",
   teacher_recordings: "Teacher recordings", words: "Words",
   check_note: "Arabic script and Latin spellings were added by Claude: check them with your teacher.",
+  go_home: "Back to practice",
 };
 
 const he: Partial<typeof en> = {
@@ -56,6 +57,7 @@ const he: Partial<typeof en> = {
   th_hebrew: "עברית", th_singular: "יחיד", th_plural: "רבים", th_arabic: "ערבית", th_latin: "תעתיק לטיני",
   teacher_recordings: "הקלטות של המורה", words: "מילים",
   check_note: "הכתב הערבי והתעתיק הלטיני נוספו על ידי Claude: כדאי לבדוק אותם עם המורה.",
+  go_home: "חזרה לתרגול",
 };
 
 export type Key = keyof typeof en;

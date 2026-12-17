@@ -1,5 +1,5 @@
-import type { Lesson } from "@arabic/lesson-types";
-import { useLang } from "../i18n";
+import { useLang } from "../../shared/i18n";
+import { useLesson } from "../../lessons/LessonLayout";
 
 /** Plays a word clip on click; one shared player so clips never overlap */
 const player = new Audio();
@@ -10,7 +10,8 @@ function PlayBtn({ src }: { src?: string }) {
   );
 }
 
-export function LessonsTab({ lesson }: { lesson: Lesson }) {
+export function WordsPage() {
+  const { lesson } = useLesson();
   const { t, loc } = useLang();
   return (
     <section>

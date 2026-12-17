@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useLang } from "../i18n";
-import { DEFAULT_MODEL, saveGeminiSettings, type GeminiSettings } from "../gemini";
+import { useLang } from "../../shared/i18n";
+import { DEFAULT_MODEL, saveGeminiSettings, type GeminiSettings } from "./gemini";
 
 export function GeminiKeyPanel({ settings, onSave }: { settings: GeminiSettings; onSave: (s: GeminiSettings) => void }) {
   const { t } = useLang();

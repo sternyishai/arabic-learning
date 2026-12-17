@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
-import type { Lesson, Word } from "@arabic/lesson-types";
-import { useLang } from "../i18n";
-import { pickWord, progressKey, recordScore, type Progress } from "../progress";
-import { RECORDING_ENABLED, useRecorder } from "../recorder";
-import { GEMINI_ENABLED, loadGeminiSettings, rateWithGemini, type GeminiRating } from "../gemini";
-import { Seg } from "./Seg";
+import { useSearchParams } from "react-router";
+import type { Word } from "@arabic/lesson-types";
+import { useLang } from "../../shared/i18n";
+import { pickWord, progressKey, recordScore } from "../../shared/progress";
+import { Seg } from "../../shared/Seg";
+import { useLesson } from "../../lessons/LessonLayout";
+import { RECORDING_ENABLED, useRecorder } from "./recorder";
+import { GEMINI_ENABLED, loadGeminiSettings, rateWithGemini, type GeminiRating } from "./gemini";
 import { GeminiKeyPanel } from "./GeminiKeyPanel";
 
 type Grader = "self" | "gemini";
@@ -12,12 +14,23 @@ type Grader = "self" | "gemini";
 /** Self-rating buttons map to scores on the same 1-10 scale Gemini uses */
 const SELF_SCORES = { miss: 3, almost: 7, got: 9 } as const;
 
-export function PracticeTab({ lesson, progress, setProgress }: {
-  lesson: Lesson; progress: Progress; setProgress: (p: Progress) => void;
-}) {
+export function PracticePage() {
+  const { lesson, progress, setProgress } = useLesson();
   const { t, loc } = useLang();
-  const [topic, setTopic] = useState("");
-  const [plural, setPlural] = useState(false);
+
+  // Topic and form live in the URL (?topic=family&form=plural) instead of useState, so a link
+  // or a reload opens the same practice. Reading them works like useState; "setting" them
+  // navigates to the new URL, which re-renders this page with the new values.
+  const [params, setParams] = useSearchParams();
+  const topic = lesson.topics.some((tp) => tp.id === params.get("topic")) ? params.get("topic")! : "";
+  const plural = params.get("form") === "plural";
+  const setParam = (key: string, value: string | null) =>
+    setParams((p) => {
+      if (value) p.set(key, value); else p.delete(key);
+      return p;
+    }, { replace: true }); // replace: don't add a Back-button step for every filter click
+  const setTopic = (v: string) => setParam("topic", v || null);
+  const setPlural = (pl: boolean) => setParam("form", pl ? "plural" : null);
   const [grader, setGraderState] = useState<Grader>(() => (GEMINI_ENABLED && localStorage.getItem("grader") === "gemini" ? "gemini" : "self"));
   const [gemini, setGemini] = useState(loadGeminiSettings);
   const [editingKey, setEditingKey] = useState(false);

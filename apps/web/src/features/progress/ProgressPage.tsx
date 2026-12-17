@@ -1,12 +1,12 @@
-import type { Lesson, Word } from "@arabic/lesson-types";
-import { useLang } from "../i18n";
-import { clearProgress, type Progress } from "../progress";
+import type { Word } from "@arabic/lesson-types";
+import { useLang } from "../../shared/i18n";
+import { clearProgress } from "../../shared/progress";
+import { useLesson } from "../../lessons/LessonLayout";
 
 const COLORS = ["#d9d2c7", "#e8c27a", "#c9d97a", "#7fbf9f", "#1f6f5c"];
 
-export function ProgressTab({ lesson, progress, setProgress }: {
-  lesson: Lesson; progress: Progress; setProgress: (p: Progress) => void;
-}) {
+export function ProgressPage() {
+  const { lesson, progress, setProgress } = useLesson();
   const { t } = useLang();
   const names = t("boxes").split("|");
   const boxes: Word[][] = names.map(() => []);

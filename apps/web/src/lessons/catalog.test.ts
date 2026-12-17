@@ -1,10 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { LESSONS } from "./lessons";
+import { LESSONS } from "./catalog";
 
 // Every word clip on disk, as libs/lessons/<lesson id>/audio/words/<name>.mp3
-const clipFiles = Object.keys(import.meta.glob("../../../libs/lessons/*/audio/words/*.mp3"));
+const clipFiles = Object.keys(import.meta.glob("../../../../libs/lessons/*/audio/words/*.mp3"));
 
-describe.each(LESSONS.map((l) => [l.id, l] as const))("lesson %s", (_, lesson) => {
+// The catalog loads lessons lazily; the tests load all of them up front.
+const loaded = await Promise.all(LESSONS.map(async (entry) => [entry.id, entry, await entry.load()] as const));
+
+describe.each(loaded)("lesson %s", (_, entry, lesson) => {
+  it("matches its catalog entry (meta.ts)", () => {
+    expect({ id: lesson.id, number: lesson.number, title: lesson.title })
+      .toEqual({ id: entry.id, number: entry.number, title: entry.title });
+  });
+
   it("has unique word ids", () => {
     const ids = lesson.words.map((w) => w.id);
     expect(new Set(ids).size).toBe(ids.length);

@@ -1,5 +1,6 @@
 import type { Lesson, Word } from "@arabic/lesson-types";
 import data from "./words.json";
+import meta from "./meta";
 
 // Short clips of the teacher saying each word: audio/words/<word id>.mp3 for the
 // singular, <word id>-pl.mp3 for the plural.
@@ -13,9 +14,7 @@ const words = (data.words as Word[]).map((w) => ({
 }));
 
 const lesson: Lesson = {
-  id: "lesson1",
-  number: 1,
-  title: { en: "Lesson 1 · Family and house", he: "שיעור 1 · משפחה ובית" },
+  ...meta,
   dialect: data.dialect,
   topics: [
     { id: "family", en: "Family", he: "משפחה" },
