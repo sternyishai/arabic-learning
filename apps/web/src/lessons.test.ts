@@ -26,6 +26,11 @@ describe.each(LESSONS.map((l) => [l.id, l] as const))("lesson %s", (_, lesson) =
     }
   });
 
+  it("has a Hebrew plural to show for every plural form", () => {
+    const missing = lesson.words.filter((w) => w.plural && !w.plural.hebrew).map((w) => w.id);
+    expect(missing).toEqual([]);
+  });
+
   it("has a teacher clip for every singular and plural form", () => {
     const missing = lesson.words.flatMap((w) => [
       ...(w.singular.audio ? [] : [w.id]),

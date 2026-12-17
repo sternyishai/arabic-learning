@@ -37,6 +37,7 @@
     "latin": "akh"
    },
    "plural": {
+    "hebrew": "אחים",
     "hebrew_letters": "אִחְ'וֶה",
     "arabic": "إخوة",
     "latin": "ikhwe"
@@ -53,6 +54,7 @@
     "latin": "ukht"
    },
    "plural": {
+    "hebrew": "אחיות",
     "hebrew_letters": "חַ'וַאת",
     "arabic": "خوات",
     "latin": "khawat"
@@ -69,6 +71,7 @@
     "latin": "ibn"
    },
    "plural": {
+    "hebrew": "בנים",
     "hebrew_letters": "אַבְּנַאא'",
     "arabic": "أبناء",
     "latin": "abna'"
@@ -85,6 +88,7 @@
     "latin": "binet"
    },
    "plural": {
+    "hebrew": "בנות / ילדות",
     "hebrew_letters": "בַּנַאת",
     "arabic": "بنات",
     "latin": "banat"
@@ -101,6 +105,7 @@
     "latin": "walad"
    },
    "plural": {
+    "hebrew": "ילדים",
     "hebrew_letters": "אַוְלַאד",
     "arabic": "أولاد",
     "latin": "awlad"
@@ -117,6 +122,7 @@
     "latin": "tifel"
    },
    "plural": {
+    "hebrew": "תינוקות",
     "hebrew_letters": "אַטְפַאל",
     "arabic": "أطفال",
     "latin": "atfal"
@@ -133,6 +139,7 @@
     "latin": "hafid"
    },
    "plural": {
+    "hebrew": "נכדים",
     "hebrew_letters": "אַחְ'פַאד",
     "arabic": "أحفاد",
     "latin": "ahfad"
@@ -209,6 +216,7 @@
     "latin": "mitjawez"
    },
    "plural": {
+    "hebrew": "נשואים",
     "hebrew_letters": "מִתְגַ'וְזִין",
     "arabic": "متجوزين",
     "latin": "mitjawzin"
@@ -225,6 +233,7 @@
     "latin": "'azabi"
    },
    "plural": {
+    "hebrew": "רווקים",
     "hebrew_letters": "עַזַאבִּיִין",
     "arabic": "عزابيين",
     "latin": "'azabiyyin"
@@ -313,6 +322,7 @@
     "latin": "'ele"
    },
    "plural": {
+    "hebrew": "משפחות",
     "hebrew_letters": "עִיַאל",
     "arabic": "عيال",
     "latin": "'iyal"
@@ -329,6 +339,7 @@
     "latin": "hamule"
    },
    "plural": {
+    "hebrew": "חמולות",
     "hebrew_letters": "חַמַאֶיל",
     "arabic": "حمايل",
     "latin": "hamayel"
@@ -357,6 +368,7 @@
     "latin": "shabb"
    },
    "plural": {
+    "hebrew": "בחורים",
     "hebrew_letters": "שַׁבַּאבּ",
     "arabic": "شباب",
     "latin": "shabab"
@@ -373,6 +385,7 @@
     "latin": "sabaya"
    },
    "plural": {
+    "hebrew": "בחורות",
     "hebrew_letters": "צַבַּיַאת",
     "arabic": "صبيات",
     "latin": "sabayat"
@@ -389,6 +402,7 @@
     "latin": "dar"
    },
    "plural": {
+    "hebrew": "בתים",
     "hebrew_letters": "דוּר",
     "arabic": "دور",
     "latin": "dur"
@@ -405,6 +419,7 @@
     "latin": "beit"
    },
    "plural": {
+    "hebrew": "בתים",
     "hebrew_letters": "בֻּיוּת",
     "arabic": "بيوت",
     "latin": "byut"
@@ -421,6 +436,7 @@
     "latin": "bab"
    },
    "plural": {
+    "hebrew": "דלתות",
     "hebrew_letters": "אַבּוַאבּ",
     "arabic": "أبواب",
     "latin": "abwab"
@@ -437,6 +453,7 @@
     "latin": "shubbak"
    },
    "plural": {
+    "hebrew": "חלונות",
     "hebrew_letters": "שַׁבַּאבִּיכּ",
     "arabic": "شبابيك",
     "latin": "shababik"
@@ -453,6 +470,7 @@
     "latin": "heit"
    },
    "plural": {
+    "hebrew": "קירות",
     "hebrew_letters": "חִיטַאן",
     "arabic": "حيطان",
     "latin": "hitan"
@@ -469,6 +487,7 @@
     "latin": "tabek"
    },
    "plural": {
+    "hebrew": "קומות",
     "hebrew_letters": "טַוַאבֶּק",
     "arabic": "طوابق",
     "latin": "tawabek"
@@ -533,6 +552,7 @@
     "latin": "kursi"
    },
    "plural": {
+    "hebrew": "כסאות",
     "hebrew_letters": "כַּרַאסִי",
     "arabic": "كراسي",
     "latin": "karasi"
@@ -549,6 +569,7 @@
     "latin": "tawle"
    },
    "plural": {
+    "hebrew": "שולחנות",
     "hebrew_letters": "טַאוּלַאת",
     "arabic": "طاولات",
     "latin": "tawlat"
@@ -565,6 +586,7 @@
     "latin": "khazane"
    },
    "plural": {
+    "hebrew": "ארונות",
     "hebrew_letters": "חַ'זַאֶ'ין",
     "arabic": "خزاين",
     "latin": "khazayen"
@@ -605,6 +627,7 @@
     "latin": "ghurfe"
    },
    "plural": {
+    "hebrew": "חדרים",
     "hebrew_letters": "עֻ'רַף",
     "arabic": "غرف",
     "latin": "ghuraf"
@@ -621,6 +644,7 @@
     "latin": "takht"
    },
    "plural": {
+    "hebrew": "מיטות",
     "hebrew_letters": "תְח'וּת",
     "arabic": "تخوت",
     "latin": "tkhut"
@@ -666,13 +690,14 @@
   {
    "id": "house-21",
    "topic": "house",
-   "hebrew": "אורחים",
+   "hebrew": "אורח",
    "singular": {
     "hebrew_letters": "דֶיף",
     "arabic": "ضيف",
     "latin": "deif"
    },
    "plural": {
+    "hebrew": "אורחים",
     "hebrew_letters": "דְיוּף",
     "arabic": "ضيوف",
     "latin": "dyuf"

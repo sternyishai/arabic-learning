@@ -126,7 +126,7 @@ def cmd_drill(n: int, lesson: dict, topic: str | None, count: int, plural: bool,
     for i, w in enumerate(pick_words(words, progress, count), 1):
         form = w["plural"] if plural else w["singular"]
         label = "plural of " if plural else ""
-        print(f"\n[{i}/{count}] How do you say: {label}{w['hebrew']} ?")
+        print(f"\n[{i}/{count}] How do you say{' (plural)' if plural else ''}: {form.get('hebrew') or w['hebrew']} ?")
         choice = input("  Enter = record from memory, s = show answer first, q = quit: ").strip().lower()
         if choice == "q":
             break

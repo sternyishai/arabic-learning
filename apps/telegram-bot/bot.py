@@ -87,8 +87,8 @@ def cmd_word(chat_id: int, args: list[str], plural: bool) -> None:
         progress = {k[:-3]: v for k, v in progress.items() if k.endswith("-pl")}
     word = practice.pick_words(words, progress, 1)[0]
     current[chat_id] = {"word": word, "plural": plural}
-    label = "the plural of " if plural else ""
-    say(chat_id, f"How do you say {label}« {word['hebrew']} » ?\n\nSend a voice note 🎙  (/answer to peek)")
+    shown = (plural and word["plural"].get("hebrew")) or word["hebrew"]
+    say(chat_id, f"How do you say{' (plural)' if plural else ''} « {shown} » ?\n\nSend a voice note 🎙  (/answer to peek)")
 
 
 def handle_voice(chat_id: int, msg: dict) -> None:

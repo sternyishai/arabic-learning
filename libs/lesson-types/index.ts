@@ -6,6 +6,8 @@ export interface Localized {
 }
 
 export interface WordForm {
+  /** The Hebrew meaning of this form, when it differs from Word.hebrew (plurals: "בנות" for "בת") */
+  hebrew?: string;
   /** The word written in Hebrew letters, as the teacher writes it */
   hebrew_letters: string;
   arabic: string;

@@ -85,7 +85,7 @@ export function PracticeTab({ lesson, progress, setProgress }: {
       <div className="card">
         <div className="prompt">
           <div className="label">{t(plural ? "how_say_plural" : "how_say")}</div>
-          <div className="hebrew">{word?.hebrew ?? "…"}</div>
+          <div className="hebrew">{(plural && word?.plural?.hebrew) || word?.hebrew || "…"}</div>
         </div>
 
         <div className="answer">

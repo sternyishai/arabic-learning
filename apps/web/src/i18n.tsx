@@ -7,7 +7,7 @@ const en = {
   nav_practice: "Practice", nav_lessons: "Lessons", nav_progress: "Progress",
   all: "All", singular: "Singular", plural: "Plural",
   rate_self: "Myself", rate_title: "Who rates your recording",
-  how_say: "How do you say", how_say_plural: "How do you say the plural of",
+  how_say: "How do you say", how_say_plural: "How do you say (plural)",
   record: "Record",
   hint_idle: "Tap to record, tap again to stop (stops by itself after 4s)",
   hint_recording: "Recording… tap to stop",
