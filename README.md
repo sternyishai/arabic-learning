@@ -30,6 +30,19 @@ What it has:
 
 `.github/workflows/ci.yml` runs the typecheck, unit tests and build on every push and pull request. On a push to `main` it then publishes the site, but only if everything passed. Tests live next to the code as `*.test.ts` in `apps/web/src`. Once, on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is then at `https://<your-user>.github.io/arabic-learning/`.
 
+### Commits and releases
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `type(optional scope): message`. A git hook (husky + commitlint) rejects any other message.
+
+| Type | Release on main |
+|---|---|
+| `fix:`, `perf:` | patch: 1.0.0 → 1.0.1 |
+| `feat:` | minor: 1.0.0 → 1.1.0 |
+| `feat!:` or a `BREAKING CHANGE:` footer | major: 1.0.0 → 2.0.0 |
+| `chore:`, `docs:`, `refactor:`, `test:`, `ci:`, `build:`, `style:` | none |
+
+After the tests pass on a push to `main`, CI runs semantic-release (`.releaserc.json`). It tags `vX.Y.Z`, creates a GitHub Release with the notes, and commits the new version and `CHANGELOG.md` back as `chore(release): X.Y.Z`. Don't edit the version by hand.
+
 ## Local apps (Mac only, with Instinct)
 
 You can practice from a **web page** on your Mac or from a **Telegram bot** on your phone, and **Instinct** (an AI assistant reached over iMessage) rates your pronunciation.

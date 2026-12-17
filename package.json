@@ -1,14 +1,30 @@
 {
   "name": "arabic-learning",
+  "version": "1.0.0",
   "private": true,
-  "workspaces": ["apps/*", "libs/*", "libs/lessons/*"],
+  "workspaces": [
+    "apps/*",
+    "libs/*",
+    "libs/lessons/*"
+  ],
   "scripts": {
     "dev": "nx dev web",
     "build": "nx build web",
     "typecheck": "nx run-many -t typecheck",
-    "test": "nx run-many -t test"
+    "test": "nx run-many -t test",
+    "prepare": "husky"
   },
   "devDependencies": {
-    "nx": "^24.1.1"
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@semantic-release/changelog": "^8.0.0",
+    "@semantic-release/git": "^12.0.0",
+    "husky": "^9.1.7",
+    "nx": "^24.1.1",
+    "semantic-release": "^26.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sternyishai/arabic-learning.git"
   }
 }

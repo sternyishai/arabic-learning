@@ -1,7 +1,11 @@
 name: CI
 
 # Every push and pull request: typecheck, unit tests, build.
-# Pushes to main also deploy the web app to GitHub Pages, but only when the tests pass.
+# Pushes to main, only when the tests pass, also:
+#   - release: semantic-release reads the commit messages since the last tag and, if any is
+#     feat / fix / perf / breaking, bumps the version, tags vX.Y.Z, updates CHANGELOG.md and
+#     package.json (committed back as "chore(release): X.Y.Z [skip ci]") and creates a GitHub Release
+#   - deploy: the web app to GitHub Pages
 on:
   push:
   pull_request:
@@ -31,6 +35,33 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/dist
+
+  release:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the tag, the release commit and the GitHub Release
+      issues: write # comment on issues fixed by a release
+      pull-requests: write # comment on PRs included in a release
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # semantic-release needs every commit and tag
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+        env:
+          HUSKY: "0" # no git hooks in CI: the release commit's body is the changelog
+      - run: npx semantic-release
+        env:
+          HUSKY: "0"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   deploy:
     needs: test
