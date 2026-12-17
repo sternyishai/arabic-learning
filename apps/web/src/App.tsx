@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { useLang, type Key } from "./i18n";
+import { useHashTab } from "./hashTab";
 import { LESSONS } from "./lessons";
 import { loadProgress, saveProgress, type Progress } from "./progress";
 import { Seg } from "./components/Seg";
@@ -8,6 +9,7 @@ import { LessonsTab } from "./components/LessonsTab";
 import { ProgressTab } from "./components/ProgressTab";
 
 type Tab = "practice" | "lessons" | "progress";
+const TAB_IDS: readonly Tab[] = ["practice", "lessons", "progress"];
 const TABS: { id: Tab; label: Key }[] = [
   { id: "practice", label: "nav_practice" },
   { id: "lessons", label: "nav_lessons" },
@@ -16,7 +18,7 @@ const TABS: { id: Tab; label: Key }[] = [
 
 export function App() {
   const { lang, setLang, t, loc } = useLang();
-  const [tab, setTab] = useState<Tab>("practice");
+  const [tab, setTab] = useHashTab(TAB_IDS, "practice");
   const [lessonId, setLessonId] = useState(() => {
     const saved = localStorage.getItem("lesson");
     return LESSONS.some((l) => l.id === saved) ? saved! : LESSONS[0].id;
