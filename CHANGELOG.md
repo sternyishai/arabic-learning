@@ -1,3 +1,13 @@
+# [1.1.0](https://github.com/sternyishai/arabic-learning/compare/v1.0.0...v1.1.0) (2026-12-17)
+
+### Bug Fixes
+
+* **web:** space out the word chips on the progress tab ([61fd9d7](https://github.com/sternyishai/arabic-learning/commit/61fd9d767b5bf7c72cdfac71ead90d4b5ea673d1))
+
+### Features
+
+* **web:** keep the open tab in the URL hash ([fec73a8](https://github.com/sternyishai/arabic-learning/commit/fec73a8440104664ce829ea0f9506a28e67580c1))
+
 # 1.0.0 (2026-12-17)
 
 ### Features
