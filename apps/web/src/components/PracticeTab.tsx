@@ -3,9 +3,13 @@ import type { Lesson, Word } from "@arabic/lesson-types";
 import { useLang } from "../i18n";
 import { pickWord, progressKey, recordScore, type Progress } from "../progress";
 import { useRecorder } from "../recorder";
+import { GEMINI_ENABLED, loadGeminiSettings, rateWithGemini, type GeminiRating } from "../gemini";
 import { Seg } from "./Seg";
+import { GeminiKeyPanel } from "./GeminiKeyPanel";
 
-/** Self-rating buttons map to scores on a 1-10 scale (8+ moves a word up, under 6 sends it back) */
+type Grader = "self" | "gemini";
+
+/** Self-rating buttons map to scores on the same 1-10 scale Gemini uses */
 const SELF_SCORES = { miss: 3, almost: 7, got: 9 } as const;
 
 export function PracticeTab({ lesson, progress, setProgress }: {
@@ -14,16 +18,24 @@ export function PracticeTab({ lesson, progress, setProgress }: {
   const { t, loc } = useLang();
   const [topic, setTopic] = useState("");
   const [plural, setPlural] = useState(false);
+  const [grader, setGraderState] = useState<Grader>(() => (GEMINI_ENABLED && localStorage.getItem("grader") === "gemini" ? "gemini" : "self"));
+  const [gemini, setGemini] = useState(loadGeminiSettings);
+  const [editingKey, setEditingKey] = useState(false);
   const [word, setWord] = useState<Word | null>(null);
   const [answerShown, setAnswerShown] = useState(false);
   const [rated, setRated] = useState<number | null>(null);
+  const [rating, setRating] = useState<GeminiRating | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const rec = useRecorder();
+
+  const setGrader = (g: Grader) => { localStorage.setItem("grader", g); setGraderState(g); };
 
   const words = lesson.words.filter((w) => (!topic || w.topic === topic) && (!plural || w.plural));
 
   const next = (skip?: string) => {
     rec.reset();
-    setAnswerShown(false); setRated(null);
+    setAnswerShown(false); setRated(null); setRating(null); setError(""); setBusy(false);
     setWord(pickWord(words, progress, plural, skip));
   };
 
@@ -36,7 +48,21 @@ export function PracticeTab({ lesson, progress, setProgress }: {
     setRated(score);
   };
 
+  const askGemini = async () => {
+    if (!word || !rec.blob) return;
+    setBusy(true); setError(""); setRating(null);
+    try {
+      const r = await rateWithGemini(gemini, word, plural, lesson.dialect, rec.blob);
+      setRating(r); setAnswerShown(true); save(r.score);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const form = word ? (plural ? word.plural : word.singular) : null;
+  const needsKey = grader === "gemini" && (!gemini.key || editingKey);
   const hint = rec.recording ? "hint_recording" : rec.blob ? "hint_done" : "hint_idle";
 
   return (
@@ -46,7 +72,15 @@ export function PracticeTab({ lesson, progress, setProgress }: {
           options={[{ value: "", label: t("all") }, ...lesson.topics.map((tp) => ({ value: tp.id, label: loc(tp) }))]} />
         <Seg value={plural ? "1" : "0"} onChange={(v) => setPlural(v === "1")}
           options={[{ value: "0", label: t("singular") }, { value: "1", label: t("plural") }]} />
+        {GEMINI_ENABLED && (
+          <Seg value={grader} onChange={setGrader} title={t("rate_title")}
+            options={[{ value: "self", label: t("rate_self") }, { value: "gemini", label: "Gemini 🎧" }]} />
+        )}
       </div>
+
+      {needsKey && (
+        <GeminiKeyPanel settings={gemini} onSave={(s) => { setGemini(s); setEditingKey(false); }} />
+      )}
 
       <div className="card">
         <div className="prompt">
@@ -77,12 +111,28 @@ export function PracticeTab({ lesson, progress, setProgress }: {
 
         <div className="actions">
           <button className="btn" onClick={() => setAnswerShown(true)} disabled={answerShown}>{t("show_answer")}</button>
+          {grader === "gemini" && (
+            <button className="btn primary" id="send" onClick={askGemini} disabled={!rec.blob || busy || !gemini.key || rating != null}>
+              {t("get_rating")}
+            </button>
+          )}
           <button className="btn" onClick={() => next(word?.id)}>{t("next_word")}</button>
         </div>
 
-        {rec.error && <div className="error">{t("mic_error") + rec.error}</div>}
+        {busy && <div className="status"><span className="spinner" />{t("gemini_waiting")}</div>}
+        {(error || rec.error) && <div className="error">{error || t("mic_error") + rec.error}</div>}
 
-        {answerShown && word && (
+        {rating && (
+          <div className="result">
+            <div className={`score ${rating.score >= 8 ? "good" : rating.score >= 6 ? "mid" : "bad"}`}>{rating.score}/10</div>
+            <div className="bubble" dir="auto">
+              {t("gemini_heard")}: {rating.heard} {rating.correct_word ? "" : t("gemini_wrong_word")}
+              {"\n"}✓ {rating.good}{"\n"}→ {rating.fix}
+            </div>
+          </div>
+        )}
+
+        {grader === "self" && answerShown && word && (
           <div className="self-rate">
             {rated == null ? (
               <>
@@ -102,6 +152,12 @@ export function PracticeTab({ lesson, progress, setProgress }: {
           </div>
         )}
       </div>
+
+      {grader === "gemini" && gemini.key && !editingKey && (
+        <div className="footer-tools">
+          <button className="link-btn" onClick={() => setEditingKey(true)}>{t("gemini_change_key")}</button>
+        </div>
+      )}
     </section>
   );
 }

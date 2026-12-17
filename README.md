@@ -6,7 +6,7 @@ This is an [Nx](https://nx.dev) monorepo with two kinds of apps:
 
 | App | Where it runs | Who rates you |
 |---|---|---|
-| **Website** (`apps/web`, React) | Anywhere, on GitHub Pages | You |
+| **Website** (`apps/web`, React) | Anywhere, on GitHub Pages | You (Gemini too, but only when run locally with `npm run dev`) |
 | **Local apps** (`apps/local-server`, `apps/telegram-bot`, Python) | Only on this Mac | **Instinct** over iMessage, or Gemini |
 
 ## Website (GitHub Pages)
@@ -22,7 +22,7 @@ What it has:
 
 | Tab | What you do there |
 |---|---|
-| **Practice** | See a Hebrew word, click 🎙, say it in Arabic and listen back. Show the answer (the teacher's clip plays) and rate yourself (*Missed it / Almost / Got it*). |
+| **Practice** | See a Hebrew word, click 🎙, say it in Arabic and listen back. Show the answer and rate yourself (*Missed it / Almost / Got it*), or, when running locally with `npm run dev`, switch **Rate with** to *Gemini 🎧* and paste your own Gemini key: it stays in that browser and goes only to Google. The GitHub Pages site does not show Gemini for now (`GEMINI_ENABLED` in `apps/web/src/gemini.ts`). |
 | **Lessons** | The teacher's recordings and the full word list. |
 | **Progress** | Words grouped from *new* to *known*. Saved in the browser, separate from the Mac apps' progress. |
 
