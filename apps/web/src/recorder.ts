@@ -2,6 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const MAX_SECONDS = 4;
 
+/**
+ * Recording yourself is offered only when the app runs locally (`npm run dev`).
+ * The GitHub Pages build leaves the microphone out for now.
+ */
+export const RECORDING_ENABLED = import.meta.env.DEV;
+
 export interface Recorder {
   recording: boolean;
   blob: Blob | null;

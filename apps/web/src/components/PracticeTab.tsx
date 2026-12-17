@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { Lesson, Word } from "@arabic/lesson-types";
 import { useLang } from "../i18n";
 import { pickWord, progressKey, recordScore, type Progress } from "../progress";
-import { useRecorder } from "../recorder";
+import { RECORDING_ENABLED, useRecorder } from "../recorder";
 import { GEMINI_ENABLED, loadGeminiSettings, rateWithGemini, type GeminiRating } from "../gemini";
 import { Seg } from "./Seg";
 import { GeminiKeyPanel } from "./GeminiKeyPanel";
@@ -116,13 +116,15 @@ export function PracticeTab({ lesson, progress, setProgress }: {
           )}
         </div>
 
-        <div className="rec-wrap">
-          <button className={`rec ${rec.recording ? "live" : ""}`} title={t("record")} onClick={rec.toggle}>
-            {rec.recording ? "■" : "🎙"}
-          </button>
-          <div className="rec-hint">{t(hint)}</div>
-          {rec.url && <audio controls src={rec.url} />}
-        </div>
+        {RECORDING_ENABLED && (
+          <div className="rec-wrap">
+            <button className={`rec ${rec.recording ? "live" : ""}`} title={t("record")} onClick={rec.toggle}>
+              {rec.recording ? "■" : "🎙"}
+            </button>
+            <div className="rec-hint">{t(hint)}</div>
+            {rec.url && <audio controls src={rec.url} />}
+          </div>
+        )}
 
         <div className="actions">
           <button className="btn" onClick={() => setAnswerShown(true)} disabled={answerShown}>{t("show_answer")}</button>
