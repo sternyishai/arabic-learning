@@ -34,7 +34,7 @@ What it has:
 | Environment | URL | Updated |
 |---|---|---|
 | Staging | `https://<your-user>.github.io/arabic-learning/staging/` | On every push to `main`, if everything passed |
-| Production | `https://<your-user>.github.io/arabic-learning/` | By hand: **Actions → Deploy to production → Run workflow**. Leave the version empty for the latest release, or give an older tag (e.g. `v1.0.0`) to roll back. |
+| Production | `https://<your-user>.github.io/arabic-learning/` | By hand: **Actions → Deploy to production → Run workflow**. In **Use workflow from**, pick `main` for the latest release, or a release tag (e.g. `v1.1.0`) to roll back to it. |
 
 Staging and production share one origin, so they share the browser's saved progress and settings.
 

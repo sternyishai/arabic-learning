@@ -3,14 +3,12 @@ name: Deploy to production
 # Manual only: Actions -> Deploy to production -> Run workflow.
 # Tests and builds a release tag and publishes it at the root of the GitHub Pages site,
 # https://<user>.github.io/arabic-learning/ (staging, at /staging/, is left alone).
-# Leave the version empty for the latest release; give an older tag (e.g. v1.0.0) to roll back.
+# Pick the version in the "Use workflow from" dropdown:
+#   - main: the latest release
+#   - a tag (e.g. v1.1.0): that release, to roll back. Only tags made after this workflow
+#     existed are listed as runnable (v1.0.0 is not; it is still what main deploys today).
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: "Release tag to deploy, e.g. v1.0.0 (leave empty for the latest release)"
-        required: false
-        default: ""
 
 permissions:
   contents: read
@@ -33,9 +31,13 @@ jobs:
       - name: Pick the version
         id: version
         run: |
-          version="${{ inputs.version }}"
-          if [ -z "$version" ]; then
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            version="$GITHUB_REF_NAME"
+          elif [ "$GITHUB_REF_NAME" = main ]; then
             version=$(git tag --list 'v*' --sort=-v:refname | head -n 1)
+          else
+            echo "Pick main (latest release) or a release tag, not the branch '$GITHUB_REF_NAME'" >&2
+            exit 1
           fi
           if [ -z "$version" ] || ! git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
             echo "No release tag '$version'" >&2
