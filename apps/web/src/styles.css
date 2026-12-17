@@ -77,9 +77,10 @@
 
   .box { margin-bottom: 18px; }
   .box h3 { font-size: 14px; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
-  .chip .h { color: var(--muted); direction: rtl; margin-inline-start: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: baseline; gap: 8px; background: var(--card); border: 1px solid var(--line);
+          border-radius: 999px; padding: 5px 14px; font-size: 14px; line-height: 1.4; }
+  .chip .h { color: var(--muted); }
   .grader-block { margin-bottom: 16px; }
   .grader-name { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
   .rec-item { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }

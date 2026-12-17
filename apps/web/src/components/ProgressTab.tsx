@@ -29,7 +29,7 @@ export function ProgressTab({ lesson, progress, setProgress }: {
           <h3>{names[i]} · {b.length}</h3>
           <div className="chips">
             {b.map((w) => (
-              <span className="chip" key={w.id}><bdi>{w.singular.latin}</bdi><span className="h">{w.hebrew}</span></span>
+              <span className="chip" key={w.id}><bdi>{w.singular.latin}</bdi><bdi className="h" dir="rtl">{w.hebrew}</bdi></span>
             ))}
           </div>
         </div>
