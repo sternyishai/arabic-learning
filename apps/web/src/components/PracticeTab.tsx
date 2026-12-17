@@ -33,14 +33,26 @@ export function PracticeTab({ lesson, progress, setProgress }: {
 
   const words = lesson.words.filter((w) => (!topic || w.topic === topic) && (!plural || w.plural));
 
-  const next = (skip?: string) => {
+  /** Clear the attempt on screen (recording, answer, rating) */
+  const resetAttempt = () => {
     rec.reset();
     setAnswerShown(false); setRated(null); setRating(null); setError(""); setBusy(false);
+  };
+
+  const next = (skip?: string) => {
+    resetAttempt();
     setWord(pickWord(words, progress, plural, skip));
   };
 
-  // new word whenever the filters change
-  useEffect(() => next(word?.id), [topic, plural]);
+  // new word whenever the topic changes
+  useEffect(() => next(word?.id), [topic]);
+
+  // Singular <-> plural keeps the same word and only switches its form
+  const switchForm = (pl: boolean) => {
+    if (pl === plural || (pl && !word?.plural)) return;
+    resetAttempt();
+    setPlural(pl);
+  };
 
   const save = (score: number) => {
     if (!word) return;
@@ -70,8 +82,11 @@ export function PracticeTab({ lesson, progress, setProgress }: {
       <div className="controls">
         <Seg value={topic} onChange={setTopic}
           options={[{ value: "", label: t("all") }, ...lesson.topics.map((tp) => ({ value: tp.id, label: loc(tp) }))]} />
-        <Seg value={plural ? "1" : "0"} onChange={(v) => setPlural(v === "1")}
-          options={[{ value: "0", label: t("singular") }, { value: "1", label: t("plural") }]} />
+        <Seg value={plural ? "1" : "0"} onChange={(v) => switchForm(v === "1")}
+          options={[
+            { value: "0", label: t("singular") },
+            { value: "1", label: t("plural"), disabled: !!word && !word.plural },
+          ]} />
         {GEMINI_ENABLED && (
           <Seg value={grader} onChange={setGrader} title={t("rate_title")}
             options={[{ value: "self", label: t("rate_self") }, { value: "gemini", label: "Gemini 🎧" }]} />
