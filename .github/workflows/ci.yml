@@ -5,7 +5,8 @@ name: CI
 #   - release: semantic-release reads the commit messages since the last tag and, if any is
 #     feat / fix / perf / breaking, bumps the version, tags vX.Y.Z, updates CHANGELOG.md and
 #     package.json (committed back as "chore(release): X.Y.Z [skip ci]") and creates a GitHub Release
-#   - deploy: the web app to GitHub Pages
+#   - staging: the web app to https://<user>.github.io/arabic-learning/staging/
+# Production is deployed by hand: see deploy-prod.yml.
 on:
   push:
   pull_request:
@@ -32,9 +33,11 @@ jobs:
       # typecheck + vitest + vite build for the web app, py_compile for the Python lib
       - run: npx nx run-many -t typecheck test build check
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
+          name: web
           path: apps/web/dist
+          include-hidden-files: true
 
   release:
     needs: test
@@ -63,19 +66,24 @@ jobs:
           HUSKY: "0"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  deploy:
+  staging:
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
+      contents: write # push to the gh-pages branch
     concurrency:
-      group: pages
+      group: gh-pages # one write to gh-pages at a time, production included
       cancel-in-progress: false
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      name: staging
+      url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/staging/
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: web
+          path: dist
+      - run: bash .github/scripts/publish-pages.sh dist staging "Deploy ${GITHUB_SHA::7} to staging"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -29,7 +29,16 @@ What it has:
 
 ### Publishing
 
-`.github/workflows/ci.yml` runs the typecheck, unit tests and build on every push and pull request. On a push to `main` it then publishes the site, but only if everything passed. Tests live next to the code as `*.test.ts` in `apps/web/src`. Once, on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is then at `https://<your-user>.github.io/arabic-learning/`.
+`.github/workflows/ci.yml` runs the typecheck, unit tests and build on every push and pull request. Tests live next to the code as `*.test.ts` in `apps/web/src`. Both environments are served from the `gh-pages` branch:
+
+| Environment | URL | Updated |
+|---|---|---|
+| Staging | `https://<your-user>.github.io/arabic-learning/staging/` | On every push to `main`, if everything passed |
+| Production | `https://<your-user>.github.io/arabic-learning/` | By hand: **Actions → Deploy to production → Run workflow**. Leave the version empty for the latest release, or give an older tag (e.g. `v1.0.0`) to roll back. |
+
+Staging and production share one origin, so they share the browser's saved progress and settings.
+
+Once, on GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `gh-pages`, folder `/ (root)`.
 
 ### Commits and releases
 

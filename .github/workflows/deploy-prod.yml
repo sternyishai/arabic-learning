@@ -1,0 +1,59 @@
+name: Deploy to production
+
+# Manual only: Actions -> Deploy to production -> Run workflow.
+# Tests and builds a release tag and publishes it at the root of the GitHub Pages site,
+# https://<user>.github.io/arabic-learning/ (staging, at /staging/, is left alone).
+# Leave the version empty for the latest release; give an older tag (e.g. v1.0.0) to roll back.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag to deploy, e.g. v1.0.0 (leave empty for the latest release)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push to the gh-pages branch
+    concurrency:
+      group: gh-pages # one write to gh-pages at a time, staging included
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # every tag, to find the latest release
+      - name: Pick the version
+        id: version
+        run: |
+          version="${{ inputs.version }}"
+          if [ -z "$version" ]; then
+            version=$(git tag --list 'v*' --sort=-v:refname | head -n 1)
+          fi
+          if [ -z "$version" ] || ! git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
+            echo "No release tag '$version'" >&2
+            exit 1
+          fi
+          echo "Deploying $version"
+          echo "tag=$version" >> "$GITHUB_OUTPUT"
+      - run: git checkout -q "${{ steps.version.outputs.tag }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+        env:
+          HUSKY: "0"
+      - run: npx nx run-many -t typecheck test build check
+      # the script comes from the branch the workflow runs on, so old tags without it still deploy
+      - run: git show "${{ github.sha }}:.github/scripts/publish-pages.sh" > "$RUNNER_TEMP/publish-pages.sh"
+      - run: bash "$RUNNER_TEMP/publish-pages.sh" apps/web/dist production "Deploy ${{ steps.version.outputs.tag }} to production"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
