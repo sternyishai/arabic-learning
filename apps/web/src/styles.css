@@ -133,12 +133,6 @@
   .btn.almost { border-color: #f0dcae; color: var(--warn); }
   .btn.got { border-color: #b9dccd; color: var(--accent); }
   .saved { color: var(--accent); font-size: 14px; margin-top: 10px; }
-  .key-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-               padding: 16px 18px; margin-bottom: 18px; font-size: 14px; }
-  .key-panel p { margin: 0 0 10px; color: var(--muted); }
-  .key-panel .row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .key-panel input { flex: 1; min-width: 180px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line);
-                     font: inherit; background: #fff; }
   .link-btn { border: 0; background: none; color: var(--muted); text-decoration: underline; font: inherit;
               font-size: 13px; cursor: pointer; padding: 4px; }
   .footer-tools { text-align: center; margin-top: 26px; }
