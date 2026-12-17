@@ -1,3 +1,9 @@
+# [1.2.0](https://github.com/sternyishai/arabic-learning/compare/v1.1.0...v1.2.0) (2026-12-17)
+
+### Features
+
+* **web:** route with React Router and load each lesson on demand ([99ccf38](https://github.com/sternyishai/arabic-learning/commit/99ccf38b29ad83d849d82b52b2cf140e2b79d106))
+
 # [1.1.0](https://github.com/sternyishai/arabic-learning/compare/v1.0.0...v1.1.0) (2026-12-17)
 
 ### Bug Fixes
