@@ -1,3 +1,10 @@
+# [1.5.0](https://github.com/sternyishai/arabic-learning/compare/v1.4.0...v1.5.0) (2026-12-20)
+
+### Features
+
+* **lessons:** add new audio files for bed-related vocabulary ([b2c8033](https://github.com/sternyishai/arabic-learning/commit/b2c8033db4ffbc1b5527ab901aa7b8582f0e9e13))
+* **lessons:** remove outdated audio files for bed-related vocabulary ([684649b](https://github.com/sternyishai/arabic-learning/commit/684649bb7845effcc1df230566b0c54356420132))
+
 # [1.4.0](https://github.com/sternyishai/arabic-learning/compare/v1.3.0...v1.4.0) (2026-12-20)
 
 ### Features
