@@ -1,3 +1,11 @@
+## [1.7.1](https://github.com/sternyishai/arabic-learning/compare/v1.7.0...v1.7.1) (2026-12-20)
+
+### Bug Fixes
+
+* **words:** keep the shuffle button still when original order appears ([bf5b21e](https://github.com/sternyishai/arabic-learning/commit/bf5b21ecbac5260e0f3b103dfa6d4c55a52b60fc))
+* **words:** put the shuffle button at the edge of the toolbar ([4cec94c](https://github.com/sternyishai/arabic-learning/commit/4cec94c81391af0b8f2fa46b8e4f7f3a948076b5))
+* **words:** shuffle away from the order on screen and recent orders ([c0b6b67](https://github.com/sternyishai/arabic-learning/commit/c0b6b67cefe4c30f7d46e09b85f163047f371f44)), closes [#4](https://github.com/sternyishai/arabic-learning/issues/4)
+
 # [1.7.0](https://github.com/sternyishai/arabic-learning/compare/v1.6.0...v1.7.0) (2026-12-20)
 
 ### Features
