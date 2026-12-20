@@ -1,3 +1,9 @@
+# [1.6.0](https://github.com/sternyishai/arabic-learning/compare/v1.5.0...v1.6.0) (2026-12-20)
+
+### Features
+
+* **practice:** update word filtering and plural handling in practice page ([88b017f](https://github.com/sternyishai/arabic-learning/commit/88b017fd4bc3de3e7d21a2255e28225d9313f21a))
+
 # [1.5.0](https://github.com/sternyishai/arabic-learning/compare/v1.4.0...v1.5.0) (2026-12-20)
 
 ### Features
