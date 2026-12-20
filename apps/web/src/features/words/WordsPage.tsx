@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Word, WordForm } from "@arabic/lesson-types";
 import { useLang } from "../../shared/i18n";
 import { useLesson } from "../../lessons/LessonLayout";
+import { freshShuffle } from "../../shared/shuffle";
 
 /** Plays a word clip on click; one shared player so clips never overlap */
 const player = new Audio();
@@ -23,29 +24,32 @@ function Spellings({ form }: { form: WordForm | null }) {
   ))}</>;
 }
 
-/** Fisher–Yates shuffle into a new array */
-function shuffled<T>(items: T[]): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
+/** How many past orders a new shuffle stays away from */
+const HISTORY = 5;
 
 /** One topic's table, with its own shuffle buttons */
 function TopicWords({ title, words }: { title: string; words: Word[] }) {
   const { t } = useLang();
   /** null = lesson order; otherwise the shuffled order */
   const [order, setOrder] = useState<Word[] | null>(null);
+  /** the last few orders shown, newest first */
+  const [history, setHistory] = useState<Word[][]>([]);
   const rows = order ?? words;
+  const shuffle = () => {
+    // stay away from what is on screen, the lesson order and recent shuffles
+    const next = freshShuffle(rows, (w) => w.id, [words, ...history]);
+    setHistory([rows, ...history].slice(0, HISTORY));
+    setOrder(next);
+  };
   return (
     <div>
       <div className="topic-head">
         <div className="section-title">{t("words")} · {title}</div>
         <div className="words-tools">
-          <button className="btn" onClick={() => setOrder(shuffled(words))}>🔀 {t("shuffle_words")}</button>
-          {order && <button className="btn" onClick={() => setOrder(null)}>{t("original_order")}</button>}
+          {/* always laid out, only hidden, so showing it never moves the shuffle button,
+              which stays last, at the edge */}
+          <button className={"btn" + (order ? "" : " is-hidden")} disabled={!order} aria-hidden={!order} onClick={() => setOrder(null)}>{t("original_order")}</button>
+          <button className="btn" onClick={shuffle}>🔀 {t("shuffle_words")}</button>
         </div>
       </div>
       <div className="card">

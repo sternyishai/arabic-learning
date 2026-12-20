@@ -111,6 +111,7 @@
   .topic-head .section-title { margin: 0; }
   .words-tools { display: flex; gap: 8px; flex-wrap: wrap; }
   .words-tools .btn { padding: 6px 12px; font-size: 14px; }
+  .words-tools .btn.is-hidden { visibility: hidden; }
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table.words { width: 100%; border-collapse: collapse; font-size: 15px; }
   table.words th { text-align: start; color: var(--muted); font-weight: 600; font-size: 13px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
