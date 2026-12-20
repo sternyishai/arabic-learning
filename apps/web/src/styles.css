@@ -89,7 +89,10 @@
   .rec-item .t { flex: 1; min-width: 200px; direction: rtl; text-align: right; font-weight: 550; }
   .rec-item audio { margin: 0; flex: 2; min-width: 260px; }
   .section-title { font-size: 15px; margin: 26px 0 10px; color: var(--muted); font-weight: 600; }
-  .words-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 26px; }
+  .topic-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 26px 0 10px; }
+  .topic-head .section-title { margin: 0; }
+  .words-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  .words-tools .btn { padding: 6px 12px; font-size: 14px; }
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table.words { width: 100%; border-collapse: collapse; font-size: 15px; }
   table.words th { text-align: start; color: var(--muted); font-weight: 600; font-size: 13px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
