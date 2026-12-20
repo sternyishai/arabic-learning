@@ -63,7 +63,8 @@ export function pickWord(
   const candidates = unseen.length ? unseen : notSkipped.length ? notSkipped : words;
   if (!candidates.length) return null;
   const rank = (w: Word) => {
-    const p = progress[progressKey(w.id, plural)];
+    // in plural mode a word with no plural is practiced in singular, so read that progress
+    const p = progress[progressKey(w.id, plural && !!w.plural)];
     return [p?.box ?? 0, p?.attempts ?? 0] as const;
   };
   const sorted = candidates

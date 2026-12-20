@@ -46,7 +46,10 @@ export function PracticePage() {
 
   const setGrader = (g: Grader) => { localStorage.setItem("grader", g); setGraderState(g); };
 
-  const words = lesson.words.filter((w) => (!topic || w.topic === topic) && (!plural || w.plural));
+  // A round is the topic's words (or all of them). Plural is only a form of the same word, so it
+  // doesn't change the list: a word with no plural is shown in singular even in plural mode.
+  const words = lesson.words.filter((w) => !topic || w.topic === topic);
+  const showPlural = plural && !!word?.plural;
 
   /** Clear the attempt on screen (recording, answer, rating) */
   const resetAttempt = () => {
@@ -65,17 +68,16 @@ export function PracticePage() {
   // new word and a fresh round whenever the topic changes
   useEffect(() => next(word?.id, new Set()), [topic]);
 
-  // Singular <-> plural keeps the same word and only switches its form
+  // Singular <-> plural keeps the same word and the same round, and only switches its form
   const switchForm = (pl: boolean) => {
-    if (pl === plural || (pl && !word?.plural)) return;
+    if (pl === showPlural || (pl && !word?.plural)) return;
     resetAttempt();
     setPlural(pl);
-    setSeen(new Set(word ? [word.id] : [])); // the list changes, so start a new round
   };
 
   const save = (score: number) => {
     if (!word) return;
-    setProgress(recordScore(progress, progressKey(word.id, plural), score));
+    setProgress(recordScore(progress, progressKey(word.id, showPlural), score));
     setRated(score);
   };
 
@@ -83,7 +85,7 @@ export function PracticePage() {
     if (!word || !rec.blob) return;
     setBusy(true); setError(""); setRating(null);
     try {
-      const r = await rateWithGemini(gemini, word, plural, lesson.dialect, rec.blob);
+      const r = await rateWithGemini(gemini, word, showPlural, lesson.dialect, rec.blob);
       setRating(r); setAnswerShown(true); save(r.score);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -92,7 +94,7 @@ export function PracticePage() {
     }
   };
 
-  const form = word ? (plural ? word.plural : word.singular) : null;
+  const form = word ? (showPlural ? word.plural : word.singular) : null;
   const needsKey = grader === "gemini" && (!gemini.key || editingKey);
   const hint = rec.recording ? "hint_recording" : rec.blob ? "hint_done" : "hint_idle";
 
@@ -101,7 +103,7 @@ export function PracticePage() {
       <div className="controls">
         <Seg value={topic} onChange={setTopic}
           options={[{ value: "", label: t("all") }, ...lesson.topics.map((tp) => ({ value: tp.id, label: loc(tp) }))]} />
-        <Seg value={plural ? "1" : "0"} onChange={(v) => switchForm(v === "1")}
+        <Seg value={showPlural ? "1" : "0"} onChange={(v) => switchForm(v === "1")}
           options={[
             { value: "0", label: t("singular") },
             { value: "1", label: t("plural"), disabled: !!word && !word.plural },
@@ -118,9 +120,9 @@ export function PracticePage() {
 
       <div className="card">
         <div className="prompt">
-          <div className="label">{t(plural ? "how_say_plural" : "how_say")}</div>
+          <div className="label">{t(showPlural ? "how_say_plural" : "how_say")}</div>
           {words.length > 0 && <div className="round">{Math.min(seen.size, words.length)} / {words.length}</div>}
-          <div className="hebrew">{(plural && word?.plural?.hebrew) || word?.hebrew || "…"}</div>
+          <div className="hebrew">{(showPlural && word?.plural?.hebrew) || word?.hebrew || "…"}</div>
         </div>
 
         <div className="answer">

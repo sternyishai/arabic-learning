@@ -82,6 +82,12 @@ describe("pickWord", () => {
     expect(pickWord(words, progress, true)?.id).toBe("b");
   });
 
+  it("in plural mode reads singular progress for a word with no plural", () => {
+    const words = [word("a", true), word("b")];
+    const progress: Progress = { "a-pl": { box: 3, attempts: 1, scores: [] }, b: { box: 0, attempts: 9, scores: [] }, "b-pl": { box: 4, attempts: 9, scores: [] } };
+    expect(pickWord(words, progress, true)?.id).toBe("b");
+  });
+
   it("does not repeat a word until every word in the round was shown", () => {
     const words = [word("a"), word("b"), word("c")];
     // "a" is weakest, but it was already shown this round
