@@ -1,3 +1,9 @@
+# [1.3.0](https://github.com/sternyishai/arabic-learning/compare/v1.2.1...v1.3.0) (2026-12-20)
+
+### Features
+
+* **web:** go through every word once per practice round ([2d55f46](https://github.com/sternyishai/arabic-learning/commit/2d55f466bc79920efa84762db78eb2a188f6b8e0))
+
 ## [1.2.1](https://github.com/sternyishai/arabic-learning/compare/v1.2.0...v1.2.1) (2026-12-17)
 
 ### Bug Fixes
