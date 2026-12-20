@@ -1,4 +1,5 @@
-import type { WordForm } from "@arabic/lesson-types";
+import { useState } from "react";
+import type { Word, WordForm } from "@arabic/lesson-types";
 import { useLang } from "../../shared/i18n";
 import { useLesson } from "../../lessons/LessonLayout";
 
@@ -22,6 +23,55 @@ function Spellings({ form }: { form: WordForm | null }) {
   ))}</>;
 }
 
+/** Fisher–Yates shuffle into a new array */
+function shuffled<T>(items: T[]): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/** One topic's table, with its own shuffle buttons */
+function TopicWords({ title, words }: { title: string; words: Word[] }) {
+  const { t } = useLang();
+  /** null = lesson order; otherwise the shuffled order */
+  const [order, setOrder] = useState<Word[] | null>(null);
+  const rows = order ?? words;
+  return (
+    <div>
+      <div className="topic-head">
+        <div className="section-title">{t("words")} · {title}</div>
+        <div className="words-tools">
+          <button className="btn" onClick={() => setOrder(shuffled(words))}>🔀 {t("shuffle_words")}</button>
+          {order && <button className="btn" onClick={() => setOrder(null)}>{t("original_order")}</button>}
+        </div>
+      </div>
+      <div className="card">
+        <div className="table-wrap">
+          <table className="words">
+            <thead>
+              <tr><th>{t("th_hebrew")}</th><th>{t("th_singular")}</th><th>{t("th_plural")}</th><th>{t("th_arabic")}</th><th>{t("th_latin")}</th></tr>
+            </thead>
+            <tbody>
+              {rows.map((w) => (
+                <tr key={w.id}>
+                  <td className="rtl">{w.hebrew}</td>
+                  <td className="rtl"><Spellings form={w.singular} /></td>
+                  <td className="rtl"><Spellings form={w.plural} /></td>
+                  <td className="rtl">{join(w.singular, "arabic")}{w.plural ? " / " + join(w.plural, "arabic") : ""}</td>
+                  <td className="ltr">{join(w.singular, "latin")}{w.plural ? " / " + join(w.plural, "latin") : ""}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function WordsPage() {
   const { lesson } = useLesson();
   const { t, loc } = useLang();
@@ -38,29 +88,12 @@ export function WordsPage() {
       </div>
 
       {lesson.topics.map((tp) => (
-        <div key={tp.id}>
-          <div className="section-title">{t("words")} · {loc(tp)}</div>
-          <div className="card">
-            <div className="table-wrap">
-              <table className="words">
-                <thead>
-                  <tr><th>{t("th_hebrew")}</th><th>{t("th_singular")}</th><th>{t("th_plural")}</th><th>{t("th_arabic")}</th><th>{t("th_latin")}</th></tr>
-                </thead>
-                <tbody>
-                  {lesson.words.filter((w) => w.topic === tp.id).map((w) => (
-                    <tr key={w.id}>
-                      <td className="rtl">{w.hebrew}</td>
-                      <td className="rtl"><Spellings form={w.singular} /></td>
-                      <td className="rtl"><Spellings form={w.plural} /></td>
-                      <td className="rtl">{join(w.singular, "arabic")}{w.plural ? " / " + join(w.plural, "arabic") : ""}</td>
-                      <td className="ltr">{join(w.singular, "latin")}{w.plural ? " / " + join(w.plural, "latin") : ""}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+        <TopicWords
+          // a new lesson starts in lesson order
+          key={`${lesson.id}/${tp.id}`}
+          title={loc(tp)}
+          words={lesson.words.filter((w) => w.topic === tp.id)}
+        />
       ))}
       <p className="rec-hint">{t("check_note")}</p>
     </section>

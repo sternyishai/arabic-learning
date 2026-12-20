@@ -27,6 +27,7 @@ const en = {
   progress_note: "Progress is saved in this browser only.",
   th_hebrew: "Hebrew", th_singular: "Singular", th_plural: "Plural", th_arabic: "Arabic", th_latin: "Latin",
   teacher_recordings: "Teacher recordings", words: "Words",
+  shuffle_words: "Shuffle words", original_order: "Original order",
   check_note: "Arabic script and Latin spellings were added by Claude: check them with your teacher.",
   go_home: "Back to practice",
 };
@@ -56,6 +57,7 @@ const he: Partial<typeof en> = {
   progress_note: "ההתקדמות נשמרת רק בדפדפן הזה.",
   th_hebrew: "עברית", th_singular: "יחיד", th_plural: "רבים", th_arabic: "ערבית", th_latin: "תעתיק לטיני",
   teacher_recordings: "הקלטות של המורה", words: "מילים",
+  shuffle_words: "ערבוב המילים", original_order: "סדר מקורי",
   check_note: "הכתב הערבי והתעתיק הלטיני נוספו על ידי Claude: כדאי לבדוק אותם עם המורה.",
   go_home: "חזרה לתרגול",
 };
