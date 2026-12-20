@@ -637,17 +637,31 @@
   {
    "id": "house-17",
    "topic": "house",
-   "hebrew": "מיטה",
+   "hebrew": "מיטה או מזרן",
    "singular": {
     "hebrew_letters": "תַחְ'ת",
     "arabic": "تخت",
-    "latin": "takht"
+    "latin": "takht",
+    "also": [
+     {
+      "hebrew_letters": "פַרְשֶׁה",
+      "arabic": "فرشة",
+      "latin": "farshe"
+     }
+    ]
    },
    "plural": {
-    "hebrew": "מיטות",
+    "hebrew": "מיטות או מזרנים",
     "hebrew_letters": "תְח'וּת",
     "arabic": "تخوت",
-    "latin": "tkhut"
+    "latin": "tkhut",
+    "also": [
+     {
+      "hebrew_letters": "פַרְשַׁאת",
+      "arabic": "فرشات",
+      "latin": "farshat"
+     }
+    ]
    },
    "note": ""
   },

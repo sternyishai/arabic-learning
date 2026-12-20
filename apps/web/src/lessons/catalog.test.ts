@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LESSONS } from "./catalog";
+import type { WordForm } from "@arabic/lesson-types";
 
 // Every word clip on disk, as libs/lessons/<lesson id>/audio/words/<name>.mp3
 const clipFiles = Object.keys(import.meta.glob("../../../../libs/lessons/*/audio/words/*.mp3"));
@@ -43,12 +44,16 @@ describe.each(loaded)("lesson %s", (_, entry, lesson) => {
     const missing = lesson.words.flatMap((w) => [
       ...(w.singular.audio ? [] : [w.id]),
       ...(w.plural && !w.plural.audio ? [`${w.id}-pl`] : []),
+      ...[w.singular, w.plural].flatMap((f) => (f?.also ?? []).filter((a) => !a.audio).map((a) => `${w.id} ${a.latin}`)),
     ]);
     expect(missing).toEqual([]);
   });
 
   it("has no clip that matches no word (typo in a file name)", () => {
-    const names = new Set(lesson.words.flatMap((w) => [w.id, ...(w.plural ? [`${w.id}-pl`] : [])]));
+    // a form's own clip, plus -2, -3… for its other right answers ("also")
+    const clipNames = (form: WordForm | null, name: string) =>
+      form ? [name, ...(form.also ?? []).map((_, i) => `${name}-${i + 2}`)] : [];
+    const names = new Set(lesson.words.flatMap((w) => [...clipNames(w.singular, w.id), ...clipNames(w.plural, `${w.id}-pl`)]));
     const orphans = clipFiles
       .filter((f) => f.includes(`/libs/lessons/${lesson.id}/`))
       .map((f) => f.split("/").pop()!.replace(/\.mp3$/, ""))

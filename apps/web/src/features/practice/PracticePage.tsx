@@ -125,12 +125,16 @@ export function PracticePage() {
 
         <div className="answer">
           {answerShown && form ? (
-            <>
-              <div className="ar">{form.arabic}</div>
-              <div className="he">{form.hebrew_letters}</div>
-              <div className="lat">{form.latin}</div>
-              {form.audio && <audio key={form.audio} controls autoPlay src={form.audio} />}
-            </>
+            <div className="options">
+              {[form, ...(form.also ?? [])].map((f, i) => (
+                <div className="option" key={f.arabic}>
+                  <div className="ar">{f.arabic}</div>
+                  <div className="he">{f.hebrew_letters}</div>
+                  <div className="lat">{f.latin}</div>
+                  {f.audio && <audio key={f.audio} controls autoPlay={i === 0} src={f.audio} />}
+                </div>
+              ))}
+            </div>
           ) : (
             <div className="hidden-answer">{t("try_memory")}</div>
           )}

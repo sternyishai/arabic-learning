@@ -36,6 +36,7 @@
   .answer .ar { font-size: 34px; direction: rtl; }
   .answer .he { font-size: 22px; direction: rtl; color: var(--accent); }
   .answer .lat { color: var(--muted); direction: ltr; }
+  .answer .options { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 40px; }
   .hidden-answer { color: var(--muted); font-size: 14px; padding-top: 18px; }
 
   .actions { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }

@@ -1,3 +1,4 @@
+import type { WordForm } from "@arabic/lesson-types";
 import { useLang } from "../../shared/i18n";
 import { useLesson } from "../../lessons/LessonLayout";
 
@@ -8,6 +9,17 @@ function PlayBtn({ src }: { src?: string }) {
   return (
     <button className="play-btn" title="▶" onClick={() => { player.src = src; player.play(); }}>🔊</button>
   );
+}
+
+/** The form and any other right answers, e.g. تخت / فرشة */
+const options = (f: WordForm | null) => (f ? [f, ...(f.also ?? [])] : []);
+const join = (f: WordForm | null, key: "arabic" | "latin") => options(f).map((o) => o[key]).join(" · ");
+
+/** Hebrew letters with a play button for each right answer */
+function Spellings({ form }: { form: WordForm | null }) {
+  return <>{options(form).map((o, i) => (
+    <span key={o.arabic}>{i > 0 && " · "}{o.hebrew_letters} <PlayBtn src={o.audio} /></span>
+  ))}</>;
 }
 
 export function WordsPage() {
@@ -38,10 +50,10 @@ export function WordsPage() {
                   {lesson.words.filter((w) => w.topic === tp.id).map((w) => (
                     <tr key={w.id}>
                       <td className="rtl">{w.hebrew}</td>
-                      <td className="rtl">{w.singular.hebrew_letters} <PlayBtn src={w.singular.audio} /></td>
-                      <td className="rtl">{w.plural?.hebrew_letters ?? ""} <PlayBtn src={w.plural?.audio} /></td>
-                      <td className="rtl">{w.singular.arabic}{w.plural ? " / " + w.plural.arabic : ""}</td>
-                      <td className="ltr">{w.singular.latin}{w.plural ? " / " + w.plural.latin : ""}</td>
+                      <td className="rtl"><Spellings form={w.singular} /></td>
+                      <td className="rtl"><Spellings form={w.plural} /></td>
+                      <td className="rtl">{join(w.singular, "arabic")}{w.plural ? " / " + join(w.plural, "arabic") : ""}</td>
+                      <td className="ltr">{join(w.singular, "latin")}{w.plural ? " / " + join(w.plural, "latin") : ""}</td>
                     </tr>
                   ))}
                 </tbody>

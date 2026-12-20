@@ -1,16 +1,23 @@
-import type { Lesson, Word } from "@arabic/lesson-types";
+import type { Lesson, Word, WordForm } from "@arabic/lesson-types";
 import data from "./words.json";
 import meta from "./meta";
 
 // Short clips of the teacher saying each word: audio/words/<word id>.mp3 for the
-// singular, <word id>-pl.mp3 for the plural.
+// singular, <word id>-pl.mp3 for the plural. A second right answer ("also") adds -2:
+// <word id>-2.mp3, <word id>-pl-2.mp3.
 const clips = import.meta.glob<string>("./audio/words/*.mp3", { eager: true, query: "?url", import: "default" });
 const clip = (name: string) => clips[`./audio/words/${name}.mp3`];
 
+const withAudio = (form: WordForm, name: string): WordForm => ({
+  ...form,
+  audio: clip(name),
+  also: form.also?.map((f, i) => ({ ...f, audio: clip(`${name}-${i + 2}`) })),
+});
+
 const words = (data.words as Word[]).map((w) => ({
   ...w,
-  singular: { ...w.singular, audio: clip(w.id) },
-  plural: w.plural && { ...w.plural, audio: clip(`${w.id}-pl`) },
+  singular: withAudio(w.singular, w.id),
+  plural: w.plural && withAudio(w.plural, `${w.id}-pl`),
 }));
 
 const lesson: Lesson = {

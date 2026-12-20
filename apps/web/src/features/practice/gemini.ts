@@ -45,7 +45,8 @@ function prompt(word: Word, plural: boolean, dialect: string): string {
   return (
     `You are a strict but kind pronunciation coach for ${dialect}. ` +
     `The learner (a Hebrew speaker) tried to say ${label}'${word.hebrew}': ` +
-    `${form.arabic} (${form.latin}, Hebrew letters: ${form.hebrew_letters}). ` +
+    [form, ...(form.also ?? [])].map((f) => `${f.arabic} (${f.latin}, Hebrew letters: ${f.hebrew_letters})`).join(" or ") +
+    (form.also?.length ? " (either word is correct). " : ". ") +
     "Listen to the AUDIO itself and judge the PRONUNCIATION sound by sound: " +
     "throat letters (ع ح خ غ ه), ق, emphatic letters (ص ض ط ظ), vowel length, stress. " +
     "Hebrew speakers often say ח for both ح and خ, א for ع, and miss emphatics - listen for that. " +
