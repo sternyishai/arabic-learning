@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useLocation, useNavigate, useNavigation, useParams } from "react-router";
 import { useLang, type Key } from "../shared/i18n";
 import { Seg } from "../shared/Seg";
+import { useTheme } from "../shared/theme";
 import { findLesson, LESSONS } from "../lessons/catalog";
 
 const TABS: { path: string; label: Key }[] = [
@@ -12,6 +13,7 @@ const TABS: { path: string; label: Key }[] = [
 /** The header and the page under it. <Outlet /> renders whichever child route matched. */
 export function RootLayout() {
   const { lang, setLang, t, loc } = useLang();
+  const { theme, setTheme } = useTheme();
   const { lessonId } = useParams();           // set while the URL is under /:lessonId
   const known = !!findLesson(lessonId);
   const { pathname } = useLocation();
@@ -36,6 +38,10 @@ export function RootLayout() {
         <div id="lang">
           <Seg options={[{ value: "en", label: "EN" }, { value: "he", label: "עב" }]} value={lang} onChange={setLang} />
         </div>
+        <Seg title={t("theme")} value={theme} onChange={setTheme} options={[
+          { value: "light", label: "☀︎", ariaLabel: t("theme_light") },
+          { value: "dark", label: "☾", ariaLabel: t("theme_dark") },
+        ]} />
         {known && (
           <nav>
             {/* NavLink adds class="active" when its URL matches */}
