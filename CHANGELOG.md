@@ -1,3 +1,9 @@
+# [1.8.0](https://github.com/sternyishai/arabic-learning/compare/v1.7.1...v1.8.0) (2026-12-20)
+
+### Features
+
+* **words:** hide and show answers per row and per topic ([be7013a](https://github.com/sternyishai/arabic-learning/commit/be7013a4a04a933fe124a6e60fcdda2b6ce74152))
+
 ## [1.7.1](https://github.com/sternyishai/arabic-learning/compare/v1.7.0...v1.7.1) (2026-12-20)
 
 ### Bug Fixes
