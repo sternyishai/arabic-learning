@@ -35,6 +35,13 @@ function TopicWords({ title, words }: { title: string; words: Word[] }) {
   /** the last few orders shown, newest first */
   const [history, setHistory] = useState<Word[][]>([]);
   const rows = order ?? words;
+  /** ids of the words whose answer (spellings and recordings) is covered */
+  const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set());
+  const toggle = (id: string) => {
+    const next = new Set(hidden);
+    if (!next.delete(id)) next.add(id);
+    setHidden(next);
+  };
   const shuffle = () => {
     // stay away from what is on screen, the lesson order and recent shuffles
     const next = freshShuffle(rows, (w) => w.id, [words, ...history]);
@@ -48,6 +55,8 @@ function TopicWords({ title, words }: { title: string; words: Word[] }) {
         <div className="words-tools">
           {/* always laid out, only hidden, so showing it never moves the shuffle button,
               which stays last, at the edge */}
+          <button className="btn" disabled={hidden.size === words.length} onClick={() => setHidden(new Set(words.map((w) => w.id)))}>🙈 {t("hide_all")}</button>
+          <button className="btn" disabled={hidden.size === 0} onClick={() => setHidden(new Set())}>👁 {t("show_all")}</button>
           <button className={"btn" + (order ? "" : " is-hidden")} disabled={!order} aria-hidden={!order} onClick={() => setOrder(null)}>{t("original_order")}</button>
           <button className="btn" onClick={shuffle}>🔀 {t("shuffle_words")}</button>
         </div>
@@ -56,18 +65,33 @@ function TopicWords({ title, words }: { title: string; words: Word[] }) {
         <div className="table-wrap">
           <table className="words">
             <thead>
-              <tr><th>{t("th_hebrew")}</th><th>{t("th_singular")}</th><th>{t("th_plural")}</th><th>{t("th_arabic")}</th><th>{t("th_latin")}</th></tr>
+              <tr><th aria-label={t("answer")} /><th>{t("th_hebrew")}</th><th>{t("th_singular")}</th><th>{t("th_plural")}</th><th>{t("th_arabic")}</th><th>{t("th_latin")}</th></tr>
             </thead>
             <tbody>
-              {rows.map((w) => (
-                <tr key={w.id}>
-                  <td className="rtl">{w.hebrew}</td>
-                  <td className="rtl"><Spellings form={w.singular} /></td>
-                  <td className="rtl"><Spellings form={w.plural} /></td>
-                  <td className="rtl">{join(w.singular, "arabic")}{w.plural ? " / " + join(w.plural, "arabic") : ""}</td>
-                  <td className="ltr">{join(w.singular, "latin")}{w.plural ? " / " + join(w.plural, "latin") : ""}</td>
-                </tr>
-              ))}
+              {rows.map((w) => {
+                const isHidden = hidden.has(w.id);
+                return (
+                  <tr key={w.id} className={isHidden ? "is-covered" : undefined}>
+                    <td className="row-toggle">
+                      <button className="play-btn" title={t(isHidden ? "show_answer" : "hide_answer")} aria-label={t(isHidden ? "show_answer" : "hide_answer")}
+                        onClick={() => toggle(w.id)}>{isHidden ? "👁" : "🙈"}</button>
+                    </td>
+                    <td className="rtl">{w.hebrew}</td>
+                    {/* the answer stays laid out while covered, so columns never change width;
+                        inert keeps its play buttons out of reach until it is shown */}
+                    {[
+                      ["rtl", <Spellings form={w.singular} />],
+                      ["rtl", <Spellings form={w.plural} />],
+                      ["rtl", <>{join(w.singular, "arabic")}{w.plural ? " / " + join(w.plural, "arabic") : ""}</>],
+                      ["ltr", <>{join(w.singular, "latin")}{w.plural ? " / " + join(w.plural, "latin") : ""}</>],
+                    ].map(([dir, content], i) => (
+                      <td key={i} className={dir + " answer"} onClick={isHidden ? () => toggle(w.id) : undefined}>
+                        <span className="ans" inert={isHidden}>{content}</span>
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
