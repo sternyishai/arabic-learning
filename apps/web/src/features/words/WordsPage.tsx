@@ -1,4 +1,5 @@
-import type { WordForm } from "@arabic/lesson-types";
+import { useMemo, useState } from "react";
+import type { Word, WordForm } from "@arabic/lesson-types";
 import { useLang } from "../../shared/i18n";
 import { useLesson } from "../../lessons/LessonLayout";
 
@@ -22,9 +23,29 @@ function Spellings({ form }: { form: WordForm | null }) {
   ))}</>;
 }
 
+/** Fisher–Yates shuffle into a new array */
+function shuffled<T>(items: T[]): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
 export function WordsPage() {
   const { lesson } = useLesson();
   const { t, loc } = useLang();
+  /** 0 = lesson order; each press of "shuffle" bumps it for a fresh order */
+  const [shuffleRound, setShuffleRound] = useState(0);
+  const wordsByTopic = useMemo(() => {
+    const byTopic = new Map<string, Word[]>();
+    for (const tp of lesson.topics) {
+      const words = lesson.words.filter((w) => w.topic === tp.id);
+      byTopic.set(tp.id, shuffleRound ? shuffled(words) : words);
+    }
+    return byTopic;
+  }, [lesson, shuffleRound]);
   return (
     <section>
       <div className="section-title">{t("teacher_recordings")} · {loc(lesson.title)}</div>
@@ -37,6 +58,13 @@ export function WordsPage() {
         ))}
       </div>
 
+      <div className="words-tools">
+        <button className="btn" onClick={() => setShuffleRound((n) => n + 1)}>🔀 {t("shuffle_words")}</button>
+        {shuffleRound > 0 && (
+          <button className="btn" onClick={() => setShuffleRound(0)}>{t("original_order")}</button>
+        )}
+      </div>
+
       {lesson.topics.map((tp) => (
         <div key={tp.id}>
           <div className="section-title">{t("words")} · {loc(tp)}</div>
@@ -47,7 +75,7 @@ export function WordsPage() {
                   <tr><th>{t("th_hebrew")}</th><th>{t("th_singular")}</th><th>{t("th_plural")}</th><th>{t("th_arabic")}</th><th>{t("th_latin")}</th></tr>
                 </thead>
                 <tbody>
-                  {lesson.words.filter((w) => w.topic === tp.id).map((w) => (
+                  {(wordsByTopic.get(tp.id) ?? []).map((w) => (
                     <tr key={w.id}>
                       <td className="rtl">{w.hebrew}</td>
                       <td className="rtl"><Spellings form={w.singular} /></td>
