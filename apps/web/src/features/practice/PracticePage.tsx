@@ -35,6 +35,8 @@ export function PracticePage() {
   const [gemini, setGemini] = useState(loadGeminiSettings);
   const [editingKey, setEditingKey] = useState(false);
   const [word, setWord] = useState<Word | null>(null);
+  // Words shown in this round: every word comes once before any comes again
+  const [seen, setSeen] = useState<ReadonlySet<string>>(new Set());
   const [answerShown, setAnswerShown] = useState(false);
   const [rated, setRated] = useState<number | null>(null);
   const [rating, setRating] = useState<GeminiRating | null>(null);
@@ -52,19 +54,23 @@ export function PracticePage() {
     setAnswerShown(false); setRated(null); setRating(null); setError(""); setBusy(false);
   };
 
-  const next = (skip?: string) => {
+  const next = (skip?: string, round: ReadonlySet<string> = seen) => {
     resetAttempt();
-    setWord(pickWord(words, progress, plural, skip));
+    const w = pickWord(words, progress, plural, skip, round);
+    setWord(w);
+    // a word that was already seen means the round is over and a new one starts with it
+    if (w) setSeen(round.has(w.id) ? new Set([w.id]) : new Set(round).add(w.id));
   };
 
-  // new word whenever the topic changes
-  useEffect(() => next(word?.id), [topic]);
+  // new word and a fresh round whenever the topic changes
+  useEffect(() => next(word?.id, new Set()), [topic]);
 
   // Singular <-> plural keeps the same word and only switches its form
   const switchForm = (pl: boolean) => {
     if (pl === plural || (pl && !word?.plural)) return;
     resetAttempt();
     setPlural(pl);
+    setSeen(new Set(word ? [word.id] : [])); // the list changes, so start a new round
   };
 
   const save = (score: number) => {
@@ -113,6 +119,7 @@ export function PracticePage() {
       <div className="card">
         <div className="prompt">
           <div className="label">{t(plural ? "how_say_plural" : "how_say")}</div>
+          {words.length > 0 && <div className="round">{Math.min(seen.size, words.length)} / {words.length}</div>}
           <div className="hebrew">{(plural && word?.plural?.hebrew) || word?.hebrew || "…"}</div>
         </div>
 
