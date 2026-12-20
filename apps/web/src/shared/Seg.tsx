@@ -2,6 +2,8 @@ export interface SegOption<T extends string> {
   value: T;
   label: string;
   disabled?: boolean;
+  /** Spoken name, for icon-only labels */
+  ariaLabel?: string;
 }
 
 /** Pill-shaped segmented control */
@@ -12,6 +14,7 @@ export function Seg<T extends string>({ options, value, onChange, title }: {
     <div className="seg" title={title}>
       {options.map((o) => (
         <button key={o.value} className={o.value === value ? "on" : ""} disabled={o.disabled}
+          aria-label={o.ariaLabel} aria-pressed={o.value === value}
           onClick={() => onChange(o.value)}>
           {o.label}
         </button>

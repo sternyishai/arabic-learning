@@ -3,7 +3,8 @@ import { useLang } from "../../shared/i18n";
 import { clearProgress } from "../../shared/progress";
 import { useLesson } from "../../lessons/LessonLayout";
 
-const COLORS = ["#d9d2c7", "#e8c27a", "#c9d97a", "#7fbf9f", "#1f6f5c"];
+/** One colour per box, weakest → known; defined per theme in styles.css */
+const COLORS = [0, 1, 2, 3, 4].map((i) => `var(--box-${i})`);
 
 export function ProgressPage() {
   const { lesson, progress, setProgress } = useLesson();

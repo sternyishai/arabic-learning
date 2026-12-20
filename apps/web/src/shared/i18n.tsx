@@ -29,6 +29,7 @@ const en = {
   teacher_recordings: "Teacher recordings", words: "Words",
   check_note: "Arabic script and Latin spellings were added by Claude: check them with your teacher.",
   go_home: "Back to practice",
+  theme: "Theme", theme_light: "Light mode", theme_dark: "Dark mode",
 };
 
 const he: Partial<typeof en> = {
@@ -58,6 +59,7 @@ const he: Partial<typeof en> = {
   teacher_recordings: "הקלטות של המורה", words: "מילים",
   check_note: "הכתב הערבי והתעתיק הלטיני נוספו על ידי Claude: כדאי לבדוק אותם עם המורה.",
   go_home: "חזרה לתרגול",
+  theme: "ערכת צבעים", theme_light: "מצב בהיר", theme_dark: "מצב כהה",
 };
 
 export type Key = keyof typeof en;
