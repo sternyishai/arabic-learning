@@ -81,4 +81,28 @@ describe("pickWord", () => {
     const progress: Progress = { "a-pl": { box: 3, attempts: 1, scores: [] }, b: { box: 3, attempts: 1, scores: [] } };
     expect(pickWord(words, progress, true)?.id).toBe("b");
   });
+
+  it("does not repeat a word until every word in the round was shown", () => {
+    const words = [word("a"), word("b"), word("c")];
+    // "a" is weakest, but it was already shown this round
+    const progress: Progress = { b: { box: 3, attempts: 9, scores: [] }, c: { box: 4, attempts: 9, scores: [] } };
+    expect(pickWord(words, progress, false, "a", new Set(["a"]))?.id).toBe("b");
+    expect(pickWord(words, progress, false, "b", new Set(["a", "b"]))?.id).toBe("c");
+  });
+
+  it("goes through every word once per round", () => {
+    const words = ["a", "b", "c", "d", "e"].map((id) => word(id));
+    let seen = new Set<string>();
+    let last: string | undefined;
+    for (let i = 0; i < words.length; i++) {
+      last = pickWord(words, {}, false, last, seen)!.id;
+      seen.add(last);
+    }
+    expect(seen.size).toBe(words.length);
+  });
+
+  it("starts a new round, without the word on screen, once all were seen", () => {
+    const words = [word("a"), word("b")];
+    expect(pickWord(words, {}, false, "b", new Set(["a", "b"]))?.id).toBe("a");
+  });
 });

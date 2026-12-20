@@ -30,6 +30,7 @@
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
   .prompt { text-align: center; }
   .prompt .label { color: var(--muted); font-size: 14px; }
+  .prompt .round { color: var(--muted); font-size: 12px; margin-top: 2px; }
   .prompt .hebrew { font-size: 44px; font-weight: 650; margin: 6px 0 2px; direction: rtl; }
   .answer { text-align: center; margin: 14px 0 4px; min-height: 64px; }
   .answer .ar { font-size: 34px; direction: rtl; }

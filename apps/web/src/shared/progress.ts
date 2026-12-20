@@ -44,10 +44,23 @@ export function recordScore(progress: Progress, key: string, score: number | nul
   return { ...progress, [key]: next };
 }
 
-/** Lowest box first (never tried counts as box 0), fewest attempts next, random within that. */
-export function pickWord(words: Word[], progress: Progress, plural: boolean, skipId?: string): Word | null {
-  const pool = words.filter((w) => w.id !== skipId);
-  const candidates = pool.length ? pool : words;
+/**
+ * Picks the next word of a round: words already in `seen` wait until every word has had its turn,
+ * so a round goes through the whole list once. When nothing is left the round starts over
+ * (the caller sees this because the word it gets back is already in `seen`).
+ * Within a round: lowest box first (never tried counts as box 0), fewest attempts next, random within that.
+ * `skipId` (the word on screen) is never picked twice in a row unless it is the only word.
+ */
+export function pickWord(
+  words: Word[],
+  progress: Progress,
+  plural: boolean,
+  skipId?: string,
+  seen: ReadonlySet<string> = new Set(),
+): Word | null {
+  const unseen = words.filter((w) => w.id !== skipId && !seen.has(w.id));
+  const notSkipped = words.filter((w) => w.id !== skipId);
+  const candidates = unseen.length ? unseen : notSkipped.length ? notSkipped : words;
   if (!candidates.length) return null;
   const rank = (w: Word) => {
     const p = progress[progressKey(w.id, plural)];
