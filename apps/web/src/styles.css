@@ -118,6 +118,19 @@
   table.words td { padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   table.words .rtl { direction: rtl; text-align: right; }
   table.words .ltr { direction: ltr; text-align: left; }
+  table.words td.row-toggle { width: 1%; padding-inline: 4px; }
+  table.words td.row-toggle .play-btn { display: inline-block; width: 1.6em; text-align: center; }
+  /* covering an answer only fades it: the cell keeps its size, so nothing moves */
+  table.words td.answer { position: relative; transition: background-color .25s ease; }
+  table.words .ans { display: inline-block; transition: opacity .25s ease, filter .25s ease; }
+  table.words td.answer::after { content: "•••"; position: absolute; inset: 0; display: grid; place-items: center;
+                                 color: var(--muted); letter-spacing: 2px; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  table.words tr.is-covered td.answer { background: var(--bubble); cursor: pointer; }
+  table.words tr.is-covered .ans { opacity: 0; filter: blur(6px); }
+  table.words tr.is-covered td.answer::after { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    table.words td.answer, table.words .ans, table.words td.answer::after { transition: none; }
+  }
   .bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-bottom: 22px; background: var(--line); }
 
   /* ---------- tablet / mobile ---------- */
