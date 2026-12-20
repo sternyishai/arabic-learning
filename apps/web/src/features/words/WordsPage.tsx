@@ -46,9 +46,10 @@ function TopicWords({ title, words }: { title: string; words: Word[] }) {
       <div className="topic-head">
         <div className="section-title">{t("words")} · {title}</div>
         <div className="words-tools">
-          <button className="btn" onClick={shuffle}>🔀 {t("shuffle_words")}</button>
-          {/* always laid out, only hidden, so showing it never moves the shuffle button */}
+          {/* always laid out, only hidden, so showing it never moves the shuffle button,
+              which stays last, at the edge */}
           <button className={"btn" + (order ? "" : " is-hidden")} disabled={!order} aria-hidden={!order} onClick={() => setOrder(null)}>{t("original_order")}</button>
+          <button className="btn" onClick={shuffle}>🔀 {t("shuffle_words")}</button>
         </div>
       </div>
       <div className="card">
