@@ -1,3 +1,11 @@
+# [1.7.0](https://github.com/sternyishai/arabic-learning/compare/v1.6.0...v1.7.0) (2026-12-20)
+
+### Features
+
+* **theme:** add dark and light mode ([8c0bcf5](https://github.com/sternyishai/arabic-learning/commit/8c0bcf56e901b8cd0ad6520663764b67e8c83e17))
+* **words:** add shuffle button to the lesson words table ([19093d8](https://github.com/sternyishai/arabic-learning/commit/19093d82d383087118c225887a78307231946285))
+* **words:** shuffle each topic table separately ([3388e56](https://github.com/sternyishai/arabic-learning/commit/3388e56248aa979f5b0dc62e0f50ddda6a8d04b2))
+
 # [1.6.0](https://github.com/sternyishai/arabic-learning/compare/v1.5.0...v1.6.0) (2026-12-20)
 
 ### Features
