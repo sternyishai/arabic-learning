@@ -32,6 +32,9 @@ const en = {
   check_note: "Arabic script and Latin spellings were added by Claude: check them with your teacher.",
   go_home: "Back to practice",
   theme: "Theme", theme_light: "Light mode", theme_dark: "Dark mode",
+  hands_free: "Hands-free",
+  hands_free_title: "For the road: says the word, plays the answer after a few seconds, and moves on by itself",
+  hf_delay: "Answer after (seconds)", hf_stop: "Stop", hf_answer_in: "Answer in", hf_listen: "Listen…",
 };
 
 const he: Partial<typeof en> = {
@@ -64,6 +67,9 @@ const he: Partial<typeof en> = {
   check_note: "הכתב הערבי והתעתיק הלטיני נוספו על ידי Claude: כדאי לבדוק אותם עם המורה.",
   go_home: "חזרה לתרגול",
   theme: "ערכת צבעים", theme_light: "מצב בהיר", theme_dark: "מצב כהה",
+  hands_free: "ללא ידיים",
+  hands_free_title: "לדרך: אומר את המילה, משמיע את התשובה אחרי כמה שניות, וממשיך לבד",
+  hf_delay: "התשובה אחרי (שניות)", hf_stop: "עצירה", hf_answer_in: "התשובה בעוד", hf_listen: "הקשיבו…",
 };
 
 export type Key = keyof typeof en;

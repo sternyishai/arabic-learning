@@ -1,0 +1,103 @@
+// Hands-free practice (for the road): say the Hebrew, wait, play the Arabic answer
+// (singular, then plural), and move on by itself. These helpers are the async steps;
+// each takes an AbortSignal so stopping or leaving the page cuts the sequence at once.
+
+const DELAY_KEY = "handsFreeDelay";
+export const DEFAULT_DELAY = 5;
+
+export function loadDelay(): number {
+  const n = Number(localStorage.getItem(DELAY_KEY));
+  return n >= 1 && n <= 60 ? n : DEFAULT_DELAY;
+}
+
+export function saveDelay(n: number): void {
+  localStorage.setItem(DELAY_KEY, String(n));
+}
+
+/** Rejects with an AbortError once the signal fires, so `await` chains stop */
+function aborted(signal: AbortSignal): Promise<never> {
+  return new Promise((_, reject) => {
+    const fail = () => reject(new DOMException("Aborted", "AbortError"));
+    if (signal.aborted) fail(); else signal.addEventListener("abort", fail, { once: true });
+  });
+}
+
+export function sleep(ms: number, signal: AbortSignal): Promise<void> {
+  let id: ReturnType<typeof setTimeout>;
+  return Promise.race([
+    new Promise<void>((resolve) => { id = setTimeout(resolve, ms); }),
+    aborted(signal),
+  ]).finally(() => clearTimeout(id));
+}
+
+// One shared element: mobile browsers allow play() without a tap only on an element
+// that was already played from a tap, so unlock() runs it once from the Start button.
+const player = typeof Audio !== "undefined" ? new Audio() : null;
+
+/** Call from a click handler, before the first clip or speech, so later ones may play */
+export function unlockAudio(): void {
+  if (player) {
+    player.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+    player.play().catch(() => {});
+  }
+  if ("speechSynthesis" in window) speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+}
+
+/** Play a clip to its end. A clip that fails to load is skipped rather than stopping the run. */
+export function playClip(url: string, signal: AbortSignal): Promise<void> {
+  if (!player) return Promise.resolve();
+  const p = player;
+  const done = new Promise<void>((resolve) => {
+    p.onended = () => resolve();
+    p.onerror = () => resolve();
+    p.src = url;
+    p.play().catch(() => resolve());
+  });
+  return Promise.race([done, aborted(signal)]).finally(() => {
+    p.onended = p.onerror = null;
+    if (signal.aborted) p.pause();
+  });
+}
+
+function hebrewVoice(): SpeechSynthesisVoice | undefined {
+  return speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith("he"));
+}
+
+/** Read Hebrew text aloud with the device's speech synthesis */
+export function speakHebrew(text: string, signal: AbortSignal): Promise<void> {
+  if (!("speechSynthesis" in window)) return Promise.resolve();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "he-IL";
+  u.rate = 0.9;
+  const voice = hebrewVoice();
+  if (voice) u.voice = voice;
+  const done = new Promise<void>((resolve) => {
+    u.onend = () => resolve();
+    u.onerror = () => resolve();
+  });
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+  // some browsers never fire onend: give up after a generous time for one word
+  return Promise.race([done, sleep(5000, signal), aborted(signal)]).finally(() => {
+    if (signal.aborted) speechSynthesis.cancel();
+  });
+}
+
+/** The teacher's Hebrew clip if the lesson has one, else speech synthesis */
+export function sayHebrew(text: string, clip: string | undefined, signal: AbortSignal): Promise<void> {
+  return clip ? playClip(clip, signal) : speakHebrew(text, signal);
+}
+
+/** Keep the screen on while hands-free runs (released on stop). No-op where unsupported. */
+export async function keepScreenOn(signal: AbortSignal): Promise<void> {
+  try {
+    const lock = await navigator.wakeLock?.request("screen");
+    if (!lock) return;
+    if (signal.aborted) lock.release();
+    else signal.addEventListener("abort", () => lock.release(), { once: true });
+  } catch {
+    // denied (battery saver, not visible): the run works without it
+  }
+}
+
+export const isAbort = (e: unknown) => e instanceof DOMException && e.name === "AbortError";

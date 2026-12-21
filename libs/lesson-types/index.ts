@@ -14,6 +14,8 @@ export interface WordForm {
   latin: string;
   /** URL of a short clip of the teacher saying this form, if there is one */
   audio?: string;
+  /** URL of a clip of the Hebrew meaning of this form (Word.hebrew, or the plural's hebrew), if there is one */
+  hebrew_audio?: string;
   /** Other words that are also a right answer (מיטה: تخت or فرشة) */
   also?: WordForm[];
 }

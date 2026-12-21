@@ -8,9 +8,15 @@ import meta from "./meta";
 const clips = import.meta.glob<string>("./audio/words/*.mp3", { eager: true, query: "?url", import: "default" });
 const clip = (name: string) => clips[`./audio/words/${name}.mp3`];
 
+// The Hebrew side, for hands-free practice: audio/words-he/<word id>.mp3 says the Hebrew
+// meaning, <word id>-pl.mp3 the plural's. A word with no clip is read by speech synthesis.
+const heClips = import.meta.glob<string>("./audio/words-he/*.mp3", { eager: true, query: "?url", import: "default" });
+const heClip = (name: string) => heClips[`./audio/words-he/${name}.mp3`];
+
 const withAudio = (form: WordForm, name: string): WordForm => ({
   ...form,
   audio: clip(name),
+  hebrew_audio: heClip(name),
   also: form.also?.map((f, i) => ({ ...f, audio: clip(`${name}-${i + 2}`) })),
 });
 

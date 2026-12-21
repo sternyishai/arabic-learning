@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
-import type { Word } from "@arabic/lesson-types";
+import type { Word, WordForm } from "@arabic/lesson-types";
 import { useLang } from "../../shared/i18n";
 import { pickWord, progressKey, recordScore } from "../../shared/progress";
 import { Seg } from "../../shared/Seg";
@@ -8,6 +8,7 @@ import { useLesson } from "../../lessons/LessonLayout";
 import { RECORDING_ENABLED, useRecorder } from "./recorder";
 import { GEMINI_ENABLED, loadGeminiSettings, rateWithGemini, type GeminiRating } from "./gemini";
 import { GeminiKeyPanel } from "./GeminiKeyPanel";
+import { isAbort, keepScreenOn, loadDelay, playClip, saveDelay, sayHebrew, sleep, unlockAudio } from "./handsFree";
 
 type Grader = "self" | "gemini";
 
@@ -43,6 +44,12 @@ export function PracticePage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const rec = useRecorder();
+  // Hands-free: the page says the word, waits `delay` seconds, plays the answer, and moves on
+  const [handsFree, setHandsFree] = useState(false);
+  const [delay, setDelayState] = useState(loadDelay);
+  const [countdown, setCountdown] = useState<number | null>(null);
+  // counts every new word, so hands-free restarts even when the same word comes again
+  const [turn, setTurn] = useState(0);
 
   const setGrader = (g: Grader) => { localStorage.setItem("grader", g); setGraderState(g); };
 
@@ -61,6 +68,7 @@ export function PracticePage() {
     resetAttempt();
     const w = pickWord(words, progress, plural, skip, round);
     setWord(w);
+    setTurn((n) => n + 1);
     // a word that was already seen means the round is over and a new one starts with it
     if (w) setSeen(round.has(w.id) ? new Set([w.id]) : new Set(round).add(w.id));
   };
@@ -74,6 +82,53 @@ export function PracticePage() {
     resetAttempt();
     setPlural(pl);
   };
+
+  const nextRef = useRef(next);
+  nextRef.current = next;
+
+  const setDelay = (n: number) => {
+    const v = Math.min(60, Math.max(1, Math.round(n) || 1));
+    saveDelay(v); setDelayState(v);
+  };
+
+  const toggleHandsFree = () => {
+    if (!handsFree) unlockAudio(); // from the tap, so the page may play sound by itself later
+    resetAttempt(); setCountdown(null);
+    setHandsFree(!handsFree);
+  };
+
+  // keep the screen on while hands-free runs
+  useEffect(() => {
+    if (!handsFree) return;
+    const ac = new AbortController();
+    keepScreenOn(ac.signal);
+    return () => ac.abort();
+  }, [handsFree]);
+
+  // One hands-free step per word: say the Hebrew, count down, show and play the answer
+  // (singular, then plural if there is one), pause, next word. Stopping aborts it.
+  useEffect(() => {
+    if (!handsFree || !word) return;
+    const ac = new AbortController();
+    const s = ac.signal;
+    const asked = showPlural ? word.plural! : word.singular;
+    (async () => {
+      await sayHebrew((showPlural && word.plural?.hebrew) || word.hebrew, asked.hebrew_audio, s);
+      for (let i = delay; i > 0; i--) { setCountdown(i); await sleep(1000, s); }
+      setCountdown(null);
+      setAnswerShown(true);
+      let played = false;
+      for (const f of [word.singular, word.plural]) {
+        if (!f?.audio) continue;
+        await playClip(f.audio, s);
+        await sleep(700, s);
+        played = true;
+      }
+      await sleep(played ? 2000 : 4000, s); // time to repeat it out loud
+      nextRef.current(word.id);
+    })().catch((e) => { if (!isAbort(e)) setError(String(e)); });
+    return () => ac.abort();
+  }, [handsFree, turn, showPlural]);
 
   const save = (score: number) => {
     if (!word) return;
@@ -112,7 +167,21 @@ export function PracticePage() {
           <Seg value={grader} onChange={setGrader} title={t("rate_title")}
             options={[{ value: "self", label: t("rate_self") }, { value: "gemini", label: "Gemini 🎧" }]} />
         )}
+        <button className={`hf-toggle ${handsFree ? "on" : ""}`} aria-pressed={handsFree}
+          title={t("hands_free_title")} onClick={toggleHandsFree}>
+          🚗 {t("hands_free")}
+        </button>
       </div>
+
+      {handsFree && (
+        <div className="hf-bar">
+          <label>
+            {t("hf_delay")}
+            <input type="number" min={1} max={60} value={delay} onChange={(e) => setDelay(Number(e.target.value))} />
+          </label>
+          <button className="btn hf-stop" onClick={toggleHandsFree}>■ {t("hf_stop")}</button>
+        </div>
+      )}
 
       {needsKey && (
         <GeminiKeyPanel settings={gemini} onSave={(s) => { setGemini(s); setEditingKey(false); }} />
@@ -126,7 +195,12 @@ export function PracticePage() {
         </div>
 
         <div className="answer">
-          {answerShown && form ? (
+          {answerShown && form && handsFree && word ? (
+            <div className="hf-forms">
+              <HandsFreeForm label={t("singular")} form={word.singular} />
+              {word.plural && <HandsFreeForm label={t("plural")} form={word.plural} />}
+            </div>
+          ) : answerShown && form ? (
             <div className="options">
               {[form, ...(form.also ?? [])].map((f, i) => (
                 <div className="option" key={f.arabic}>
@@ -137,12 +211,16 @@ export function PracticePage() {
                 </div>
               ))}
             </div>
+          ) : handsFree ? (
+            <div className="hidden-answer hf-count">
+              {countdown != null ? `${t("hf_answer_in")} ${countdown}…` : t("hf_listen")}
+            </div>
           ) : (
             <div className="hidden-answer">{t("try_memory")}</div>
           )}
         </div>
 
-        {RECORDING_ENABLED && (
+        {RECORDING_ENABLED && !handsFree && (
           <div className="rec-wrap">
             <button className={`rec ${rec.recording ? "live" : ""}`} title={t("record")} onClick={rec.toggle}>
               {rec.recording ? "■" : "🎙"}
@@ -152,7 +230,7 @@ export function PracticePage() {
           </div>
         )}
 
-        <div className="actions">
+        {!handsFree && <div className="actions">
           <button className="btn" onClick={() => setAnswerShown(true)} disabled={answerShown}>{t("show_answer")}</button>
           {grader === "gemini" && (
             <button className="btn primary" id="send" onClick={askGemini} disabled={!rec.blob || busy || !gemini.key || rating != null}>
@@ -160,7 +238,7 @@ export function PracticePage() {
             </button>
           )}
           <button className="btn" onClick={() => next(word?.id)}>{t("next_word")}</button>
-        </div>
+        </div>}
 
         {busy && <div className="status"><span className="spinner" />{t("gemini_waiting")}</div>}
         {(error || rec.error) && <div className="error">{error || t("mic_error") + rec.error}</div>}
@@ -175,7 +253,7 @@ export function PracticePage() {
           </div>
         )}
 
-        {grader === "self" && answerShown && word && (
+        {grader === "self" && answerShown && word && !handsFree && (
           <div className="self-rate">
             {rated == null ? (
               <>
@@ -202,5 +280,21 @@ export function PracticePage() {
         </div>
       )}
     </section>
+  );
+}
+
+/** One form of the answer in hands-free mode: big, no controls (the page plays it) */
+function HandsFreeForm({ label, form }: { label: string; form: WordForm }) {
+  return (
+    <div className="hf-form">
+      <div className="hf-label">{label}</div>
+      {[form, ...(form.also ?? [])].map((f) => (
+        <div className="option" key={f.arabic}>
+          <div className="ar">{f.arabic}</div>
+          <div className="he">{f.hebrew_letters}</div>
+          <div className="lat">{f.latin}</div>
+        </div>
+      ))}
+    </div>
   );
 }
