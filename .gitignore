@@ -20,3 +20,6 @@ dist/
 
 # Personal React learning workspace (/teach)
 learning/
+
+# Claude Code agent worktrees (full checkouts: nx would see every project twice)
+.claude/worktrees/
