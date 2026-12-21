@@ -6,7 +6,7 @@
   {
    "id": "family-01",
    "topic": "family",
-   "hebrew": "אבא",
+   "hebrew": "אַבָּא",
    "singular": {
     "hebrew_letters": "אַבּ",
     "arabic": "أب",
@@ -18,7 +18,7 @@
   {
    "id": "family-02",
    "topic": "family",
-   "hebrew": "אמא",
+   "hebrew": "אִמָּא",
    "singular": {
     "hebrew_letters": "אֻם",
     "arabic": "أم",
@@ -30,14 +30,14 @@
   {
    "id": "family-03",
    "topic": "family",
-   "hebrew": "אח",
+   "hebrew": "אָח",
    "singular": {
     "hebrew_letters": "אַח'",
     "arabic": "أخ",
     "latin": "akh"
    },
    "plural": {
-    "hebrew": "אחים",
+    "hebrew": "אַחִים",
     "hebrew_letters": "אִחְ'וֶה",
     "arabic": "إخوة",
     "latin": "ikhwe"
@@ -47,14 +47,14 @@
   {
    "id": "family-04",
    "topic": "family",
-   "hebrew": "אחות",
+   "hebrew": "אָחוֹת",
    "singular": {
     "hebrew_letters": "אֻחְ'ת",
     "arabic": "أخت",
     "latin": "ukht"
    },
    "plural": {
-    "hebrew": "אחיות",
+    "hebrew": "אֲחָיוֹת",
     "hebrew_letters": "חַ'וַאת",
     "arabic": "خوات",
     "latin": "khawat"
@@ -64,14 +64,14 @@
   {
    "id": "family-05",
    "topic": "family",
-   "hebrew": "בן",
+   "hebrew": "בֵּן",
    "singular": {
     "hebrew_letters": "אִבְּן",
     "arabic": "ابن",
     "latin": "ibn"
    },
    "plural": {
-    "hebrew": "בנים",
+    "hebrew": "בָּנִים",
     "hebrew_letters": "אַבְּנַאא'",
     "arabic": "أبناء",
     "latin": "abna'"
@@ -81,14 +81,14 @@
   {
    "id": "family-06",
    "topic": "family",
-   "hebrew": "בת / ילדה",
+   "hebrew": "בַּת / יַלְדָּה",
    "singular": {
     "hebrew_letters": "בִּנֶת",
     "arabic": "بنت",
     "latin": "binet"
    },
    "plural": {
-    "hebrew": "בנות / ילדות",
+    "hebrew": "בָּנוֹת / יְלָדוֹת",
     "hebrew_letters": "בַּנַאת",
     "arabic": "بنات",
     "latin": "banat"
@@ -98,14 +98,14 @@
   {
    "id": "family-07",
    "topic": "family",
-   "hebrew": "ילד",
+   "hebrew": "יֶלֶד",
    "singular": {
     "hebrew_letters": "וַלַד",
     "arabic": "ولد",
     "latin": "walad"
    },
    "plural": {
-    "hebrew": "ילדים",
+    "hebrew": "יְלָדִים",
     "hebrew_letters": "אַוְלַאד",
     "arabic": "أولاد",
     "latin": "awlad"
@@ -115,14 +115,14 @@
   {
    "id": "family-08",
    "topic": "family",
-   "hebrew": "תינוק",
+   "hebrew": "תִּינוֹק",
    "singular": {
     "hebrew_letters": "טִפֶל",
     "arabic": "طفل",
     "latin": "tifel"
    },
    "plural": {
-    "hebrew": "תינוקות",
+    "hebrew": "תִּינוֹקוֹת",
     "hebrew_letters": "אַטְפַאל",
     "arabic": "أطفال",
     "latin": "atfal"
@@ -132,14 +132,14 @@
   {
    "id": "family-09",
    "topic": "family",
-   "hebrew": "נכד",
+   "hebrew": "נֶכֶד",
    "singular": {
     "hebrew_letters": "חַ'פִיד",
     "arabic": "حفيد",
     "latin": "hafid"
    },
    "plural": {
-    "hebrew": "נכדים",
+    "hebrew": "נְכָדִים",
     "hebrew_letters": "אַחְ'פַאד",
     "arabic": "أحفاد",
     "latin": "ahfad"
@@ -149,7 +149,7 @@
   {
    "id": "family-10",
    "topic": "family",
-   "hebrew": "חתן",
+   "hebrew": "חָתָן",
    "singular": {
     "hebrew_letters": "עַרִיס",
     "arabic": "عريس",
@@ -161,7 +161,7 @@
   {
    "id": "family-11",
    "topic": "family",
-   "hebrew": "כלה",
+   "hebrew": "כַּלָּה",
    "singular": {
     "hebrew_letters": "עַרוּס",
     "arabic": "عروس",
@@ -173,7 +173,7 @@
   {
    "id": "family-12",
    "topic": "family",
-   "hebrew": "חתונה",
+   "hebrew": "חֲתֻנָּה",
    "singular": {
     "hebrew_letters": "עֹרְס",
     "arabic": "عرس",
@@ -185,7 +185,7 @@
   {
    "id": "family-13",
    "topic": "family",
-   "hebrew": "מאורס",
+   "hebrew": "מְאֹרָס",
    "singular": {
     "hebrew_letters": "חַ'טִיבּ",
     "arabic": "خطيب",
@@ -197,7 +197,7 @@
   {
    "id": "family-14",
    "topic": "family",
-   "hebrew": "אירוסין",
+   "hebrew": "אֵרוּסִין",
    "singular": {
     "hebrew_letters": "חֹ'טְבֶּה",
     "arabic": "خطبة",
@@ -209,14 +209,14 @@
   {
    "id": "family-15",
    "topic": "family",
-   "hebrew": "נשוי",
+   "hebrew": "נָשׂוּי",
    "singular": {
     "hebrew_letters": "מִתְגַ'וֶז",
     "arabic": "متجوز",
     "latin": "mitjawez"
    },
    "plural": {
-    "hebrew": "נשואים",
+    "hebrew": "נְשׂוּאִים",
     "hebrew_letters": "מִתְגַ'וְזִין",
     "arabic": "متجوزين",
     "latin": "mitjawzin"
@@ -226,14 +226,14 @@
   {
    "id": "family-16",
    "topic": "family",
-   "hebrew": "רווק",
+   "hebrew": "רַוָּק",
    "singular": {
     "hebrew_letters": "עַזַאבִּי",
     "arabic": "عزابي",
     "latin": "'azabi"
    },
    "plural": {
-    "hebrew": "רווקים",
+    "hebrew": "רַוָּקִים",
     "hebrew_letters": "עַזַאבִּיִין",
     "arabic": "عزابيين",
     "latin": "'azabiyyin"
@@ -243,7 +243,7 @@
   {
    "id": "family-17",
    "topic": "family",
-   "hebrew": "נפטר",
+   "hebrew": "נִפְטַר",
    "singular": {
     "hebrew_letters": "תְוַפַא",
     "arabic": "توفى",
@@ -255,7 +255,7 @@
   {
    "id": "family-18",
    "topic": "family",
-   "hebrew": "נולד",
+   "hebrew": "נוֹלַד",
    "singular": {
     "hebrew_letters": "אִנְוַלַד",
     "arabic": "انولد",
@@ -267,7 +267,7 @@
   {
    "id": "family-19",
    "topic": "family",
-   "hebrew": "דוד מצד האב",
+   "hebrew": "דּוֹד מִצַּד הָאָב",
    "singular": {
     "hebrew_letters": "עַאם",
     "arabic": "عم",
@@ -279,7 +279,7 @@
   {
    "id": "family-20",
    "topic": "family",
-   "hebrew": "דוד מצד האם",
+   "hebrew": "דּוֹד מִצַּד הָאֵם",
    "singular": {
     "hebrew_letters": "חַ'אַל",
     "arabic": "خال",
@@ -291,7 +291,7 @@
   {
    "id": "family-21",
    "topic": "family",
-   "hebrew": "סבא",
+   "hebrew": "סַבָּא",
    "singular": {
     "hebrew_letters": "גִ'ד",
     "arabic": "جد",
@@ -303,7 +303,7 @@
   {
    "id": "family-22",
    "topic": "family",
-   "hebrew": "סבתא",
+   "hebrew": "סַבְתָּא",
    "singular": {
     "hebrew_letters": "גִ'דֶה",
     "arabic": "جدة",
@@ -315,14 +315,14 @@
   {
    "id": "family-23",
    "topic": "family",
-   "hebrew": "משפחה",
+   "hebrew": "מִשְׁפָּחָה",
    "singular": {
     "hebrew_letters": "עֶילֶה",
     "arabic": "عيلة",
     "latin": "'ele"
    },
    "plural": {
-    "hebrew": "משפחות",
+    "hebrew": "מִשְׁפָּחוֹת",
     "hebrew_letters": "עִיַאל",
     "arabic": "عيال",
     "latin": "'iyal"
@@ -332,14 +332,14 @@
   {
    "id": "family-24",
    "topic": "family",
-   "hebrew": "חמולה",
+   "hebrew": "חַמוּלָה",
    "singular": {
     "hebrew_letters": "חַמוּלֶה",
     "arabic": "حمولة",
     "latin": "hamule"
    },
    "plural": {
-    "hebrew": "חמולות",
+    "hebrew": "חַמוּלוֹת",
     "hebrew_letters": "חַמַאֶיל",
     "arabic": "حمايل",
     "latin": "hamayel"
@@ -349,7 +349,7 @@
   {
    "id": "family-25",
    "topic": "family",
-   "hebrew": "שמחה",
+   "hebrew": "שִׂמְחָה",
    "singular": {
     "hebrew_letters": "פַרְחַה",
     "arabic": "فرحة",
@@ -361,14 +361,14 @@
   {
    "id": "family-26",
    "topic": "family",
-   "hebrew": "בחור",
+   "hebrew": "בָּחוּר",
    "singular": {
     "hebrew_letters": "שַׁאבּ",
     "arabic": "شاب",
     "latin": "shabb"
    },
    "plural": {
-    "hebrew": "בחורים",
+    "hebrew": "בַּחוּרִים",
     "hebrew_letters": "שַׁבַּאבּ",
     "arabic": "شباب",
     "latin": "shabab"
@@ -378,14 +378,14 @@
   {
    "id": "family-27",
    "topic": "family",
-   "hebrew": "בחורה",
+   "hebrew": "בַּחוּרָה",
    "singular": {
     "hebrew_letters": "צַבַּאיַה",
     "arabic": "صبية",
     "latin": "sabaya"
    },
    "plural": {
-    "hebrew": "בחורות",
+    "hebrew": "בַּחוּרוֹת",
     "hebrew_letters": "צַבַּיַאת",
     "arabic": "صبيات",
     "latin": "sabayat"
@@ -395,14 +395,14 @@
   {
    "id": "house-01",
    "topic": "house",
-   "hebrew": "בית",
+   "hebrew": "בַּיִת",
    "singular": {
     "hebrew_letters": "דַאר",
     "arabic": "دار",
     "latin": "dar"
    },
    "plural": {
-    "hebrew": "בתים",
+    "hebrew": "בָּתִּים",
     "hebrew_letters": "דוּר",
     "arabic": "دور",
     "latin": "dur"
@@ -412,14 +412,14 @@
   {
    "id": "house-02",
    "topic": "house",
-   "hebrew": "בית",
+   "hebrew": "בַּיִת",
    "singular": {
     "hebrew_letters": "בֶּית",
     "arabic": "بيت",
     "latin": "beit"
    },
    "plural": {
-    "hebrew": "בתים",
+    "hebrew": "בָּתִּים",
     "hebrew_letters": "בֻּיוּת",
     "arabic": "بيوت",
     "latin": "byut"
@@ -429,14 +429,14 @@
   {
    "id": "house-03",
    "topic": "house",
-   "hebrew": "דלת",
+   "hebrew": "דֶּלֶת",
    "singular": {
     "hebrew_letters": "בַּאבּ",
     "arabic": "باب",
     "latin": "bab"
    },
    "plural": {
-    "hebrew": "דלתות",
+    "hebrew": "דְּלָתוֹת",
     "hebrew_letters": "אַבּוַאבּ",
     "arabic": "أبواب",
     "latin": "abwab"
@@ -446,14 +446,14 @@
   {
    "id": "house-04",
    "topic": "house",
-   "hebrew": "חלון",
+   "hebrew": "חַלּוֹן",
    "singular": {
     "hebrew_letters": "שֻׁבַּאכּ",
     "arabic": "شباك",
     "latin": "shubbak"
    },
    "plural": {
-    "hebrew": "חלונות",
+    "hebrew": "חַלּוֹנוֹת",
     "hebrew_letters": "שַׁבַּאבִּיכּ",
     "arabic": "شبابيك",
     "latin": "shababik"
@@ -463,14 +463,14 @@
   {
    "id": "house-05",
    "topic": "house",
-   "hebrew": "קיר",
+   "hebrew": "קִיר",
    "singular": {
     "hebrew_letters": "חֶיט",
     "arabic": "حيط",
     "latin": "heit"
    },
    "plural": {
-    "hebrew": "קירות",
+    "hebrew": "קִירוֹת",
     "hebrew_letters": "חִיטַאן",
     "arabic": "حيطان",
     "latin": "hitan"
@@ -480,14 +480,14 @@
   {
    "id": "house-06",
    "topic": "house",
-   "hebrew": "קומה",
+   "hebrew": "קוֹמָה",
    "singular": {
     "hebrew_letters": "טַאבֶּק",
     "arabic": "طابق",
     "latin": "tabek"
    },
    "plural": {
-    "hebrew": "קומות",
+    "hebrew": "קוֹמוֹת",
     "hebrew_letters": "טַוַאבֶּק",
     "arabic": "طوابق",
     "latin": "tawabek"
@@ -497,7 +497,7 @@
   {
    "id": "house-07",
    "topic": "house",
-   "hebrew": "גג",
+   "hebrew": "גַּג",
    "singular": {
     "hebrew_letters": "סַטֶח",
     "arabic": "سطح",
@@ -509,7 +509,7 @@
   {
    "id": "house-08",
    "topic": "house",
-   "hebrew": "מרתף",
+   "hebrew": "מַרְתֵּף",
    "singular": {
     "hebrew_letters": "קַבּוּ",
     "arabic": "قبو",
@@ -521,7 +521,7 @@
   {
    "id": "house-09",
    "topic": "house",
-   "hebrew": "גינה / חצר",
+   "hebrew": "גִּנָּה / חָצֵר",
    "singular": {
     "hebrew_letters": "חוֹשׁ",
     "arabic": "حوش",
@@ -533,7 +533,7 @@
   {
    "id": "house-10",
    "topic": "house",
-   "hebrew": "מחסן",
+   "hebrew": "מַחְסָן",
    "singular": {
     "hebrew_letters": "מַחְ'זַן",
     "arabic": "مخزن",
@@ -545,14 +545,14 @@
   {
    "id": "house-11",
    "topic": "house",
-   "hebrew": "כסא",
+   "hebrew": "כִּסֵּא",
    "singular": {
     "hebrew_letters": "כֻּרְסִי",
     "arabic": "كرسي",
     "latin": "kursi"
    },
    "plural": {
-    "hebrew": "כסאות",
+    "hebrew": "כִּסְאוֹת",
     "hebrew_letters": "כַּרַאסִי",
     "arabic": "كراسي",
     "latin": "karasi"
@@ -562,14 +562,14 @@
   {
    "id": "house-12",
    "topic": "house",
-   "hebrew": "שולחן",
+   "hebrew": "שֻׁלְחָן",
    "singular": {
     "hebrew_letters": "טַאוּלֶה",
     "arabic": "طاولة",
     "latin": "tawle"
    },
    "plural": {
-    "hebrew": "שולחנות",
+    "hebrew": "שֻׁלְחָנוֹת",
     "hebrew_letters": "טַאוּלַאת",
     "arabic": "طاولات",
     "latin": "tawlat"
@@ -579,14 +579,14 @@
   {
    "id": "house-13",
    "topic": "house",
-   "hebrew": "ארון",
+   "hebrew": "אָרוֹן",
    "singular": {
     "hebrew_letters": "חַ'זַאנֶה",
     "arabic": "خزانة",
     "latin": "khazane"
    },
    "plural": {
-    "hebrew": "ארונות",
+    "hebrew": "אֲרוֹנוֹת",
     "hebrew_letters": "חַ'זַאֶ'ין",
     "arabic": "خزاين",
     "latin": "khazayen"
@@ -596,7 +596,7 @@
   {
    "id": "house-14",
    "topic": "house",
-   "hebrew": "מטבח",
+   "hebrew": "מִטְבָּח",
    "singular": {
     "hebrew_letters": "מַטְבַּח'",
     "arabic": "مطبخ",
@@ -608,7 +608,7 @@
   {
    "id": "house-15",
    "topic": "house",
-   "hebrew": "סלון",
+   "hebrew": "סָלוֹן",
    "singular": {
     "hebrew_letters": "סַאלוּן",
     "arabic": "صالون",
@@ -620,14 +620,14 @@
   {
    "id": "house-16",
    "topic": "house",
-   "hebrew": "חדר",
+   "hebrew": "חֶדֶר",
    "singular": {
     "hebrew_letters": "עֻ'רְפֶה",
     "arabic": "غرفة",
     "latin": "ghurfe"
    },
    "plural": {
-    "hebrew": "חדרים",
+    "hebrew": "חֲדָרִים",
     "hebrew_letters": "עֻ'רַף",
     "arabic": "غرف",
     "latin": "ghuraf"
@@ -637,7 +637,7 @@
   {
    "id": "house-17",
    "topic": "house",
-   "hebrew": "מיטה או מזרן",
+   "hebrew": "מִטָּה אוֹ מִזְרָן",
    "singular": {
     "hebrew_letters": "תַחְ'ת",
     "arabic": "تخت",
@@ -651,7 +651,7 @@
     ]
    },
    "plural": {
-    "hebrew": "מיטות או מזרנים",
+    "hebrew": "מִטּוֹת אוֹ מִזְרָנִים",
     "hebrew_letters": "תְח'וּת",
     "arabic": "تخوت",
     "latin": "tkhut",
@@ -668,7 +668,7 @@
   {
    "id": "house-18",
    "topic": "house",
-   "hebrew": "שירותים",
+   "hebrew": "שֵׁרוּתִים",
    "singular": {
     "hebrew_letters": "חַמַאם",
     "arabic": "حمام",
@@ -680,7 +680,7 @@
   {
    "id": "house-19",
    "topic": "house",
-   "hebrew": "מקלחת",
+   "hebrew": "מִקְלַחַת",
    "singular": {
     "hebrew_letters": "דֻשׁ",
     "arabic": "دوش",
@@ -692,7 +692,7 @@
   {
    "id": "house-20",
    "topic": "house",
-   "hebrew": "ברז",
+   "hebrew": "בֶּרֶז",
    "singular": {
     "hebrew_letters": "חַנַפִיֶה",
     "arabic": "حنفية",
@@ -704,14 +704,14 @@
   {
    "id": "house-21",
    "topic": "house",
-   "hebrew": "אורח",
+   "hebrew": "אוֹרֵחַ",
    "singular": {
     "hebrew_letters": "דֶיף",
     "arabic": "ضيف",
     "latin": "deif"
    },
    "plural": {
-    "hebrew": "אורחים",
+    "hebrew": "אוֹרְחִים",
     "hebrew_letters": "דְיוּף",
     "arabic": "ضيوف",
     "latin": "dyuf"
