@@ -1,3 +1,9 @@
+# [1.11.0](https://github.com/sternyishai/arabic-learning/compare/v1.10.0...v1.11.0) (2026-12-21)
+
+### Features
+
+* **versioning:** implement version check and add version.json generation ([3869ca9](https://github.com/sternyishai/arabic-learning/commit/3869ca94ae5ace607da1654a3f64d82ed9e5493f))
+
 # [1.10.0](https://github.com/sternyishai/arabic-learning/compare/v1.9.1...v1.10.0) (2026-12-21)
 
 ### Features
