@@ -4,7 +4,10 @@ import { RouterProvider } from "react-router";
 import { router } from "./app/router";
 import { LangProvider } from "./shared/i18n";
 import { ThemeProvider } from "./shared/theme";
+import { startVersionCheck } from "./shared/versionCheck";
 import "./styles.css";
+
+startVersionCheck();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

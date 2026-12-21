@@ -33,6 +33,9 @@
     "targets": {
       "dev": {
         "continuous": true
+      },
+      "build": {
+        "inputs": ["production", "^production", "{workspaceRoot}/package.json"]
       }
     }
   }
