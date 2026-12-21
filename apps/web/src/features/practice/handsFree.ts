@@ -3,7 +3,7 @@
 // each takes an AbortSignal so stopping or leaving the page cuts the sequence at once.
 
 const DELAY_KEY = "handsFreeDelay";
-export const DEFAULT_DELAY = 5;
+export const DEFAULT_DELAY = 2;
 
 export function loadDelay(): number {
   const n = Number(localStorage.getItem(DELAY_KEY));
