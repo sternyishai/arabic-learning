@@ -1,3 +1,9 @@
+## [1.9.1](https://github.com/sternyishai/arabic-learning/compare/v1.9.0...v1.9.1) (2026-12-21)
+
+### Bug Fixes
+
+* **practice:** update default hands-free delay to 2 seconds ([03ae524](https://github.com/sternyishai/arabic-learning/commit/03ae5245dffeea99e66f3ea874e6cb5ff6ab0efc))
+
 # [1.9.0](https://github.com/sternyishai/arabic-learning/compare/v1.8.0...v1.9.0) (2026-12-21)
 
 ### Features
