@@ -1,3 +1,10 @@
+# [1.9.0](https://github.com/sternyishai/arabic-learning/compare/v1.8.0...v1.9.0) (2026-12-21)
+
+### Features
+
+* **lesson1:** add nikud to the Hebrew meanings ([d44944a](https://github.com/sternyishai/arabic-learning/commit/d44944a786a0ad07717f129a93992cf28cfef5a2))
+* **practice:** hands-free mode for practicing on the road ([3e3d4c6](https://github.com/sternyishai/arabic-learning/commit/3e3d4c62bb01e286256a435629a1f536d908b4e9))
+
 # [1.8.0](https://github.com/sternyishai/arabic-learning/compare/v1.7.1...v1.8.0) (2026-12-20)
 
 ### Features
