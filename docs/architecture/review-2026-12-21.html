@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Architecture review: arabic-learning (whole repo, toward a backend)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+</script>
+<style>
+  .deep { background: linear-gradient(135deg, #0f172a, #1e293b); }
+  .seam { border-style: dashed !important; }
+  .chip { font-family: ui-monospace, monospace; font-size: 11px; }
+</style>
+</head>
+<body class="bg-stone-50 text-slate-900 font-sans">
+<main class="max-w-6xl mx-auto px-6 py-12 space-y-14">
+
+<header class="space-y-3">
+  <p class="text-sm text-slate-500">arabic-learning · whole repo · 2026-12-21 · goal: an app with a backend (login, LLM conversation, grading, …)</p>
+  <h1 class="text-3xl font-bold">Getting the repo ready for a backend</h1>
+  <div class="rounded bg-amber-50 border border-amber-300 p-3 text-sm">Snapshot from before two decisions: the backend is <b>Python</b> (ADR 0001), so "Decision first" and candidate A's shared TS core no longer apply; and the Mac apps <b>stay supported</b>, so candidate F is rejected. The current plan is <a class="underline" href="ROADMAP.md">ROADMAP.md</a>.</div>
+  <div class="flex flex-wrap gap-4 text-xs text-slate-600">
+    <span class="flex items-center gap-1"><span class="inline-block w-4 h-3 border border-slate-500 bg-white"></span> module</span>
+    <span class="flex items-center gap-1"><span class="inline-block w-4 h-3 border-2 border-dashed border-sky-600"></span> seam</span>
+    <span class="flex items-center gap-1"><span class="inline-block w-4 h-0.5 bg-red-600"></span> leakage / drift</span>
+    <span class="flex items-center gap-1"><span class="inline-block w-4 h-3 deep"></span> deep module</span>
+  </div>
+  <p class="text-xs text-slate-500">No GLOSSARY.md or ADRs yet. Domain terms come from the code: <b>Lesson</b>, <b>Topic</b>, <b>Word</b>, <b>Form</b> (singular/plural/also), <b>Round</b>, <b>Attempt</b>, <b>Score</b>, <b>Box</b> (Leitner), <b>Progress</b>, <b>Grader</b> (self / Gemini / Instinct), <b>Conversation</b>.</p>
+</header>
+
+<!-- Where the repo is today -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
+  <h2 class="text-xl font-semibold">Today: the same domain written twice</h2>
+  <div class="rounded-lg border border-slate-200 p-2">
+<pre class="mermaid">
+flowchart LR
+  subgraph TS["TypeScript: apps/web (GitHub Pages)"]
+    PP[PracticePage<br/>Round + hands-free + grading state]
+    PR[shared/progress.ts<br/>Leitner + pickWord]
+    GT[gemini.ts<br/>prompt + key in browser]
+    LS[(localStorage<br/>progress + 7 settings keys)]
+  end
+  subgraph PY["Python: libs/python + local-server + telegram-bot (Mac only)"]
+    PRA[practice.py<br/>Leitner + pick_words + prompts]
+    GR[graders.py<br/>Gemini + Instinct]
+    SV[server.py + index.html<br/>second web UI]
+    BOT[bot.py]
+    PJ[(progress.json)]
+    IM[imessage.py]
+  end
+  L[(libs/lessons/lesson1<br/>words.json + audio)]
+  PP --> PR --> LS
+  PP --> GT
+  L --> PP
+  L -.read raw JSON.-> PRA
+  SV --> GR --> PRA --> PJ
+  BOT --> GR
+  GR --> IM
+  PR -.drifted.- PRA
+  GT -.drifted.- GR
+  linkStyle 10,11 stroke:#dc2626,stroke-width:2px
+</pre>
+  </div>
+  <ul class="text-sm text-slate-700 list-disc ml-6 space-y-1">
+    <li><b>The copies have already drifted.</b> The Gemini prompt in TS lists the "also" right answers. The Python one doesn't, even though <span class="font-mono">gemini.ts:41</span> says "Same prompt as graders.py".</li>
+    <li>Web practice goes through every Word once per Round and falls back to singular for Words with no plural. <span class="font-mono">server.py next_word</span> drops those Words and has no Rounds.</li>
+    <li>Progress is kept twice: <span class="font-mono">progress.json</span> and <span class="font-mono">localStorage</span>, never merged. The README says so.</li>
+  </ul>
+</section>
+
+<section id="candidates" class="space-y-12">
+
+<!-- A -->
+<article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+  <div class="flex flex-wrap items-center gap-2">
+    <h2 class="text-xl font-semibold mr-2">A · One Practice core module, used by both the app and the backend</h2>
+    <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">Strong</span>
+    <span class="px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-700">in-process</span>
+  </div>
+  <ul class="font-mono text-sm text-slate-600">
+    <li>apps/web/src/shared/progress.ts (recordScore, pickWord, progressKey)</li>
+    <li>apps/web/src/features/practice/PracticePage.tsx (Round: seen, turn, next, switchForm, "asked Form" ×5)</li>
+    <li>libs/python/arabic_core/practice.py (update, pick_words) · apps/local-server/server.py (next_word)</li>
+  </ul>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-2">Before: rules spread across 4 places in 2 languages</p>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div class="border border-red-400 rounded p-2 bg-red-50"><b>progress.ts</b><br>Box moves, pickWord</div>
+        <div class="border border-red-400 rounded p-2 bg-red-50"><b>PracticePage</b><br>Round reset rule, asked Form</div>
+        <div class="border border-red-400 rounded p-2 bg-red-50"><b>practice.py</b><br>Box moves (copy), pick_words (older)</div>
+        <div class="border border-red-400 rounded p-2 bg-red-50"><b>server.py</b><br>plural filter, "-pl" key stripping</div>
+      </div>
+      <p class="text-xs text-red-600 mt-2">A backend would make this a third copy.</p>
+    </div>
+    <div>
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-2">After: one pure module in libs/</p>
+      <div class="deep text-white rounded-lg p-4">
+        <div class="font-semibold">Practice core <span class="text-slate-400 font-normal text-xs">(libs/practice)</span></div>
+        <div class="text-xs text-slate-300 mt-1">Score → Box · pick next Word in a Round · asked Form + its progress key · Round counter</div>
+        <div class="text-xs text-sky-300 mt-2">no storage, no React, no network: data in, data out</div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 mt-2 text-xs">
+        <div class="border border-slate-400 rounded p-2 bg-white text-center">web app</div>
+        <div class="border border-slate-400 rounded p-2 bg-white text-center">backend</div>
+      </div>
+    </div>
+  </div>
+  <p><b>Problem:</b> the rules that decide what to learn next are the heart of the product, but they're split across a React page, a shared file and a Python script, and they've already started to disagree.</p>
+  <p><b>Solution:</b> move them into one pure module next to <span class="font-mono">lesson-types</span>. The web page shrinks to rendering, and a backend can import the same rules instead of rewriting them.</p>
+  <ul class="list-disc ml-6 text-sm text-slate-700">
+    <li>Round rules finally get tests</li>
+    <li>Backend reuses, doesn't rewrite</li>
+    <li>Ends the TS/Python drift</li>
+    <li>PracticePage loses ~60 lines</li>
+  </ul>
+  <div class="rounded bg-amber-50 border border-amber-300 p-3 text-sm">⚠ This only pays off if the backend is <b>TypeScript</b>. See "Decision first" below.</div>
+</article>
+
+<!-- B -->
+<article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+  <div class="flex flex-wrap items-center gap-2">
+    <h2 class="text-xl font-semibold mr-2">B · A Progress store seam (where login plugs in)</h2>
+    <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">Strong</span>
+    <span class="px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-700">ports &amp; adapters</span>
+  </div>
+  <ul class="font-mono text-sm text-slate-600">
+    <li>apps/web/src/shared/progress.ts (loadProgress / saveProgress / clearProgress)</li>
+    <li>apps/web/src/lessons/LessonLayout.tsx (LessonState owns progress)</li>
+    <li>localStorage, also used by: gemini.ts, handsFree.ts, PracticePage ("grader"), theme.tsx, i18n.tsx, catalog.ts</li>
+  </ul>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-2">Before: localStorage used directly from 7 files</p>
+      <div class="relative rounded-lg border border-slate-200 p-4 bg-stone-50">
+        <div class="flex flex-wrap gap-1 mb-3">
+          <span class="chip border border-red-400 rounded px-1 bg-white">progress:lesson1</span>
+          <span class="chip border border-red-400 rounded px-1 bg-white">grader</span>
+          <span class="chip border border-red-400 rounded px-1 bg-white">gemini_key</span>
+          <span class="chip border border-red-400 rounded px-1 bg-white">gemini_model</span>
+          <span class="chip border border-red-400 rounded px-1 bg-white">handsFreeDelay</span>
+          <span class="chip border border-red-400 rounded px-1 bg-white">lang</span>
+          <span class="chip border border-red-400 rounded px-1 bg-white">theme</span>
+          <span class="chip border border-red-400 rounded px-1 bg-white">lesson</span>
+        </div>
+        <div class="text-center text-xs text-slate-500">↓ each file reads/writes its own key ↓</div>
+        <div class="border border-slate-400 rounded p-2 bg-white text-center text-sm mt-2">localStorage (one browser, one device)</div>
+      </div>
+    </div>
+    <div>
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-2">After: one store, two adapters</p>
+      <div class="rounded-lg border border-slate-200 p-4 bg-stone-50">
+        <div class="border border-slate-400 rounded p-2 bg-white text-sm mb-2 text-center">pages: read Progress + Settings, record an Attempt</div>
+        <div class="deep text-white rounded-lg p-4">
+          <div class="font-semibold">Learner store</div>
+          <div class="text-xs text-slate-300">Progress per Lesson · learner Settings · optimistic update</div>
+          <div class="seam border-2 border-sky-400 rounded mt-3 p-2 text-xs grid grid-cols-2 gap-2">
+            <div class="bg-slate-700 rounded p-1 text-center">local adapter<br><span class="text-slate-400">guest / offline</span></div>
+            <div class="bg-slate-700 rounded p-1 text-center">backend adapter<br><span class="text-slate-400">logged-in, synced</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p><b>Problem:</b> once there's a login, Progress and settings need to follow the learner across devices. Right now every feature writes straight to localStorage, so adding sync would mean touching all 7 files.</p>
+  <p><b>Solution:</b> one Learner store that owns Progress and settings. The local adapter is what you have today; the backend adapter comes with login. Recording a Score goes through the store, so the backend can apply the Practice core rules itself.</p>
+  <ul class="list-disc ml-6 text-sm text-slate-700">
+    <li>Login touches one module</li>
+    <li>Guest mode stays free</li>
+    <li>In-memory adapter for page tests</li>
+    <li>Two adapters make the seam real</li>
+  </ul>
+</article>
+
+<!-- C -->
+<article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+  <div class="flex flex-wrap items-center gap-2">
+    <h2 class="text-xl font-semibold mr-2">C · Grade an Attempt on the backend</h2>
+    <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">Strong</span>
+    <span class="px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-700">ports &amp; adapters</span>
+  </div>
+  <ul class="font-mono text-sm text-slate-600">
+    <li>apps/web/src/features/practice/gemini.ts · GeminiKeyPanel.tsx · recorder.ts (toWav16k)</li>
+    <li>apps/web/src/features/practice/PracticePage.tsx (grader, gemini, editingKey, busy, rating, askGemini)</li>
+    <li>libs/python/arabic_core/graders.py · apps/local-server/server.py (attempt)</li>
+  </ul>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="rounded-lg border border-slate-200 bg-white p-2">
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-1 px-2">Before</p>
+<pre class="mermaid">
+sequenceDiagram
+  participant P as PracticePage
+  participant LS as localStorage
+  participant G as Gemini (Google)
+  P->>LS: read gemini_key
+  P->>P: toWav16k + base64 + build prompt
+  P->>G: POST with user's own key
+  G-->>P: rating JSON
+  P->>P: recordScore
+  P->>LS: save progress
+</pre>
+    </div>
+    <div class="rounded-lg border border-slate-200 bg-white p-2">
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-1 px-2">After</p>
+<pre class="mermaid">
+sequenceDiagram
+  participant P as PracticePage
+  participant B as Backend: Attempt
+  participant GR as Grader seam
+  P->>B: audio + Word + Form (logged in)
+  B->>GR: grade (Gemini / later others)
+  GR-->>B: Score + feedback
+  B->>B: Practice core: Box move, save Progress
+  B-->>P: feedback + new Progress
+</pre>
+    </div>
+  </div>
+  <p><b>Problem:</b> Gemini grading is dev-only because the only way to use it today is to paste an API key into the browser. The grading logic (prompt, schema, audio conversion) exists in both languages and has drifted. <span class="font-mono">server.py attempt</span> already has the right shape (grade, then record, in one step), but it's Mac-only.</p>
+  <p><b>Solution:</b> on the backend, recording an Attempt becomes one step: grade it, update the Box, and send back the feedback. Self, Gemini and Instinct are adapters at a Grader seam, so there are already three. The page stops handling keys and conversion.</p>
+  <ul class="list-disc ml-6 text-sm text-slate-700">
+    <li>Gemini ships to production</li>
+    <li>No API key in the browser</li>
+    <li>One prompt, one place</li>
+    <li>Delete GeminiKeyPanel, toWav16k on client</li>
+    <li>Fake grader for tests</li>
+  </ul>
+</article>
+
+<!-- D -->
+<article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+  <div class="flex flex-wrap items-center gap-2">
+    <h2 class="text-xl font-semibold mr-2">D · A Coach module for every LLM prompt, including Conversation</h2>
+    <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Worth exploring</span>
+    <span class="px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-700">ports &amp; adapters</span>
+  </div>
+  <ul class="font-mono text-sm text-slate-600">
+    <li>practice.py: brief_message, attempt_message, converse_message (+ an inline 4th in cmd_drill)</li>
+    <li>graders.py: _gemini_prompt · gemini.ts: prompt, SCHEMA</li>
+  </ul>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-2">Before: 6 prompts, 3 files, 2 languages</p>
+      <div class="space-y-1 font-mono text-xs">
+        <div class="border-l-4 border-red-400 bg-red-50 p-1">practice.brief_message</div>
+        <div class="border-l-4 border-red-400 bg-red-50 p-1">practice.attempt_message</div>
+        <div class="border-l-4 border-red-400 bg-red-50 p-1">practice.converse_message</div>
+        <div class="border-l-4 border-red-400 bg-red-50 p-1">practice.cmd_drill inline text</div>
+        <div class="border-l-4 border-red-400 bg-red-50 p-1">graders._gemini_prompt</div>
+        <div class="border-l-4 border-red-400 bg-red-50 p-1">gemini.ts prompt()</div>
+      </div>
+    </div>
+    <div>
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-2">After</p>
+      <div class="deep text-white rounded-lg p-4">
+        <div class="font-semibold">Coach</div>
+        <div class="text-xs text-slate-300 mt-1">knows the Lesson, the learner's weak Words (from Progress), the dialect rules · builds grading + Conversation prompts</div>
+        <div class="seam border-2 border-sky-400 rounded mt-3 p-2 text-xs grid grid-cols-2 gap-2">
+          <div class="bg-slate-700 rounded p-1 text-center">Gemini</div>
+          <div class="bg-slate-700 rounded p-1 text-center">next model</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p><b>Problem:</b> LLM conversation exists today only over iMessage with Instinct, and it can't run on a server. Its prompts sit next to unrelated CLI code, and the teaching rules (throat letters, emphatics, Levantine is fine) are copied into each prompt.</p>
+  <p><b>Solution:</b> on the backend, a Coach module owns how the app talks to an LLM about a Lesson. Conversation and grading both use it, and the model provider sits behind a seam. Wait until you build Conversation; it's a direction, not a refactor to do now.</p>
+  <ul class="list-disc ml-6 text-sm text-slate-700">
+    <li>Teaching rules written once</li>
+    <li>Conversation can use Progress</li>
+    <li>Snapshot-test prompts</li>
+  </ul>
+</article>
+
+<!-- E -->
+<article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+  <div class="flex flex-wrap items-center gap-2">
+    <h2 class="text-xl font-semibold mr-2">E · Lessons as data, loaded by one module</h2>
+    <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Worth exploring</span>
+    <span class="px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-700">in-process</span>
+  </div>
+  <ul class="font-mono text-sm text-slate-600">
+    <li>libs/lessons/lesson1/index.ts (audio glob conventions, topics, recordings hard-coded)</li>
+    <li>libs/lessons/lesson1/meta.ts · package.json · apps/web/package.json · apps/web/src/lessons/catalog.ts</li>
+    <li>practice.py (reads words.json raw, topics ["family","house"] hard-coded) · server.py (LESSON = 1)</li>
+  </ul>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-2">Before: adding lesson2 = 6 edits</p>
+      <ol class="text-xs space-y-1 list-decimal ml-5">
+        <li>copy index.ts (glob + naming rules)</li>
+        <li>write meta.ts</li>
+        <li>write package.json</li>
+        <li>add to apps/web/package.json</li>
+        <li>add to catalog.ts</li>
+        <li class="text-red-600">Python: edit topic choices, LESSON const</li>
+      </ol>
+    </div>
+    <div>
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-2">After: drop a folder</p>
+      <div class="flex gap-3 items-center">
+        <div class="border border-slate-400 rounded p-2 bg-white text-xs font-mono">lessonN/<br>&nbsp;lesson.json<br>&nbsp;words.json<br>&nbsp;audio/…</div>
+        <div class="text-slate-400">→</div>
+        <div class="deep text-white rounded-lg p-3 text-xs flex-1"><b class="text-sm">Lesson catalog</b><br>finds lessons, applies audio naming rules once, serves the same Lesson to app and backend</div>
+      </div>
+    </div>
+  </div>
+  <p><b>Problem:</b> each Lesson is a small module that mostly repeats the audio naming rules and registration code. With a backend (and later, lessons you don't ship inside the app bundle), the rules for loading a Lesson should exist once.</p>
+  <p><b>Solution:</b> a Lesson is just data (words, topics, recordings) and one catalog module applies the rules. Do it before lesson2, not after lesson5.</p>
+  <ul class="list-disc ml-6 text-sm text-slate-700">
+    <li>New Lesson = new folder</li>
+    <li>Audio naming rule in one place</li>
+    <li>catalog.test covers every Lesson</li>
+  </ul>
+</article>
+
+<!-- F -->
+<article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+  <div class="flex flex-wrap items-center gap-2">
+    <h2 class="text-xl font-semibold mr-2">F · Retire the Mac-only second app (keep Instinct as an adapter, or let it go)</h2>
+    <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-slate-200 text-slate-700">Speculative</span>
+    <span class="px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-700">product decision</span>
+  </div>
+  <ul class="font-mono text-sm text-slate-600">
+    <li>apps/local-server/server.py + index.html (491 lines: a second Practice/Lessons/Progress UI)</li>
+    <li>apps/telegram-bot/bot.py · libs/python/arabic_core/*</li>
+  </ul>
+  <div class="grid md:grid-cols-3 gap-3 text-xs">
+    <div class="border border-slate-300 rounded p-3 bg-white"><b>Deletion test on local-server's UI</b><br>Practice, Lessons and Progress already exist in apps/web. Deleting the UI loses only the Instinct chat tab.</div>
+    <div class="border border-slate-300 rounded p-3 bg-white"><b>What can't move to a server</b><br>imessage.py (AppleScript + chat.db) runs only on your Mac. It can be a Grader adapter only while the Mac stays on.</div>
+    <div class="border border-slate-300 rounded p-3 bg-white"><b>Telegram bot</b><br>Could become a thin client of the backend (same login, same Progress) instead of its own Python stack.</div>
+  </div>
+  <p><b>Problem:</b> there are two apps with their own Progress, graders and prompts, and every domain rule has to be changed in both.</p>
+  <p><b>Solution:</b> once the backend handles grading and Conversation, freeze or delete the Python apps. Keep Instinct only if it still adds something Gemini or Conversation doesn't.</p>
+</article>
+
+<!-- G -->
+<article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-3">
+  <div class="flex flex-wrap items-center gap-2">
+    <h2 class="text-xl font-semibold mr-2">G · From the first report: the hands-free step</h2>
+    <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Worth exploring</span>
+    <span class="px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-700">ports &amp; adapters</span>
+  </div>
+  <p class="text-sm">Still a good idea: move the say → countdown → reveal → play → next sequence out of the PracticePage <span class="font-mono">useEffect</span> and into <span class="font-mono">handsFree.ts</span>, behind a voice seam. But it's client-only and doesn't help the backend, so it now comes after A–C. The Round part of the first report becomes part of A.</p>
+</article>
+
+</section>
+
+<!-- Decision -->
+<section class="rounded-xl border-2 border-amber-400 bg-amber-50 p-6 space-y-3">
+  <h2 class="text-xl font-semibold">Decision first: what language is the backend?</h2>
+  <div class="grid md:grid-cols-2 gap-4 text-sm">
+    <div class="bg-white rounded p-4 border border-amber-200">
+      <b>TypeScript (Node, in this Nx repo)</b> <span class="text-emerald-700">(leaning this way)</span>
+      <ul class="list-disc ml-5 mt-1 text-slate-700">
+        <li>One Practice core (A) and <span class="font-mono">lesson-types</span> shared by app and backend</li>
+        <li>The Python code that can't move to a server (iMessage) is the part you'd leave behind anyway</li>
+        <li>Grading in Python is ~60 lines to port</li>
+      </ul>
+    </div>
+    <div class="bg-white rounded p-4 border border-amber-200">
+      <b>Python (grow arabic_core)</b>
+      <ul class="list-disc ml-5 mt-1 text-slate-700">
+        <li>Reuses graders.py and ffmpeg conversion</li>
+        <li>But the Practice rules then live in 2 languages forever. A only works if the client stops running the rules (server decides the next Word), and that breaks offline hands-free.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="top-recommendation" class="rounded-xl border-2 border-emerald-500 bg-emerald-50 p-6 space-y-3">
+  <h2 class="text-xl font-semibold">Top recommendation: A, then B, then C</h2>
+  <p class="text-sm"><b>A (Practice core)</b> is the safest first step. It's pure and in-process, you can do it today without a backend, and it pays off right away: the Round rules get tests and PracticePage gets smaller. It's also what a TypeScript backend will import on day one. <b>B (Learner store)</b> is the seam where login plugs in. Build it with only the local adapter now, so adding login later means writing one new adapter, not editing 7 files. <b>C (grading on the backend)</b> is the first feature that needs a server, and it gets Gemini into production. D and E come when you build Conversation and lesson2. F follows from C.</p>
+</section>
+
+</main>
+</body>
+</html>
