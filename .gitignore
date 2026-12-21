@@ -17,3 +17,6 @@ recordings/
 node_modules/
 dist/
 .nx/
+
+# Personal React learning workspace (/teach)
+learning/
