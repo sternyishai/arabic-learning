@@ -1,3 +1,9 @@
+# [1.10.0](https://github.com/sternyishai/arabic-learning/compare/v1.9.1...v1.10.0) (2026-12-21)
+
+### Features
+
+* **docs:** add glossary and backend architecture documentation ([2f9b056](https://github.com/sternyishai/arabic-learning/commit/2f9b056e9d7f9dd479ddf77d0c067c000f326027))
+
 ## [1.9.1](https://github.com/sternyishai/arabic-learning/compare/v1.9.0...v1.9.1) (2026-12-21)
 
 ### Bug Fixes
