@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useLocation, useNavigate, useNavigation, useParams } from "react-router";
+import { Moon, Sun } from "lucide-react";
 import { useLang, type Key } from "../shared/i18n";
 import { Seg } from "../shared/Seg";
 import { useTheme } from "../shared/theme";
@@ -39,8 +40,8 @@ export function RootLayout() {
           <Seg options={[{ value: "en", label: "EN" }, { value: "he", label: "עב" }]} value={lang} onChange={setLang} />
         </div>
         <Seg title={t("theme")} value={theme} onChange={setTheme} options={[
-          { value: "light", label: "☀︎", ariaLabel: t("theme_light") },
-          { value: "dark", label: "☾", ariaLabel: t("theme_dark") },
+          { value: "light", label: <Sun className="icon" />, ariaLabel: t("theme_light") },
+          { value: "dark", label: <Moon className="icon" />, ariaLabel: t("theme_dark") },
         ]} />
         {known && (
           <nav>

@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
+
 export interface SegOption<T extends string> {
   value: T;
-  label: string;
+  label: ReactNode;
   disabled?: boolean;
   /** Spoken name, for icon-only labels */
   ariaLabel?: string;

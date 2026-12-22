@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Eye, EyeOff, Shuffle, Volume2 } from "lucide-react";
 import type { Word, WordForm } from "@arabic/lesson-types";
 import { useLang } from "../../shared/i18n";
 import { useLesson } from "../../lessons/LessonLayout";
@@ -9,7 +10,7 @@ const player = new Audio();
 function PlayBtn({ src }: { src?: string }) {
   if (!src) return null;
   return (
-    <button className="play-btn" title="▶" onClick={() => { player.src = src; player.play(); }}>🔊</button>
+    <button className="play-btn" title="▶" aria-label="▶" onClick={() => { player.src = src; player.play(); }}><Volume2 className="icon" /></button>
   );
 }
 
@@ -20,7 +21,7 @@ const join = (f: WordForm | null, key: "arabic" | "latin") => options(f).map((o)
 /** Hebrew letters with a play button for each right answer */
 function Spellings({ form }: { form: WordForm | null }) {
   return <>{options(form).map((o, i) => (
-    <span key={o.arabic}>{i > 0 && " · "}{o.hebrew_letters} <PlayBtn src={o.audio} /></span>
+    <span key={o.arabic}>{i > 0 && " · "}<span lang="he">{o.hebrew_letters}</span> <PlayBtn src={o.audio} /></span>
   ))}</>;
 }
 
@@ -55,10 +56,10 @@ function TopicWords({ title, words }: { title: string; words: Word[] }) {
         <div className="words-tools">
           {/* always laid out, only hidden, so showing it never moves the shuffle button,
               which stays last, at the edge */}
-          <button className="btn" disabled={hidden.size === words.length} onClick={() => setHidden(new Set(words.map((w) => w.id)))}>🙈 {t("hide_all")}</button>
-          <button className="btn" disabled={hidden.size === 0} onClick={() => setHidden(new Set())}>👁 {t("show_all")}</button>
+          <button className="btn" disabled={hidden.size === words.length} onClick={() => setHidden(new Set(words.map((w) => w.id)))}><EyeOff className="icon" /> {t("hide_all")}</button>
+          <button className="btn" disabled={hidden.size === 0} onClick={() => setHidden(new Set())}><Eye className="icon" /> {t("show_all")}</button>
           <button className={"btn" + (order ? "" : " is-hidden")} disabled={!order} aria-hidden={!order} onClick={() => setOrder(null)}>{t("original_order")}</button>
-          <button className="btn" onClick={shuffle}>🔀 {t("shuffle_words")}</button>
+          <button className="btn" onClick={shuffle}><Shuffle className="icon" /> {t("shuffle_words")}</button>
         </div>
       </div>
       <div className="card">
@@ -74,9 +75,9 @@ function TopicWords({ title, words }: { title: string; words: Word[] }) {
                   <tr key={w.id} className={isHidden ? "is-covered" : undefined}>
                     <td className="row-toggle">
                       <button className="play-btn" title={t(isHidden ? "show_answer" : "hide_answer")} aria-label={t(isHidden ? "show_answer" : "hide_answer")}
-                        onClick={() => toggle(w.id)}>{isHidden ? "👁" : "🙈"}</button>
+                        onClick={() => toggle(w.id)}>{isHidden ? <Eye className="icon" /> : <EyeOff className="icon" />}</button>
                     </td>
-                    <td className="rtl">{w.hebrew}</td>
+                    <td className="rtl" lang="he">{w.hebrew}</td>
                     {/* the answer stays laid out while covered, so columns never change width;
                         inert keeps its play buttons out of reach until it is shown */}
                     {[

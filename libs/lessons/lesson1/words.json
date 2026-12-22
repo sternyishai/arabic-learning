@@ -32,13 +32,13 @@
    "topic": "family",
    "hebrew": "אָח",
    "singular": {
-    "hebrew_letters": "אַח'",
+    "hebrew_letters": "אַח׳",
     "arabic": "أخ",
     "latin": "akh"
    },
    "plural": {
     "hebrew": "אַחִים",
-    "hebrew_letters": "אִחְ'וֶה",
+    "hebrew_letters": "אִחְ׳וֶה",
     "arabic": "إخوة",
     "latin": "ikhwe"
    },
@@ -49,13 +49,13 @@
    "topic": "family",
    "hebrew": "אָחוֹת",
    "singular": {
-    "hebrew_letters": "אֻחְ'ת",
+    "hebrew_letters": "אֻחְ׳ת",
     "arabic": "أخت",
     "latin": "ukht"
    },
    "plural": {
     "hebrew": "אֲחָיוֹת",
-    "hebrew_letters": "חַ'וַאת",
+    "hebrew_letters": "חַ׳וַאת",
     "arabic": "خوات",
     "latin": "khawat"
    },
@@ -72,7 +72,7 @@
    },
    "plural": {
     "hebrew": "בָּנִים",
-    "hebrew_letters": "אַבְּנַאא'",
+    "hebrew_letters": "אַבְּנַאא׳",
     "arabic": "أبناء",
     "latin": "abna'"
    },
@@ -134,13 +134,13 @@
    "topic": "family",
    "hebrew": "נֶכֶד",
    "singular": {
-    "hebrew_letters": "חַ'פִיד",
+    "hebrew_letters": "חַ׳פִיד",
     "arabic": "حفيد",
     "latin": "hafid"
    },
    "plural": {
     "hebrew": "נְכָדִים",
-    "hebrew_letters": "אַחְ'פַאד",
+    "hebrew_letters": "אַחְ׳פַאד",
     "arabic": "أحفاد",
     "latin": "ahfad"
    },
@@ -187,7 +187,7 @@
    "topic": "family",
    "hebrew": "מְאֹרָס",
    "singular": {
-    "hebrew_letters": "חַ'טִיבּ",
+    "hebrew_letters": "חַ׳טִיבּ",
     "arabic": "خطيب",
     "latin": "khatib"
    },
@@ -199,7 +199,7 @@
    "topic": "family",
    "hebrew": "אֵרוּסִין",
    "singular": {
-    "hebrew_letters": "חֹ'טְבֶּה",
+    "hebrew_letters": "חֹ׳טְבֶּה",
     "arabic": "خطبة",
     "latin": "khutbe"
    },
@@ -211,13 +211,13 @@
    "topic": "family",
    "hebrew": "נָשׂוּי",
    "singular": {
-    "hebrew_letters": "מִתְגַ'וֶז",
+    "hebrew_letters": "מִתְגַ׳וֶז",
     "arabic": "متجوز",
     "latin": "mitjawez"
    },
    "plural": {
     "hebrew": "נְשׂוּאִים",
-    "hebrew_letters": "מִתְגַ'וְזִין",
+    "hebrew_letters": "מִתְגַ׳וְזִין",
     "arabic": "متجوزين",
     "latin": "mitjawzin"
    },
@@ -281,7 +281,7 @@
    "topic": "family",
    "hebrew": "דּוֹד מִצַּד הָאֵם",
    "singular": {
-    "hebrew_letters": "חַ'אַל",
+    "hebrew_letters": "חַ׳אַל",
     "arabic": "خال",
     "latin": "khal"
    },
@@ -293,7 +293,7 @@
    "topic": "family",
    "hebrew": "סַבָּא",
    "singular": {
-    "hebrew_letters": "גִ'ד",
+    "hebrew_letters": "גִ׳ד",
     "arabic": "جد",
     "latin": "jidd"
    },
@@ -305,7 +305,7 @@
    "topic": "family",
    "hebrew": "סַבְתָּא",
    "singular": {
-    "hebrew_letters": "גִ'דֶה",
+    "hebrew_letters": "גִ׳דֶה",
     "arabic": "جدة",
     "latin": "jidde"
    },
@@ -535,7 +535,7 @@
    "topic": "house",
    "hebrew": "מַחְסָן",
    "singular": {
-    "hebrew_letters": "מַחְ'זַן",
+    "hebrew_letters": "מַחְ׳זַן",
     "arabic": "مخزن",
     "latin": "makhzan"
    },
@@ -581,13 +581,13 @@
    "topic": "house",
    "hebrew": "אָרוֹן",
    "singular": {
-    "hebrew_letters": "חַ'זַאנֶה",
+    "hebrew_letters": "חַ׳זַאנֶה",
     "arabic": "خزانة",
     "latin": "khazane"
    },
    "plural": {
     "hebrew": "אֲרוֹנוֹת",
-    "hebrew_letters": "חַ'זַאֶ'ין",
+    "hebrew_letters": "חַ׳זַאֶ׳ין",
     "arabic": "خزاين",
     "latin": "khazayen"
    },
@@ -598,7 +598,7 @@
    "topic": "house",
    "hebrew": "מִטְבָּח",
    "singular": {
-    "hebrew_letters": "מַטְבַּח'",
+    "hebrew_letters": "מַטְבַּח׳",
     "arabic": "مطبخ",
     "latin": "matbakh"
    },
@@ -622,13 +622,13 @@
    "topic": "house",
    "hebrew": "חֶדֶר",
    "singular": {
-    "hebrew_letters": "עֻ'רְפֶה",
+    "hebrew_letters": "עֻ׳רְפֶה",
     "arabic": "غرفة",
     "latin": "ghurfe"
    },
    "plural": {
     "hebrew": "חֲדָרִים",
-    "hebrew_letters": "עֻ'רַף",
+    "hebrew_letters": "עֻ׳רַף",
     "arabic": "غرف",
     "latin": "ghuraf"
    },
@@ -639,7 +639,7 @@
    "topic": "house",
    "hebrew": "מִטָּה אוֹ מִזְרָן",
    "singular": {
-    "hebrew_letters": "תַחְ'ת",
+    "hebrew_letters": "תַחְ׳ת",
     "arabic": "تخت",
     "latin": "takht",
     "also": [
@@ -652,7 +652,7 @@
    },
    "plural": {
     "hebrew": "מִטּוֹת אוֹ מִזְרָנִים",
-    "hebrew_letters": "תְח'וּת",
+    "hebrew_letters": "תְח׳וּת",
     "arabic": "تخوت",
     "latin": "tkhut",
     "also": [
