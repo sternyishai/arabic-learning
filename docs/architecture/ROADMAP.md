@@ -4,6 +4,19 @@ Improvements found in the architecture review of 2026-12-21 (the full visual rep
 [review-2026-12-21.html](review-2026-12-21.html)). Do them one per session, in this order. Each item has a
 prompt you can paste into a new Claude Code session.
 
+## Start here: your first prompt in a new session
+
+Open a new Claude Code session at the repo root and paste:
+
+```
+Read docs/architecture/ROADMAP.md and docs/adr/, then do the first item that is not ticked (☐).
+Follow the ground rules in the roadmap: start with /mattpocock-skills:grilling on the module's shape,
+then build it with /mattpocock-skills:tdd. When it's done, tick the item in the roadmap.
+```
+
+This always picks up the next open item, so the same prompt works for every session. To pick a specific
+item instead, use the prompt under that item.
+
 ## Ground rules for every item
 
 - Read [docs/adr/](../adr/) first. ADR 0001: the future backend is **Python** (FastAPI), and the Mac apps
