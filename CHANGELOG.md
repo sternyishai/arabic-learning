@@ -1,3 +1,9 @@
+# [1.12.0](https://github.com/sternyishai/arabic-learning/compare/v1.11.2...v1.12.0) (2026-12-22)
+
+### Features
+
+* **web:** arabic → hebrew direction in words and practice ([e4a288f](https://github.com/sternyishai/arabic-learning/commit/e4a288f6ed161a4bd3546fc6839f807a549d1e74))
+
 ## [1.11.2](https://github.com/sternyishai/arabic-learning/compare/v1.11.1...v1.11.2) (2026-12-22)
 
 ### Bug Fixes
