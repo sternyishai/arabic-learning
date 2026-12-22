@@ -1,3 +1,9 @@
+# [1.13.0](https://github.com/sternyishai/arabic-learning/compare/v1.12.0...v1.13.0) (2026-12-22)
+
+### Features
+
+* **practice:** add mixed direction mode for word guessing and update UI options ([e159c55](https://github.com/sternyishai/arabic-learning/commit/e159c55f892d9dd39bc9082b28a964b48bb43164))
+
 # [1.12.0](https://github.com/sternyishai/arabic-learning/compare/v1.11.2...v1.12.0) (2026-12-22)
 
 ### Features
