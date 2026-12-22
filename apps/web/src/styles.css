@@ -1,3 +1,23 @@
+  /* Bundled Noto Sans Hebrew (static Hebrew subsets from @fontsource/noto-sans-hebrew 5.3.1, OFL:
+     public/fonts/noto-sans-hebrew-OFL.txt). Some devices' own Hebrew fonts misplace niqqud
+     (a sin dot drawn as a shin dot, a shuruk dot outside its vav), so every word marked lang="he"
+     uses this font. unicode-range keeps it to Hebrew characters only. */
+  @font-face {
+    font-family: "Noto Sans Hebrew";
+    src: url("./fonts/noto-sans-hebrew-hebrew-400-normal.woff2") format("woff2");
+    font-style: normal; font-weight: 400; font-display: swap;
+    unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+  }
+  @font-face {
+    font-family: "Noto Sans Hebrew";
+    src: url("./fonts/noto-sans-hebrew-hebrew-700-normal.woff2") format("woff2");
+    font-style: normal; font-weight: 700; font-display: swap;
+    unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+  }
+  /* only 400 and 700 are bundled: no faux bold or slant, which smears the points */
+  [lang="he"] { font-family: "Noto Sans Hebrew", -apple-system, BlinkMacSystemFont, "Segoe UI", "Arial Hebrew", sans-serif;
+                font-synthesis: none; }
+
   :root {
     color-scheme: light;
     --bg: #f6f3ee; --card: #fffdf9; --ink: #2b2622; --muted: #7a7068; --line: #e6dfd5;
@@ -49,7 +69,7 @@
   .prompt { text-align: center; }
   .prompt .label { color: var(--muted); font-size: 14px; }
   .prompt .round { color: var(--muted); font-size: 12px; margin-top: 2px; }
-  .prompt .hebrew { font-size: 44px; font-weight: 650; margin: 6px 0 2px; direction: rtl; }
+  .prompt .hebrew { font-size: 44px; font-weight: 700; margin: 6px 0 2px; direction: rtl; }
   .answer { text-align: center; margin: 14px 0 4px; min-height: 64px; }
   .answer .ar { font-size: 34px; direction: rtl; }
   .answer .he { font-size: 22px; direction: rtl; color: var(--accent); }

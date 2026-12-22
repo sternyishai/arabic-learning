@@ -191,7 +191,7 @@ export function PracticePage() {
         <div className="prompt">
           <div className="label">{t(showPlural ? "how_say_plural" : "how_say")}</div>
           {words.length > 0 && <div className="round">{Math.min(seen.size, words.length)} / {words.length}</div>}
-          <div className="hebrew">{(showPlural && word?.plural?.hebrew) || word?.hebrew || "…"}</div>
+          <div className="hebrew" lang="he">{(showPlural && word?.plural?.hebrew) || word?.hebrew || "…"}</div>
         </div>
 
         <div className="answer">
@@ -205,7 +205,7 @@ export function PracticePage() {
               {[form, ...(form.also ?? [])].map((f, i) => (
                 <div className="option" key={f.arabic}>
                   <div className="ar">{f.arabic}</div>
-                  <div className="he">{f.hebrew_letters}</div>
+                  <div className="he" lang="he">{f.hebrew_letters}</div>
                   <div className="lat">{f.latin}</div>
                   {f.audio && <audio key={f.audio} controls autoPlay={i === 0} src={f.audio} />}
                 </div>
@@ -291,7 +291,7 @@ function HandsFreeForm({ label, form }: { label: string; form: WordForm }) {
       {[form, ...(form.also ?? [])].map((f) => (
         <div className="option" key={f.arabic}>
           <div className="ar">{f.arabic}</div>
-          <div className="he">{f.hebrew_letters}</div>
+          <div className="he" lang="he">{f.hebrew_letters}</div>
           <div className="lat">{f.latin}</div>
         </div>
       ))}

@@ -20,7 +20,7 @@ const join = (f: WordForm | null, key: "arabic" | "latin") => options(f).map((o)
 /** Hebrew letters with a play button for each right answer */
 function Spellings({ form }: { form: WordForm | null }) {
   return <>{options(form).map((o, i) => (
-    <span key={o.arabic}>{i > 0 && " · "}{o.hebrew_letters} <PlayBtn src={o.audio} /></span>
+    <span key={o.arabic}>{i > 0 && " · "}<span lang="he">{o.hebrew_letters}</span> <PlayBtn src={o.audio} /></span>
   ))}</>;
 }
 
@@ -76,7 +76,7 @@ function TopicWords({ title, words }: { title: string; words: Word[] }) {
                       <button className="play-btn" title={t(isHidden ? "show_answer" : "hide_answer")} aria-label={t(isHidden ? "show_answer" : "hide_answer")}
                         onClick={() => toggle(w.id)}>{isHidden ? "👁" : "🙈"}</button>
                     </td>
-                    <td className="rtl">{w.hebrew}</td>
+                    <td className="rtl" lang="he">{w.hebrew}</td>
                     {/* the answer stays laid out while covered, so columns never change width;
                         inert keeps its play buttons out of reach until it is shown */}
                     {[
