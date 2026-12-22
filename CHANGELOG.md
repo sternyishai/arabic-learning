@@ -1,3 +1,9 @@
+## [1.11.2](https://github.com/sternyishai/arabic-learning/compare/v1.11.1...v1.11.2) (2026-12-22)
+
+### Bug Fixes
+
+* **practice:** correct comment punctuation in HandsFreeForm function ([567ff95](https://github.com/sternyishai/arabic-learning/commit/567ff953f604508f9ae08d74ee4810f4f236d769))
+
 ## [1.11.1](https://github.com/sternyishai/arabic-learning/compare/v1.11.0...v1.11.1) (2026-12-22)
 
 ### Bug Fixes
