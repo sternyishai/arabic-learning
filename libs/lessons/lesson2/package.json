@@ -1,0 +1,9 @@
+{
+  "name": "@arabic/lesson2",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./index.ts", "./meta": "./meta.ts" },
+  "dependencies": { "@arabic/lesson-types": "*" },
+  "nx": { "tags": ["scope:lessons", "type:lesson"] }
+}
