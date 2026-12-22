@@ -113,15 +113,19 @@ export function WordsPage() {
   const setDirection = (d: Direction) => { saveDirection(d); setDirectionState(d); };
   return (
     <section>
-      <div className="section-title">{t("teacher_recordings")} · {loc(lesson.title)}</div>
-      <div className="card">
-        {lesson.recordings.map((r) => (
-          <div className="rec-item" key={r.url}>
-            <div className="t">{loc(r.title)}</div>
-            <audio controls preload="none" src={r.url} />
+      {lesson.recordings.length > 0 && (
+        <>
+          <div className="section-title">{t("teacher_recordings")} · {loc(lesson.title)}</div>
+          <div className="card">
+            {lesson.recordings.map((r) => (
+              <div className="rec-item" key={r.url}>
+                <div className="t">{loc(r.title)}</div>
+                <audio controls preload="none" src={r.url} />
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
 
       <div className="controls words-direction">
         <Seg value={direction} onChange={setDirection} title={t("dir_title")}
