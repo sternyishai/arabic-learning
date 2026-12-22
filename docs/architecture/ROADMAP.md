@@ -115,10 +115,37 @@ Do item 5 of docs/architecture/ROADMAP.md (lessons as data). Read the ground rul
 Start with /mattpocock-skills:grilling.
 ```
 
+## 6. AI grader that compares the learner to the teacher ☐ (planning, not building)
+
+**Why:** today's graders (Gemini, Instinct) hear only the learner's recording and a text prompt. The teacher's
+clip of every word is already in the lesson, but nothing compares against it. The goal is a grader that does,
+for words and full sentences, in a Quiz on the website (through a local backend) and in the Telegram bot,
+with the model picked by testing (Gemini, Gemma 4 on Ollama, OpenAI audio; Claude can't hear audio).
+
+**Where:** the Wayfinder map
+[AI grader that compares the learner to the teacher](https://github.com/sternyishai/arabic-learning/issues/7).
+Its tickets are the checklist; work one per session. Terms are in [GLOSSARY.md](../../GLOSSARY.md).
+
+- [ ] [Which models can hear audio and compare two clips?](https://github.com/sternyishai/arabic-learning/issues/8): research done ([findings](https://github.com/sternyishai/arabic-learning/blob/research/audio-grader-models/docs/research/audio-grader-models.md)), close it on the map
+- [ ] [What goes into and comes out of a grader?](https://github.com/sternyishai/arabic-learning/issues/9): **next**, decided together
+- [ ] [Record a test set](https://github.com/sternyishai/arabic-learning/issues/11): yours to do, about 10 recordings, each with your own score
+- [ ] [How is a sentence item stored in lesson data?](https://github.com/sternyishai/arabic-learning/issues/10)
+- [ ] [Model bake-off](https://github.com/sternyishai/arabic-learning/issues/12)
+- [ ] [Local backend shape](https://github.com/sternyishai/arabic-learning/issues/13): check it against ADR 0001 (Python, FastAPI)
+- [ ] [Telegram Quiz flow](https://github.com/sternyishai/arabic-learning/issues/14)
+- [ ] [Website Quiz flow](https://github.com/sternyishai/arabic-learning/issues/15)
+
+**Done when:** every ticket on the map is closed and the spec is ready to hand off for building.
+
+```
+/mattpocock-skills:wayfinder https://github.com/sternyishai/arabic-learning/issues/7
+```
+
 ## Later, with the backend (own design session)
 
 - **Grading on the backend:** one call grades the recording and updates progress; Gemini goes to
-  production; self, Gemini and Instinct as interchangeable graders.
+  production; self, Gemini and Instinct as interchangeable graders. The teacher-compare grader is planned in
+  item 6.
 - **Coach:** one home for every LLM prompt, including the conversation feature.
 - Already decided: FastAPI in `apps/api`, Google sign-in with an email allowlist, frontend stays on GitHub
   Pages, backend stores Progress from the first slice. Still open: whether the backend looks words up by id,
