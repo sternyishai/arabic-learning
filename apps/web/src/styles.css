@@ -81,6 +81,13 @@
   .answer .lat { color: var(--muted); direction: ltr; }
   .answer .options { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 40px; }
   .hidden-answer { color: var(--muted); font-size: var(--fs-sm); padding-top: 18px; }
+  /* Arabic → Hebrew: the Arabic is the prompt, the Hebrew meaning the answer */
+  .prompt-ar { margin: 6px 0 2px; }
+  .prompt-ar .ar { font-size: var(--fs-display); font-weight: 700; direction: rtl; }
+  .prompt-ar .he { font-size: var(--fs-lg); direction: rtl; color: var(--accent); }
+  .prompt-ar .lat { color: var(--muted); direction: ltr; }
+  .answer .meaning { font-size: var(--fs-display-2); font-weight: 700; direction: rtl; }
+  .words-direction { margin: 26px 0 0; }
 
   .actions { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
   .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 10px 18px;
@@ -185,7 +192,7 @@
     .controls { gap: 8px; }
     .controls .seg { flex: 1 1 auto; }
     .seg button { flex: 1; padding: 7px 10px; }
-    .prompt .hebrew { --fs-display: 36px; }
+    .prompt .hebrew, .prompt-ar .ar { --fs-display: 36px; }
     .answer .ar { --fs-display-2: 30px; }
     .rec { width: 76px; height: 76px; }
     .actions { display: grid; grid-template-columns: 1fr 1fr; }

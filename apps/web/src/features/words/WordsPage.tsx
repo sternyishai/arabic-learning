@@ -4,6 +4,8 @@ import type { Word, WordForm } from "@arabic/lesson-types";
 import { useLang } from "../../shared/i18n";
 import { useLesson } from "../../lessons/LessonLayout";
 import { freshShuffle } from "../../shared/shuffle";
+import { Seg } from "../../shared/Seg";
+import { loadDirection, saveDirection, type Direction } from "../../shared/direction";
 
 /** Plays a word clip on click; one shared player so clips never overlap */
 const player = new Audio();
@@ -28,8 +30,9 @@ function Spellings({ form }: { form: WordForm | null }) {
 /** How many past orders a new shuffle stays away from */
 const HISTORY = 5;
 
-/** One topic's table, with its own shuffle buttons */
-function TopicWords({ title, words }: { title: string; words: Word[] }) {
+/** One topic's table, with its own shuffle buttons. `direction` says which side is the answer:
+ *  "he" covers the Arabic columns, "ar" covers the Hebrew one. */
+function TopicWords({ title, words, direction }: { title: string; words: Word[]; direction: Direction }) {
   const { t } = useLang();
   /** null = lesson order; otherwise the shuffled order */
   const [order, setOrder] = useState<Word[] | null>(null);
@@ -77,18 +80,20 @@ function TopicWords({ title, words }: { title: string; words: Word[] }) {
                       <button className="play-btn" title={t(isHidden ? "show_answer" : "hide_answer")} aria-label={t(isHidden ? "show_answer" : "hide_answer")}
                         onClick={() => toggle(w.id)}>{isHidden ? <Eye className="icon" /> : <EyeOff className="icon" />}</button>
                     </td>
-                    <td className="rtl" lang="he">{w.hebrew}</td>
                     {/* the answer stays laid out while covered, so columns never change width;
                         inert keeps its play buttons out of reach until it is shown */}
-                    {[
-                      ["rtl", <Spellings form={w.singular} />],
-                      ["rtl", <Spellings form={w.plural} />],
-                      ["rtl", <>{join(w.singular, "arabic")}{w.plural ? " / " + join(w.plural, "arabic") : ""}</>],
-                      ["ltr", <>{join(w.singular, "latin")}{w.plural ? " / " + join(w.plural, "latin") : ""}</>],
-                    ].map(([dir, content], i) => (
+                    {([
+                      ["rtl", <span lang="he">{w.hebrew}</span>, direction === "ar"],
+                      ["rtl", <Spellings form={w.singular} />, direction === "he"],
+                      ["rtl", <Spellings form={w.plural} />, direction === "he"],
+                      ["rtl", <>{join(w.singular, "arabic")}{w.plural ? " / " + join(w.plural, "arabic") : ""}</>, direction === "he"],
+                      ["ltr", <>{join(w.singular, "latin")}{w.plural ? " / " + join(w.plural, "latin") : ""}</>, direction === "he"],
+                    ] as const).map(([dir, content, isAnswer], i) => isAnswer ? (
                       <td key={i} className={dir + " answer"} onClick={isHidden ? () => toggle(w.id) : undefined}>
                         <span className="ans" inert={isHidden}>{content}</span>
                       </td>
+                    ) : (
+                      <td key={i} className={dir}>{content}</td>
                     ))}
                   </tr>
                 );
@@ -104,6 +109,8 @@ function TopicWords({ title, words }: { title: string; words: Word[] }) {
 export function WordsPage() {
   const { lesson } = useLesson();
   const { t, loc } = useLang();
+  const [direction, setDirectionState] = useState<Direction>(loadDirection);
+  const setDirection = (d: Direction) => { saveDirection(d); setDirectionState(d); };
   return (
     <section>
       <div className="section-title">{t("teacher_recordings")} · {loc(lesson.title)}</div>
@@ -116,12 +123,18 @@ export function WordsPage() {
         ))}
       </div>
 
+      <div className="controls words-direction">
+        <Seg value={direction} onChange={setDirection} title={t("dir_title")}
+          options={[{ value: "he", label: t("dir_he_ar") }, { value: "ar", label: t("dir_ar_he") }]} />
+      </div>
+
       {lesson.topics.map((tp) => (
         <TopicWords
           // a new lesson starts in lesson order
           key={`${lesson.id}/${tp.id}`}
           title={loc(tp)}
           words={lesson.words.filter((w) => w.topic === tp.id)}
+          direction={direction}
         />
       ))}
       <p className="rec-hint">{t("check_note")}</p>

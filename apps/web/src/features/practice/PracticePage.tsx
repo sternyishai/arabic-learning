@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
-import { ArrowRight, Car, Check, Headphones, Mic, Minus, Square, X } from "lucide-react";
+import { ArrowRight, Car, Check, Headphones, Mic, Minus, Square, Volume2, X } from "lucide-react";
 import type { Word, WordForm } from "@arabic/lesson-types";
 import { useLang } from "../../shared/i18n";
 import { pickWord, progressKey, recordScore } from "../../shared/progress";
@@ -26,6 +26,8 @@ export function PracticePage() {
   const [params, setParams] = useSearchParams();
   const topic = lesson.topics.some((tp) => tp.id === params.get("topic")) ? params.get("topic")! : "";
   const plural = params.get("form") === "plural";
+  // dir=ar: show (and play) the Arabic and guess the Hebrew, instead of the other way round
+  const reverse = params.get("dir") === "ar";
   const setParam = (key: string, value: string | null) =>
     setParams((p) => {
       if (value) p.set(key, value); else p.delete(key);
@@ -67,7 +69,7 @@ export function PracticePage() {
 
   const next = (skip?: string, round: ReadonlySet<string> = seen) => {
     resetAttempt();
-    const w = pickWord(words, progress, plural, skip, round);
+    const w = pickWord(words, progress, plural, skip, round, reverse);
     setWord(w);
     setTurn((n) => n + 1);
     // a word that was already seen means the round is over and a new one starts with it
@@ -82,6 +84,13 @@ export function PracticePage() {
     if (pl === showPlural || (pl && !word?.plural)) return;
     resetAttempt();
     setPlural(pl);
+  };
+
+  // Switching direction keeps the same word and round, and only flips what is asked
+  const switchDirection = (d: string) => {
+    if ((d === "ar") === reverse) return;
+    resetAttempt();
+    setParam("dir", d === "ar" ? "ar" : null);
   };
 
   const nextRef = useRef(next);
@@ -106,13 +115,39 @@ export function PracticePage() {
     return () => ac.abort();
   }, [handsFree]);
 
+  // Arabic → Hebrew by hand: play the Arabic as soon as the word shows
+  useEffect(() => {
+    if (handsFree || !reverse || !word) return;
+    const clip = (showPlural ? word.plural! : word.singular).audio;
+    if (!clip) return;
+    const ac = new AbortController();
+    playClip(clip, ac.signal).catch(() => {});
+    return () => ac.abort();
+  }, [handsFree, reverse, turn, showPlural]);
+
   // One hands-free step per word: say the Hebrew, count down, show and play the answer
-  // (singular, then plural if there is one), pause, next word. Stopping aborts it.
+  // (singular, then plural if there is one), pause, next word. Arabic → Hebrew: play the
+  // Arabic, count down, say the Hebrew, play the Arabic again. Stopping aborts it.
   useEffect(() => {
     if (!handsFree || !word) return;
     const ac = new AbortController();
     const s = ac.signal;
     const asked = showPlural ? word.plural! : word.singular;
+    if (reverse) {
+      (async () => {
+        const playArabic = () => (asked.audio ? playClip(asked.audio, s) : sleep(1500, s));
+        await playArabic();
+        for (let i = delay; i > 0; i--) { setCountdown(i); await sleep(1000, s); }
+        setCountdown(null);
+        setAnswerShown(true);
+        await sayHebrew((showPlural && word.plural?.hebrew) || word.hebrew, asked.hebrew_audio, s);
+        await sleep(700, s);
+        await playArabic();
+        await sleep(2000, s);
+        nextRef.current(word.id);
+      })().catch((e) => { if (!isAbort(e)) setError(String(e)); });
+      return () => ac.abort();
+    }
     (async () => {
       await sayHebrew((showPlural && word.plural?.hebrew) || word.hebrew, asked.hebrew_audio, s);
       for (let i = delay; i > 0; i--) { setCountdown(i); await sleep(1000, s); }
@@ -129,11 +164,11 @@ export function PracticePage() {
       nextRef.current(word.id);
     })().catch((e) => { if (!isAbort(e)) setError(String(e)); });
     return () => ac.abort();
-  }, [handsFree, turn, showPlural]);
+  }, [handsFree, turn, showPlural, reverse]);
 
   const save = (score: number) => {
     if (!word) return;
-    setProgress(recordScore(progress, progressKey(word.id, showPlural), score));
+    setProgress(recordScore(progress, progressKey(word.id, showPlural, reverse), score));
     setRated(score);
   };
 
@@ -151,7 +186,10 @@ export function PracticePage() {
   };
 
   const form = word ? (showPlural ? word.plural : word.singular) : null;
-  const needsKey = grader === "gemini" && (!gemini.key || editingKey);
+  const meaning = (showPlural && word?.plural?.hebrew) || word?.hebrew;
+  // Gemini and recording rate Arabic pronunciation, so Arabic → Hebrew is always self-rated
+  const rater: Grader = reverse ? "self" : grader;
+  const needsKey = rater === "gemini" && (!gemini.key || editingKey);
   const hint = rec.recording ? "hint_recording" : rec.blob ? "hint_done" : "hint_idle";
 
   return (
@@ -164,7 +202,9 @@ export function PracticePage() {
             { value: "0", label: t("singular") },
             { value: "1", label: t("plural"), disabled: !!word && !word.plural },
           ]} />
-        {GEMINI_ENABLED && (
+        <Seg value={reverse ? "ar" : "he"} onChange={switchDirection} title={t("dir_title")}
+          options={[{ value: "he", label: t("dir_he_ar") }, { value: "ar", label: t("dir_ar_he") }]} />
+        {GEMINI_ENABLED && !reverse && (
           <Seg value={grader} onChange={setGrader} title={t("rate_title")}
             options={[{ value: "self", label: t("rate_self") }, { value: "gemini", label: <>Gemini <Headphones className="icon" /></> }]} />
         )}
@@ -190,13 +230,29 @@ export function PracticePage() {
 
       <div className="card">
         <div className="prompt">
-          <div className="label">{t(showPlural ? "how_say_plural" : "how_say")}</div>
+          <div className="label">{t(reverse ? (showPlural ? "what_means_plural" : "what_means") : (showPlural ? "how_say_plural" : "how_say"))}</div>
           {words.length > 0 && <div className="round">{Math.min(seen.size, words.length)} / {words.length}</div>}
-          <div className="hebrew" lang="he">{(showPlural && word?.plural?.hebrew) || word?.hebrew || "…"}</div>
+          {reverse ? (
+            <div className="prompt-ar">
+              <div className="ar" lang="ar">
+                {form?.arabic ?? "…"}
+                {form?.audio && !handsFree && (
+                  <button className="play-btn" title="▶" aria-label="▶"
+                    onClick={() => playClip(form.audio!, new AbortController().signal).catch(() => {})}><Volume2 className="icon" /></button>
+                )}
+              </div>
+              {form && <div className="he" lang="he">{form.hebrew_letters}</div>}
+              {form && <div className="lat">{form.latin}</div>}
+            </div>
+          ) : (
+            <div className="hebrew" lang="he">{meaning || "…"}</div>
+          )}
         </div>
 
         <div className="answer">
-          {answerShown && form && handsFree && word ? (
+          {answerShown && reverse && meaning ? (
+            <div className="meaning" lang="he">{meaning}</div>
+          ) : answerShown && form && handsFree && word ? (
             <div className="hf-forms">
               <HandsFreeForm label={t("singular")} form={word.singular} />
               {word.plural && <HandsFreeForm label={t("plural")} form={word.plural} />}
@@ -221,7 +277,7 @@ export function PracticePage() {
           )}
         </div>
 
-        {RECORDING_ENABLED && !handsFree && (
+        {RECORDING_ENABLED && !handsFree && !reverse && (
           <div className="rec-wrap">
             <button className={`rec ${rec.recording ? "live" : ""}`} title={t("record")} onClick={rec.toggle}>
               {rec.recording ? <Square className="icon filled" /> : <Mic className="icon" />}
@@ -233,7 +289,7 @@ export function PracticePage() {
 
         {!handsFree && <div className="actions">
           <button className="btn" onClick={() => setAnswerShown(true)} disabled={answerShown}>{t("show_answer")}</button>
-          {grader === "gemini" && (
+          {rater === "gemini" && (
             <button className="btn primary" id="send" onClick={askGemini} disabled={!rec.blob || busy || !gemini.key || rating != null}>
               {t("get_rating")}
             </button>
@@ -254,7 +310,7 @@ export function PracticePage() {
           </div>
         )}
 
-        {grader === "self" && answerShown && word && !handsFree && (
+        {rater === "self" && answerShown && word && !handsFree && (
           <div className="self-rate">
             {rated == null ? (
               <>
@@ -275,7 +331,7 @@ export function PracticePage() {
         )}
       </div>
 
-      {grader === "gemini" && gemini.key && !editingKey && (
+      {rater === "gemini" && gemini.key && !editingKey && (
         <div className="footer-tools">
           <button className="link-btn" onClick={() => setEditingKey(true)}>{t("gemini_change_key")}</button>
         </div>

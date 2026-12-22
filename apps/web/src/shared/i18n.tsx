@@ -8,6 +8,9 @@ const en = {
   all: "All", singular: "Singular", plural: "Plural",
   rate_self: "Myself", rate_title: "Who rates your recording",
   how_say: "How do you say", how_say_plural: "How do you say (plural)",
+  what_means: "What does it mean?", what_means_plural: "What does it mean? (plural)",
+  dir_title: "Which side is shown and which you guess",
+  dir_he_ar: "Hebrew → Arabic", dir_ar_he: "Arabic → Hebrew",
   record: "Record",
   hint_idle: "Tap to record, tap again to stop (stops by itself after 4s)",
   hint_recording: "Recording… tap to stop",
@@ -33,7 +36,7 @@ const en = {
   go_home: "Back to practice",
   theme: "Theme", theme_light: "Light mode", theme_dark: "Dark mode",
   hands_free: "Hands-free",
-  hands_free_title: "For the road: says the word, plays the answer after a few seconds, and moves on by itself",
+  hands_free_title: "For the road: plays the word, plays the answer after a few seconds, and moves on by itself",
   hf_delay: "Answer after (seconds)", hf_stop: "Stop", hf_answer_in: "Answer in", hf_listen: "Listen…",
 };
 
@@ -43,6 +46,9 @@ const he: Partial<typeof en> = {
   all: "הכל", singular: "יחיד", plural: "רבים",
   rate_self: "אני", rate_title: "מי מדרג את ההקלטה",
   how_say: "איך אומרים", how_say_plural: "איך אומרים ברבים",
+  what_means: "מה זה אומר?", what_means_plural: "מה זה אומר? (רבים)",
+  dir_title: "איזה צד מוצג ואיזה צריך לנחש",
+  dir_he_ar: "עברית ← ערבית", dir_ar_he: "ערבית ← עברית",
   record: "הקלטה",
   hint_idle: "הקישו כדי להקליט, הקישו שוב כדי לעצור (נעצר לבד אחרי 4 שניות)",
   hint_recording: "מקליט… הקישו כדי לעצור",
