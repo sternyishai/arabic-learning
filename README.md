@@ -11,7 +11,7 @@ This is an [Nx](https://nx.dev) monorepo with two kinds of apps:
 
 ## Website (GitHub Pages)
 
-Live: [production](https://sternyishai.github.io/arabic-learning/) · [staging](https://sternyishai.github.io/arabic-learning/staging/) (latest `main`). The repo's **Environments** list (sidebar of the GitHub repo page) also links to each one's current deployment.
+Live: [production](https://sternyishai.github.io/arabic-learning/) · [staging](https://sternyishai.github.io/arabic-learning/staging/) (latest `main`). The repo's **Environments** list (sidebar of the GitHub repo page) also links to each one's current deployment..
 
 ```bash
 nvm use              # Node 26.13 from .nvmrc (semantic-release needs it)
