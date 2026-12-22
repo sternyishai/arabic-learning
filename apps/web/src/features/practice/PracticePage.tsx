@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
-import { ArrowRight, Car, Check, Headphones, Mic, Minus, Square, Volume2, X } from "lucide-react";
+import { ArrowRight, Car, Check, Headphones, Mic, Minus, Shuffle, Square, Volume2, X } from "lucide-react";
 import type { Word, WordForm } from "@arabic/lesson-types";
 import { useLang } from "../../shared/i18n";
 import { pickWord, progressKey, recordScore } from "../../shared/progress";
@@ -26,8 +26,12 @@ export function PracticePage() {
   const [params, setParams] = useSearchParams();
   const topic = lesson.topics.some((tp) => tp.id === params.get("topic")) ? params.get("topic")! : "";
   const plural = params.get("form") === "plural";
-  // dir=ar: show (and play) the Arabic and guess the Hebrew, instead of the other way round
-  const reverse = params.get("dir") === "ar";
+  // dir=ar: show (and play) the Arabic and guess the Hebrew, instead of the other way round;
+  // dir=mix: each word goes one way or the other at random
+  const dirMode = params.get("dir") === "ar" ? "ar" : params.get("dir") === "mix" ? "mix" : "he";
+  // in mixed mode, the direction drawn for the word on screen
+  const [mixReverse, setMixReverse] = useState(() => Math.random() < 0.5);
+  const reverse = dirMode === "ar" || (dirMode === "mix" && mixReverse);
   const setParam = (key: string, value: string | null) =>
     setParams((p) => {
       if (value) p.set(key, value); else p.delete(key);
@@ -69,7 +73,9 @@ export function PracticePage() {
 
   const next = (skip?: string, round: ReadonlySet<string> = seen) => {
     resetAttempt();
-    const w = pickWord(words, progress, plural, skip, round, reverse);
+    const r = dirMode === "mix" ? Math.random() < 0.5 : dirMode === "ar";
+    setMixReverse(r);
+    const w = pickWord(words, progress, plural, skip, round, r);
     setWord(w);
     setTurn((n) => n + 1);
     // a word that was already seen means the round is over and a new one starts with it
@@ -87,10 +93,12 @@ export function PracticePage() {
   };
 
   // Switching direction keeps the same word and round, and only flips what is asked
+  // (mixed draws a direction for the word on screen right away)
   const switchDirection = (d: string) => {
-    if ((d === "ar") === reverse) return;
+    if (d === dirMode) return;
     resetAttempt();
-    setParam("dir", d === "ar" ? "ar" : null);
+    if (d === "mix") setMixReverse(Math.random() < 0.5);
+    setParam("dir", d === "he" ? null : d);
   };
 
   const nextRef = useRef(next);
@@ -189,7 +197,8 @@ export function PracticePage() {
   const meaning = (showPlural && word?.plural?.hebrew) || word?.hebrew;
   // Gemini and recording rate Arabic pronunciation, so Arabic → Hebrew is always self-rated
   const rater: Grader = reverse ? "self" : grader;
-  const needsKey = rater === "gemini" && (!gemini.key || editingKey);
+  // asked about Gemini whenever some words may go Hebrew → Arabic, so mixed mode doesn't flicker
+  const needsKey = grader === "gemini" && dirMode !== "ar" && (!gemini.key || editingKey);
   const hint = rec.recording ? "hint_recording" : rec.blob ? "hint_done" : "hint_idle";
 
   return (
@@ -202,9 +211,9 @@ export function PracticePage() {
             { value: "0", label: t("singular") },
             { value: "1", label: t("plural"), disabled: !!word && !word.plural },
           ]} />
-        <Seg value={reverse ? "ar" : "he"} onChange={switchDirection} title={t("dir_title")}
-          options={[{ value: "he", label: t("dir_he_ar") }, { value: "ar", label: t("dir_ar_he") }]} />
-        {GEMINI_ENABLED && !reverse && (
+        <Seg value={dirMode} onChange={switchDirection} title={t("dir_title")}
+          options={[{ value: "he", label: t("dir_he_ar") }, { value: "ar", label: t("dir_ar_he") }, { value: "mix", label: <><Shuffle className="icon" /> {t("dir_mix")}</> }]} />
+        {GEMINI_ENABLED && dirMode !== "ar" && (
           <Seg value={grader} onChange={setGrader} title={t("rate_title")}
             options={[{ value: "self", label: t("rate_self") }, { value: "gemini", label: <>Gemini <Headphones className="icon" /></> }]} />
         )}
@@ -331,7 +340,7 @@ export function PracticePage() {
         )}
       </div>
 
-      {rater === "gemini" && gemini.key && !editingKey && (
+      {grader === "gemini" && dirMode !== "ar" && gemini.key && !editingKey && (
         <div className="footer-tools">
           <button className="link-btn" onClick={() => setEditingKey(true)}>{t("gemini_change_key")}</button>
         </div>
