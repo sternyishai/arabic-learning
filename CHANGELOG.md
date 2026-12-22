@@ -1,3 +1,9 @@
+# [1.14.0](https://github.com/sternyishai/arabic-learning/compare/v1.13.0...v1.14.0) (2026-12-22)
+
+### Features
+
+* **lessons:** add lesson 2 · the village ([2f2cdd3](https://github.com/sternyishai/arabic-learning/commit/2f2cdd335086e8a5b16928d1228e3368318ef14d))
+
 # [1.13.0](https://github.com/sternyishai/arabic-learning/compare/v1.12.0...v1.13.0) (2026-12-22)
 
 ### Features
