@@ -284,7 +284,7 @@ export function PracticePage() {
   );
 }
 
-/** One form of the answer in hands-free mode: big, no controls (the page plays it) */
+/** One form of the answer in hands-free mode: big, no controls (the page plays it).  */
 function HandsFreeForm({ label, form }: { label: string; form: WordForm }) {
   return (
     <div className="hf-form">
