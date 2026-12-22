@@ -13,8 +13,12 @@ export type Progress = Record<string, WordProgress>;
 
 const storageKey = (lessonId: string) => `progress:${lessonId}`;
 
-/** Plural attempts are tracked under "<id>-pl" */
-export const progressKey = (wordId: string, plural: boolean) => wordId + (plural ? "-pl" : "");
+/**
+ * Plural attempts are tracked under "<id>-pl". Arabic → Hebrew (recognising the word, not
+ * recalling it) is tracked apart, under "<id>-ar" / "<id>-pl-ar", so it never lifts recall scores.
+ */
+export const progressKey = (wordId: string, plural: boolean, reverse = false) =>
+  wordId + (plural ? "-pl" : "") + (reverse ? "-ar" : "");
 
 export function loadProgress(lessonId: string): Progress {
   try {
@@ -50,6 +54,7 @@ export function recordScore(progress: Progress, key: string, score: number | nul
  * (the caller sees this because the word it gets back is already in `seen`).
  * Within a round: lowest box first (never tried counts as box 0), fewest attempts next, random within that.
  * `skipId` (the word on screen) is never picked twice in a row unless it is the only word.
+ * `reverse` ranks by Arabic → Hebrew progress instead.
  */
 export function pickWord(
   words: Word[],
@@ -57,6 +62,7 @@ export function pickWord(
   plural: boolean,
   skipId?: string,
   seen: ReadonlySet<string> = new Set(),
+  reverse = false,
 ): Word | null {
   const unseen = words.filter((w) => w.id !== skipId && !seen.has(w.id));
   const notSkipped = words.filter((w) => w.id !== skipId);
@@ -64,7 +70,7 @@ export function pickWord(
   if (!candidates.length) return null;
   const rank = (w: Word) => {
     // in plural mode a word with no plural is practiced in singular, so read that progress
-    const p = progress[progressKey(w.id, plural && !!w.plural)];
+    const p = progress[progressKey(w.id, plural && !!w.plural, reverse)];
     return [p?.box ?? 0, p?.attempts ?? 0] as const;
   };
   const sorted = candidates

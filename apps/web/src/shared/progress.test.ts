@@ -15,6 +15,11 @@ describe("progressKey", () => {
     expect(progressKey("family-01", false)).toBe("family-01");
     expect(progressKey("family-01", true)).toBe("family-01-pl");
   });
+
+  it("adds -ar for Arabic → Hebrew", () => {
+    expect(progressKey("family-01", false, true)).toBe("family-01-ar");
+    expect(progressKey("family-01", true, true)).toBe("family-01-pl-ar");
+  });
 });
 
 describe("recordScore", () => {
