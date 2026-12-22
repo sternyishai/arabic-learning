@@ -1,3 +1,9 @@
+## [1.11.1](https://github.com/sternyishai/arabic-learning/compare/v1.11.0...v1.11.1) (2026-12-22)
+
+### Bug Fixes
+
+* **web:** bundle a Hebrew font so niqqud is placed the same on every device ([c55eff7](https://github.com/sternyishai/arabic-learning/commit/c55eff719aa70315f84f168928e87d77dd9f77d3)), closes [#18](https://github.com/sternyishai/arabic-learning/issues/18)
+
 # [1.11.0](https://github.com/sternyishai/arabic-learning/compare/v1.10.0...v1.11.0) (2026-12-21)
 
 ### Features
