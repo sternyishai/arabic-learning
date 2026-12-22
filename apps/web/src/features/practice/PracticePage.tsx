@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
+import { ArrowRight, Car, Check, Headphones, Mic, Minus, Square, X } from "lucide-react";
 import type { Word, WordForm } from "@arabic/lesson-types";
 import { useLang } from "../../shared/i18n";
 import { pickWord, progressKey, recordScore } from "../../shared/progress";
@@ -165,11 +166,11 @@ export function PracticePage() {
           ]} />
         {GEMINI_ENABLED && (
           <Seg value={grader} onChange={setGrader} title={t("rate_title")}
-            options={[{ value: "self", label: t("rate_self") }, { value: "gemini", label: "Gemini 🎧" }]} />
+            options={[{ value: "self", label: t("rate_self") }, { value: "gemini", label: <>Gemini <Headphones className="icon" /></> }]} />
         )}
         <button className={`hf-toggle ${handsFree ? "on" : ""}`} aria-pressed={handsFree}
           title={t("hands_free_title")} onClick={toggleHandsFree}>
-          🚗 {t("hands_free")}
+          <Car className="icon" /> {t("hands_free")}
         </button>
       </div>
 
@@ -179,7 +180,7 @@ export function PracticePage() {
             {t("hf_delay")}
             <input type="number" min={1} max={60} value={delay} onChange={(e) => setDelay(Number(e.target.value))} />
           </label>
-          <button className="btn hf-stop" onClick={toggleHandsFree}>■ {t("hf_stop")}</button>
+          <button className="btn hf-stop" onClick={toggleHandsFree}><Square className="icon filled" /> {t("hf_stop")}</button>
         </div>
       )}
 
@@ -223,7 +224,7 @@ export function PracticePage() {
         {RECORDING_ENABLED && !handsFree && (
           <div className="rec-wrap">
             <button className={`rec ${rec.recording ? "live" : ""}`} title={t("record")} onClick={rec.toggle}>
-              {rec.recording ? "■" : "🎙"}
+              {rec.recording ? <Square className="icon filled" /> : <Mic className="icon" />}
             </button>
             <div className="rec-hint">{t(hint)}</div>
             {rec.url && <audio controls src={rec.url} />}
@@ -237,7 +238,7 @@ export function PracticePage() {
               {t("get_rating")}
             </button>
           )}
-          <button className="btn" onClick={() => next(word?.id)}>{t("next_word")}</button>
+          <button className="btn" onClick={() => next(word?.id)}>{t("next_word")} <ArrowRight className="icon flip-rtl" /></button>
         </div>}
 
         {busy && <div className="status"><span className="spinner" />{t("gemini_waiting")}</div>}
@@ -259,15 +260,15 @@ export function PracticePage() {
               <>
                 <div className="q">{t("self_q")}</div>
                 <div className="row">
-                  <button className="btn miss" onClick={() => save(SELF_SCORES.miss)}>✗ {t("self_miss")}</button>
-                  <button className="btn almost" onClick={() => save(SELF_SCORES.almost)}>~ {t("self_almost")}</button>
-                  <button className="btn got" onClick={() => save(SELF_SCORES.got)}>✓ {t("self_got")}</button>
+                  <button className="btn miss" onClick={() => save(SELF_SCORES.miss)}><X className="icon" /> {t("self_miss")}</button>
+                  <button className="btn almost" onClick={() => save(SELF_SCORES.almost)}><Minus className="icon" /> {t("self_almost")}</button>
+                  <button className="btn got" onClick={() => save(SELF_SCORES.got)}><Check className="icon" /> {t("self_got")}</button>
                 </div>
               </>
             ) : (
               <div className="saved">
                 {t("saved")}
-                <button className="btn primary" onClick={() => next(word.id)}>{t("next_word")}</button>
+                <button className="btn primary" onClick={() => next(word.id)}>{t("next_word")} <ArrowRight className="icon flip-rtl" /></button>
               </div>
             )}
           </div>
