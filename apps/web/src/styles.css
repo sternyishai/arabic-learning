@@ -286,3 +286,44 @@
   table.words td { padding-block: 2px; }
   .link-btn { min-height: var(--tap); padding-inline: 10px; }
 }
+
+/* ---------- sentences ---------- */
+.sentences .prompt .sent-he { font-size: var(--fs-xl); line-height: 1.35; }
+.sent-input { margin-top: 18px; }
+.sent-field { display: block; width: 100%; resize: vertical; min-height: 64px; padding: 12px 16px; border: 1px solid var(--line);
+              border-radius: 12px; background: var(--field); color: var(--ink); font-size: 24px; line-height: 1.6; }
+.sent-field:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hkb { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; user-select: none; -webkit-user-select: none; }
+.hkb-row { display: flex; gap: 5px; justify-content: center; }
+.hkb-key { flex: 1 1 0; max-width: 52px; min-width: 0; height: 44px; border: 1px solid var(--line); border-radius: 8px;
+           background: var(--card); color: var(--ink); font: inherit; font-size: 20px; cursor: pointer; padding: 0;
+           display: inline-flex; align-items: center; justify-content: center; }
+.hkb-key:hover { border-color: var(--muted); }
+.hkb-key:active { background: var(--accent-soft); }
+.hkb-key.point { font-size: 34px; line-height: 1; background: var(--accent-soft); border-color: var(--got-line); }
+.hkb-key.wide { max-width: 80px; flex-grow: 1.5; }
+.hkb-key.space { max-width: 260px; flex-grow: 5; }
+.sent-hints { margin-top: 16px; background: var(--bubble); border-radius: 12px; padding: 12px 16px; font-size: var(--fs-sm); }
+.sent-hints .rules { margin: 0 0 8px; padding-inline-start: 18px; }
+.sent-hints .rules li { margin: 4px 0; }
+.sent-hints .rules .ex { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.sent-hints .chips { margin-top: 6px; }
+.sent-result { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; text-align: center; }
+.sent-result .verdict { font-weight: 650; margin-bottom: 8px; }
+.sent-result.exact .verdict { color: var(--accent); }
+.sent-result.letters .verdict { color: var(--warn); }
+.sent-result.wrong .verdict { color: var(--rec); }
+.sent-result .diff { font-size: 24px; line-height: 1.8; }
+.sent-result .w { border-radius: 6px; padding: 0 3px; }
+.sent-result .w.ok { background: var(--accent-soft); }
+.sent-result .w.nikud { background: var(--warn-soft); }
+.sent-result .w.wrong { background: var(--rec-soft); text-decoration: underline wavy var(--rec); text-underline-offset: 6px; }
+.sent-result .legend { color: var(--muted); font-size: var(--fs-xs); margin-top: 6px; }
+.sent-answers { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.sent-answers .he { font-size: 24px; }
+.sent-answers .ar { font-size: var(--fs-xl); }
+@media (max-width: 600px) {
+  .hkb-row { gap: 3px; }
+  .hkb-key { height: 42px; font-size: 18px; }
+  .sent-field, .sent-result .diff, .sent-answers .he { font-size: 21px; }
+}

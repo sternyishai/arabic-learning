@@ -45,6 +45,43 @@ export interface LessonMeta {
   id: string;
   number: number;
   title: Localized;
+  /** The lesson has sentence practice (Lesson.sentences), so the site shows its tab */
+  hasSentences?: boolean;
+}
+
+/** One right way to say a sentence */
+export interface SentenceAnswer {
+  /** In Hebrew letters with nikud, as the teacher writes it: what the learner types */
+  hebrew_letters: string;
+  arabic: string;
+  latin: string;
+  /** URL of a clip of this answer, if there is one */
+  audio?: string;
+}
+
+/** A Hebrew sentence to say (and write) in Arabic */
+export interface Sentence {
+  id: string;
+  /** Which SentenceSet it belongs to */
+  set: string;
+  hebrew: string;
+  /** Every right answer; the first is the main one */
+  answers: SentenceAnswer[];
+  /** Ids of the grammar rules (Lesson.rules) the sentence uses, shown as hints */
+  rules: string[];
+  /** Hebrew word → how the teacher writes it, the second hint */
+  words: Record<string, string>;
+}
+
+/** A group of sentences, e.g. the practice sheet or the slides' exercises */
+export interface SentenceSet extends Localized {
+  id: string;
+}
+
+/** A grammar rule from the lesson, shown as a hint */
+export interface GrammarRule extends Localized {
+  /** A short example in Hebrew letters */
+  example: string;
 }
 
 export interface Lesson extends LessonMeta {
@@ -52,4 +89,8 @@ export interface Lesson extends LessonMeta {
   topics: Topic[];
   words: Word[];
   recordings: Recording[];
+  /** Sentence practice, for lessons that have it */
+  sentences?: Sentence[];
+  sentenceSets?: SentenceSet[];
+  rules?: Record<string, GrammarRule>;
 }

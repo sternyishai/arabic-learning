@@ -12,6 +12,7 @@ import { lastLessonId } from "../lessons/catalog";
  *   #/:lessonId/practice?topic=…&form=…  → PracticePage
  *   #/:lessonId/words                    → WordsPage
  *   #/:lessonId/progress                 → ProgressPage
+ *   #/:lessonId/sentences?set=…          → SentencesPage (lessons that have sentences)
  *
  * A hash router, not a browser router: GitHub Pages serves only real files, so a reload of
  * /arabic-learning/lesson1/practice would 404, while everything after # stays in the browser.
@@ -39,6 +40,7 @@ export const router = createHashRouter([
           { index: true, loader: ({ params }) => redirect(`/${params.lessonId}/practice`), Component: Empty },
           { path: "practice", lazy: { Component: async () => (await import("../features/practice/PracticePage")).PracticePage } },
           { path: "words", lazy: { Component: async () => (await import("../features/words/WordsPage")).WordsPage } },
+          { path: "sentences", lazy: { Component: async () => (await import("../features/sentences/SentencesPage")).SentencesPage } },
           { path: "progress", lazy: { Component: async () => (await import("../features/progress/ProgressPage")).ProgressPage } },
         ],
       },
