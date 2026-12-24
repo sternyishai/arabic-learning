@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { ArrowRight, Car, Check, Headphones, Mic, Minus, Shuffle, Square, Volume2, X } from "lucide-react";
 import type { Word, WordForm } from "@arabic/lesson-types";
-import { useLang } from "../../shared/i18n";
+import { useLang, type Key } from "../../shared/i18n";
 import { pickWord, progressKey, recordScore } from "../../shared/progress";
 import { Seg } from "../../shared/Seg";
 import { useLesson } from "../../lessons/LessonLayout";
@@ -193,6 +193,34 @@ export function PracticePage() {
     }
   };
 
+  // Keyboard shortcuts, for a computer: Space records, Enter shows the answer,
+  // 1 / 2 / 3 rate yourself, and the arrow that points forward (→, or ← in Hebrew) moves on.
+  // The handler is read through a ref, so the listener is added once and always sees this render.
+  const keyRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  keyRef.current = (e) => {
+    if (handsFree || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+    const el = e.target as HTMLElement;
+    if (el.closest("input, textarea, select, [contenteditable], audio")) return;
+    const forward = document.documentElement.dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+    const canRecord = RECORDING_ENABLED && !reverse;
+    const canRate = rater === "self" && answerShown && word && rated == null;
+    let act: (() => void) | null = null;
+    if (e.key === " " && canRecord) act = rec.toggle;
+    else if (e.key === "Enter" && !answerShown) act = () => setAnswerShown(true);
+    else if (e.key === forward || (e.key === "Enter" && rated != null)) act = () => next(word?.id);
+    else if (canRate && e.key === "1") act = () => save(SELF_SCORES.miss);
+    else if (canRate && e.key === "2") act = () => save(SELF_SCORES.almost);
+    else if (canRate && e.key === "3") act = () => save(SELF_SCORES.got);
+    if (!act) return;
+    e.preventDefault(); // also keeps Space/Enter from clicking a button that still has focus
+    act();
+  };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => keyRef.current(e);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const form = word ? (showPlural ? word.plural : word.singular) : null;
   const meaning = (showPlural && word?.plural?.hebrew) || word?.hebrew;
   // Gemini and recording rate Arabic pronunciation, so Arabic → Hebrew is always self-rated
@@ -202,7 +230,7 @@ export function PracticePage() {
   const hint = rec.recording ? "hint_recording" : rec.blob ? "hint_done" : "hint_idle";
 
   return (
-    <section>
+    <section className="practice">
       <div className="controls">
         <Seg value={topic} onChange={setTopic}
           options={[{ value: "", label: t("all") }, ...lesson.topics.map((tp) => ({ value: tp.id, label: loc(tp) }))]} />
@@ -223,6 +251,7 @@ export function PracticePage() {
         </button>
       </div>
 
+      <div className="practice-main">
       {handsFree && (
         <div className="hf-bar">
           <label>
@@ -305,6 +334,12 @@ export function PracticePage() {
           )}
           <button className="btn" onClick={() => next(word?.id)}>{t("next_word")} <ArrowRight className="icon flip-rtl" /></button>
         </div>}
+        {!handsFree && (
+          <div className="kbd-hint">
+            {([RECORDING_ENABLED && !reverse && "kbd_record", "kbd_show", rater === "self" && "kbd_rate", "kbd_next"] as const)
+              .filter((k) => k).map((k) => t(k as Key)).join(" · ")}
+          </div>
+        )}
 
         {busy && <div className="status"><span className="spinner" />{t("gemini_waiting")}</div>}
         {(error || rec.error) && <div className="error">{error || t("mic_error") + rec.error}</div>}
@@ -345,6 +380,7 @@ export function PracticePage() {
           <button className="link-btn" onClick={() => setEditingKey(true)}>{t("gemini_change_key")}</button>
         </div>
       )}
+      </div>
     </section>
   );
 }
