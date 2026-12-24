@@ -1,5 +1,6 @@
-import type { Lesson, Word, WordForm } from "@arabic/lesson-types";
+import type { GrammarRule, Lesson, Sentence, SentenceSet, Word, WordForm } from "@arabic/lesson-types";
 import data from "./words.json";
+import sentenceData from "./sentences.json";
 import meta from "./meta";
 
 // Short clips of the teacher saying each word: audio/words/<word id>.mp3 for the
@@ -26,6 +27,14 @@ const words = (data.words as Word[]).map((w) => ({
   plural: w.plural && withAudio(w.plural, `${w.id}-pl`),
 }));
 
+// Sentence practice: audio/sentences/<sentence id>.mp3 says the first answer,
+// <sentence id>-2.mp3 the second, and so on.
+const sentenceClips = import.meta.glob<string>("./audio/sentences/*.mp3", { eager: true, query: "?url", import: "default" });
+const sentences: Sentence[] = (sentenceData.sentences as unknown as Sentence[]).map((s) => ({
+  ...s,
+  answers: s.answers.map((a, i) => ({ ...a, audio: sentenceClips[`./audio/sentences/${s.id}${i ? `-${i + 1}` : ""}.mp3`] })),
+}));
+
 const lesson: Lesson = {
   ...meta,
   dialect: data.dialect,
@@ -46,6 +55,9 @@ const lesson: Lesson = {
       url: new URL("./audio/village-ar-to-he.m4a", import.meta.url).href,
     },
   ],
+  sentences,
+  sentenceSets: sentenceData.sets as SentenceSet[],
+  rules: sentenceData.rules as Record<string, GrammarRule>,
 };
 
 export default lesson;

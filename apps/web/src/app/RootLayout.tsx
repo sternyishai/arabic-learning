@@ -5,8 +5,9 @@ import { Seg } from "../shared/Seg";
 import { useTheme } from "../shared/theme";
 import { findLesson, LESSONS } from "../lessons/catalog";
 
-const TABS: { path: string; label: Key }[] = [
+const TABS: { path: string; label: Key; sentences?: true }[] = [
   { path: "practice", label: "nav_practice" },
+  { path: "sentences", label: "nav_sentences", sentences: true },
   { path: "words", label: "nav_lessons" },
   { path: "progress", label: "nav_progress" },
 ];
@@ -16,15 +17,18 @@ export function RootLayout() {
   const { lang, setLang, t, loc } = useLang();
   const { theme, setTheme } = useTheme();
   const { lessonId } = useParams();           // set while the URL is under /:lessonId
-  const known = !!findLesson(lessonId);
+  const lesson = findLesson(lessonId);
+  const known = !!lesson;
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const loading = useNavigation().state === "loading"; // a loader or a lazy page is still fetching
 
   // Switching lesson keeps the open page: #/lesson1/progress → #/lesson2/progress.
   // The search (?topic=…) is dropped, since topics differ between lessons.
+  // A lesson with no sentences opens on practice instead.
   const page = pathname.split("/")[2] ?? "practice";
-  const chooseLesson = (id: string) => navigate(`/${id}/${page}`);
+  const chooseLesson = (id: string) =>
+    navigate(`/${id}/${page === "sentences" && !findLesson(id)?.hasSentences ? "practice" : page}`);
 
   return (
     <>
@@ -46,7 +50,7 @@ export function RootLayout() {
         {known && (
           <nav>
             {/* NavLink adds class="active" when its URL matches */}
-            {TABS.map((x) => <NavLink key={x.path} to={`/${lessonId}/${x.path}`}>{t(x.label)}</NavLink>)}
+            {TABS.filter((x) => !x.sentences || lesson?.hasSentences).map((x) => <NavLink key={x.path} to={`/${lessonId}/${x.path}`}>{t(x.label)}</NavLink>)}
           </nav>
         )}
       </header>

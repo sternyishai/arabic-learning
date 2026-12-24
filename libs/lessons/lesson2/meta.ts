@@ -5,6 +5,7 @@ const meta: LessonMeta = {
   id: "lesson2",
   number: 2,
   title: { en: "Lesson 2 · The village", he: "שיעור 2 · הכפר" },
+  hasSentences: true,
 };
 
 export default meta;
