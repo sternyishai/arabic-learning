@@ -232,7 +232,7 @@ export function PracticePage() {
   return (
     <section className="practice">
       <div className="controls">
-        <Seg value={topic} onChange={setTopic}
+        <Seg className="topic-pick" value={topic} onChange={setTopic}
           options={[{ value: "", label: t("all") }, ...lesson.topics.map((tp) => ({ value: tp.id, label: loc(tp) }))]} />
         <Seg value={showPlural ? "1" : "0"} onChange={(v) => switchForm(v === "1")}
           options={[

@@ -308,6 +308,7 @@
 @media (pointer: coarse) {
   .btn, .hf-toggle, .picker, .picker-item, nav a, .key-panel input, .composer input { min-height: var(--tap); }
   .seg button { min-height: calc(var(--tap) - 6px); }   /* + the pill's 3px padding = 44px */
+  .picker { min-height: calc(var(--tap) + 2px); }       /* level with a .seg pill: 44px + its 1px borders */
   .words-tools .btn { padding: 8px 14px; }
   .play-btn { min-width: var(--tap); min-height: var(--tap); padding: 0; }
   table.words td.row-toggle .play-btn { width: var(--tap); }
@@ -362,6 +363,14 @@
   .sentences .controls .set-pick button { flex: 1 1 auto; white-space: normal; line-height: 1.2; }
   .sentences .controls .hf-toggle { flex: 1 1 0; padding-inline: 10px; }
   .hkb-key.point { font-size: 28px; }
+}
+
+/* Practice's topic names are long too (lesson 2's row is ~610px in English): under 700px they wrap
+   onto as many rows as they need, and at any width the row never pushes the page sideways */
+.controls .topic-pick { max-width: 100%; flex-wrap: wrap; }
+@media (max-width: 700px) {
+  .controls .topic-pick { flex: 1 1 100%; border-radius: 18px; }
+  .controls .topic-pick button { flex: 1 1 auto; white-space: normal; line-height: 1.2; }
 }
 
 /* ---------- sending answers to the teacher ---------- */
