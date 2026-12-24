@@ -1,3 +1,13 @@
+# [1.18.0](https://github.com/sternyishai/arabic-learning/compare/v1.17.0...v1.18.0) (2026-12-24)
+
+### Bug Fixes
+
+* **web:** no sideways scroll on Practice on small screens ([abc92d5](https://github.com/sternyishai/arabic-learning/commit/abc92d5101946dbf6a4ae00c2b2fa0f862f705b9))
+
+### Features
+
+* **web:** styled lesson dropdown in the header ([fe7a6d4](https://github.com/sternyishai/arabic-learning/commit/fe7a6d46c3f97dcd92c969ca494dd1474a3b375f))
+
 # [1.17.0](https://github.com/sternyishai/arabic-learning/compare/v1.16.0...v1.17.0) (2026-12-24)
 
 ### Features
