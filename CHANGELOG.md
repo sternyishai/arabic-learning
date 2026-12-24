@@ -1,3 +1,13 @@
+# [1.15.0](https://github.com/sternyishai/arabic-learning/compare/v1.14.0...v1.15.0) (2026-12-24)
+
+### Bug Fixes
+
+* **practice:** keep the screen on after returning to hands-free ([18115ce](https://github.com/sternyishai/arabic-learning/commit/18115ced14b22ca230828c666d6fa666a56b1262))
+
+### Features
+
+* **practice:** enhance keyboard shortcuts and improve desktop layout for practice settings ([a0fa44b](https://github.com/sternyishai/arabic-learning/commit/a0fa44b3466289b5c2184233826041a137beacce))
+
 # [1.14.0](https://github.com/sternyishai/arabic-learning/compare/v1.13.0...v1.14.0) (2026-12-22)
 
 ### Features
