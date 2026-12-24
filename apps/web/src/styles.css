@@ -327,3 +327,36 @@
   .hkb-key { height: 42px; font-size: 18px; }
   .sent-field, .sent-result .diff, .sent-answers .he { font-size: 21px; }
 }
+
+/* the set names are long: on a phone they wrap instead of pushing the page sideways */
+@media (max-width: 600px) {
+  .sentences .controls .set-pick { flex: 1 1 100%; flex-wrap: wrap; border-radius: 18px; }
+  .sentences .controls .set-pick button { flex: 1 1 auto; white-space: normal; line-height: 1.2; }
+  .sentences .controls .hf-toggle { flex: 1 1 0; padding-inline: 10px; }
+  .hkb-key.point { font-size: 28px; }
+}
+
+/* ---------- sending answers to the teacher ---------- */
+.send-panel { margin-top: 16px; padding: 18px 20px; }
+.send-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.send-head .muted { color: var(--muted); font-size: var(--fs-sm); }
+.send-actions { display: flex; gap: 8px; margin-top: 12px; }
+.send-actions .btn { flex: 1 1 auto; text-decoration: none; }
+.send-actions .btn.ghost { flex: 0 0 auto; color: var(--muted); }
+.send-actions .btn.whatsapp { background: #25d366; border-color: #25d366; color: #fff; }
+
+.print-sheet { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  body > *:not(.print-sheet) { display: none !important; }
+  body { background: #fff; color: #000; }
+  .print-sheet { display: block; font-size: 12pt; }
+  .print-sheet h1 { font-size: 16pt; margin: 0 0 10px; }
+  .print-sheet h2 { font-size: 13pt; margin: 18px 0 6px; }
+  .print-sheet table { width: 100%; border-collapse: collapse; }
+  .print-sheet th, .print-sheet td { border: 1px solid #999; padding: 5px 7px; vertical-align: top; text-align: start; }
+  .print-sheet th { background: #eee; }
+  .print-sheet td:nth-child(1), .print-sheet td:nth-child(4) { width: 1%; white-space: nowrap; }
+  .print-sheet .big { font-size: 14pt; }
+  .print-sheet tr { break-inside: avoid; }
+}

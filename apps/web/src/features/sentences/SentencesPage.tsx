@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useSearchParams } from "react-router";
-import { ArrowLeft, ArrowRight, Check, Keyboard, Lightbulb, Shuffle, Volume2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, FileDown, Keyboard, Lightbulb, MessageCircle, Shuffle, Trash2, Volume2 } from "lucide-react";
 import type { Sentence, SentenceAnswer } from "@arabic/lesson-types";
 import { useLang } from "../../shared/i18n";
 import { recordScore } from "../../shared/progress";
@@ -9,6 +10,9 @@ import { Seg } from "../../shared/Seg";
 import { useLesson } from "../../lessons/LessonLayout";
 import { checkAnswer, type CheckResult } from "./check";
 import { HebrewKeyboard } from "./HebrewKeyboard";
+import { addPoint, isPoint } from "./nikud";
+import { loadAttempts, MARK, reportGroups, reportText, saveAttempts, type Attempts, type ReportGroup } from "./report";
+import { whatsappUrl } from "../../shared/teacher";
 
 /** Same 1-10 scale as word practice */
 const SCORES = { exact: 9, letters: 7, wrong: 3 } as const;
@@ -21,7 +25,7 @@ const play = (src?: string) => { if (player && src) { player.src = src; player.p
 
 export function SentencesPage() {
   const { lesson, progress, setProgress } = useLesson();
-  const { t, loc } = useLang();
+  const { t, loc, lang } = useLang();
   const all = lesson.sentences ?? [];
   const sets = lesson.sentenceSets ?? [];
 
@@ -45,6 +49,10 @@ export function SentencesPage() {
   const [saved, setSaved] = useState(false);
   const [keyboard, setKeyboard] = useState(() => localStorage.getItem("hebrewKeyboard") !== "off");
   const field = useRef<HTMLTextAreaElement>(null);
+  /** The last answer checked for each sentence, to send to the teacher */
+  const [attempts, setAttempts] = useState<Attempts>(() => loadAttempts(lesson.id));
+  useEffect(() => { setAttempts(loadAttempts(lesson.id)); }, [lesson.id]);
+  const keepAttempts = (a: Attempts) => { setAttempts(a); saveAttempts(lesson.id, a); };
   // after a check, editing the text and pressing Enter checks again
   const inputChanged = useRef(false);
   useEffect(() => { inputChanged.current = false; }, [result]);
@@ -68,13 +76,15 @@ export function SentencesPage() {
     setKeyboard(!keyboard);
   };
 
-  /** Puts text at the caret (a point lands on the letter before it) */
+  /** Puts text at the caret; a point goes on the letter before it, replacing its vowel */
   const insert = (text: string) => {
     const el = field.current;
     const start = el?.selectionStart ?? input.length, end = el?.selectionEnd ?? input.length;
-    const next = input.slice(0, start) + text + input.slice(end);
-    setInput(next); setResult(null);
-    requestAnimationFrame(() => { el?.setSelectionRange(start + text.length, start + text.length); });
+    const r = text.length === 1 && isPoint(text) && start === end
+      ? addPoint(input, start, text)
+      : { text: input.slice(0, start) + text + input.slice(end), caret: start + text.length };
+    setInput(r.text); setResult(null);
+    requestAnimationFrame(() => { el?.setSelectionRange(r.caret, r.caret); });
   };
   const backspace = () => {
     const el = field.current;
@@ -88,6 +98,7 @@ export function SentencesPage() {
     if (!sentence || !input.trim()) return;
     const r = checkAnswer(input, sentence.answers.map((a) => a.hebrew_letters));
     setResult(r); setShown(true);
+    keepAttempts({ ...attempts, [sentence.id]: { input, level: r.level } });
     // the first check of an attempt is the one that counts
     if (!saved) { setProgress(recordScore(progress, sentenceKey(sentence.id), SCORES[r.level])); setSaved(true); }
     play(sentence.answers[r.answer].audio);
@@ -116,15 +127,18 @@ export function SentencesPage() {
     );
   }
 
+  const groups = reportGroups(lesson, attempts);
+  const title = `${t("sent_report_title")} · ${loc(lesson.title)} · ${new Date().toLocaleDateString(lang === "he" ? "he-IL" : "en-GB")}`;
   const best = result ? sentence?.answers[result.answer] : undefined;
   const p = sentence ? progress[sentenceKey(sentence.id)] : undefined;
 
   return (
     <section className="practice sentences">
       <div className="controls">
-        <Seg value={set} onChange={setSet} options={sets.map((s) => ({ value: s.id, label: loc(s) }))} />
-        <Seg value={order ? "1" : "0"} onChange={shuffle}
-          options={[{ value: "0", label: t("sent_in_order") }, { value: "1", label: <><Shuffle className="icon" /> {t("shuffle_words")}</> }]} />
+        <Seg className="set-pick" value={set} onChange={setSet} options={sets.map((s) => ({ value: s.id, label: loc(s) }))} />
+        <button className={`hf-toggle ${order ? "on" : ""}`} aria-pressed={!!order} onClick={shuffle}>
+          <Shuffle className="icon" /> {t("sent_shuffle")}
+        </button>
         <button className={`hf-toggle ${keyboard ? "on" : ""}`} aria-pressed={keyboard} onClick={toggleKeyboard}>
           <Keyboard className="icon" /> {t("sent_keyboard")}
         </button>
@@ -204,7 +218,12 @@ export function SentencesPage() {
           </div>
           <div className="kbd-hint">{t("sent_kbd")}</div>
         </div>
+
+        <SendPanel groups={groups} title={title}
+          onClear={() => { if (confirm(t("sent_clear_confirm"))) keepAttempts({}); }}
+          text={() => reportText(title, groups, loc, { mine: t("sent_mine"), answer: t("sent_answer") })} />
       </div>
+      {groups.length > 0 && createPortal(<PrintSheet groups={groups} title={title} lang={lang} />, document.body)}
     </section>
   );
 }
@@ -218,6 +237,65 @@ function AnswerView({ a }: { a: SentenceAnswer }) {
         {a.audio && <button className="play-btn" title="▶" aria-label="▶" onClick={() => play(a.audio)}><Volume2 className="icon" /></button>}
       </div>
       <div className="lat">{a.latin}</div>
+    </div>
+  );
+}
+
+/** Sends the answers written so far to the teacher: WhatsApp, or print / save as PDF */
+function SendPanel({ groups, title, text, onClear }: { groups: ReportGroup[]; title: string; text: () => string; onClear: () => void }) {
+  const { t } = useLang();
+  const count = groups.reduce((n, g) => n + g.rows.length, 0);
+  if (!count) return null;
+  return (
+    <div className="card send-panel">
+      <div className="send-head">
+        <strong>{t("sent_send_title")}</strong>
+        <span className="muted">{t("sent_send_count").replace("{n}", String(count))}</span>
+      </div>
+      <div className="send-actions">
+        <a className="btn whatsapp" href={whatsappUrl(text())} target="_blank" rel="noopener noreferrer">
+          <MessageCircle className="icon" /> {t("sent_whatsapp")}
+        </a>
+        <button className="btn" onClick={() => { const old = document.title; document.title = title; window.print(); document.title = old; }}>
+          <FileDown className="icon" /> {t("sent_pdf")}
+        </button>
+        <button className="btn ghost" onClick={onClear} title={t("sent_clear")} aria-label={t("sent_clear")}>
+          <Trash2 className="icon" />
+        </button>
+      </div>
+      <p className="rec-hint">{t("sent_pdf_note")}</p>
+    </div>
+  );
+}
+
+/** Only shown when printing: the answers as a worksheet for the teacher */
+function PrintSheet({ groups, title, lang }: { groups: ReportGroup[]; title: string; lang: string }) {
+  const { t, loc } = useLang();
+  return (
+    <div className="print-sheet" dir={lang === "he" ? "rtl" : "ltr"}>
+      <h1>{title}</h1>
+      {groups.map((g) => (
+        <section key={g.set.en}>
+          <h2>{loc(g.set)}</h2>
+          <table>
+            <thead><tr><th>#</th><th>{t("sent_q")}</th><th>{t("sent_mine")}</th><th></th><th>{t("sent_answer")}</th></tr></thead>
+            <tbody>
+              {g.rows.map(({ n, sentence, attempt }) => (
+                <tr key={sentence.id}>
+                  <td>{n}</td>
+                  <td lang="he" dir="rtl">{sentence.hebrew}</td>
+                  <td lang="he" dir="rtl" className="big">{attempt.input.trim()}</td>
+                  <td>{MARK[attempt.level]}</td>
+                  <td>
+                    <div lang="he" dir="rtl" className="big">{sentence.answers[0].hebrew_letters}</div>
+                    <div lang="ar" dir="rtl">{sentence.answers[0].arabic}</div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ))}
     </div>
   );
 }
