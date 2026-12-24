@@ -226,8 +226,36 @@
   }
 
   /* ---------- web-only additions ---------- */
-  header .lesson-pick { font: inherit; font-size: var(--fs-sm); border: 1px solid var(--line); border-radius: 999px;
-                        padding: 6px 12px; background: var(--card); color: var(--ink); }
+  /* ---------- Picker: a dropdown pill (Radix Select) ---------- */
+  /* the button, drawn like the .seg toggles beside it (same height, border and font) */
+  .picker { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
+            font: inherit; font-size: var(--fs-sm); font-weight: 500; line-height: 1.5; color: var(--ink);
+            background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px 9px 16px;
+            cursor: pointer; max-width: 100%; white-space: nowrap; transition: border-color .15s, box-shadow .15s; }
+  [dir="rtl"] .picker { padding: 9px 16px 9px 14px; }
+  .picker > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+  .picker:hover { border-color: var(--muted); }
+  .picker:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .picker[data-state="open"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .picker-chevron { display: inline-flex; color: var(--muted); transition: transform .2s; }
+  .picker[data-state="open"] .picker-chevron { transform: rotate(180deg); }
+  /* the menu: at least as wide as the button, a card that fades and drops in */
+  .picker-menu { min-width: var(--radix-select-trigger-width); max-height: var(--radix-select-content-available-height);
+                 background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 5px;
+                 box-shadow: 0 10px 30px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06); z-index: 20;
+                 font-size: var(--fs-sm); color: var(--ink); animation: picker-in .14s ease-out; }
+  :root[data-theme="dark"] .picker-menu { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  @keyframes picker-in { from { opacity: 0; transform: translateY(-4px); } }
+  .picker-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px;
+                 border-radius: 10px; cursor: pointer; outline: none; user-select: none; }
+  .picker-item[data-highlighted] { background: var(--accent-soft); }
+  .picker-item[data-state="checked"] { color: var(--accent); font-weight: 600; }
+  .picker-check { display: inline-flex; }
+  @media (prefers-reduced-motion: reduce) { .picker-menu { animation: none; } .picker-chevron { transition: none; } }
+  /* a phone: title, language and theme on the first row, the lesson on its own full-width row */
+  @media (max-width: 600px) {
+    header .lesson-pick { order: 2; width: 100%; }
+  }
   .self-rate { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 18px; text-align: center; }
   .self-rate .q { color: var(--muted); font-size: var(--fs-sm); margin-bottom: 10px; }
   .self-rate .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
@@ -278,8 +306,9 @@
 /* ---------- touch screens: bigger tap targets ---------- */
 /* a mouse keeps the compact sizes; a finger gets at least --tap */
 @media (pointer: coarse) {
-  .btn, .hf-toggle, header .lesson-pick, nav a, .key-panel input, .composer input { min-height: var(--tap); }
+  .btn, .hf-toggle, .picker, .picker-item, nav a, .key-panel input, .composer input { min-height: var(--tap); }
   .seg button { min-height: calc(var(--tap) - 6px); }   /* + the pill's 3px padding = 44px */
+  .picker { min-height: calc(var(--tap) + 2px); }       /* level with a .seg pill: 44px + its 1px borders */
   .words-tools .btn { padding: 8px 14px; }
   .play-btn { min-width: var(--tap); min-height: var(--tap); padding: 0; }
   table.words td.row-toggle .play-btn { width: var(--tap); }
@@ -334,6 +363,14 @@
   .sentences .controls .set-pick button { flex: 1 1 auto; white-space: normal; line-height: 1.2; }
   .sentences .controls .hf-toggle { flex: 1 1 0; padding-inline: 10px; }
   .hkb-key.point { font-size: 28px; }
+}
+
+/* Practice's topic names are long too (lesson 2's row is ~610px in English): under 700px they wrap
+   onto as many rows as they need, and at any width the row never pushes the page sideways */
+.controls .topic-pick { max-width: 100%; flex-wrap: wrap; }
+@media (max-width: 700px) {
+  .controls .topic-pick { flex: 1 1 100%; border-radius: 18px; }
+  .controls .topic-pick button { flex: 1 1 auto; white-space: normal; line-height: 1.2; }
 }
 
 /* ---------- sending answers to the teacher ---------- */
