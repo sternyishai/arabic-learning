@@ -1,3 +1,9 @@
+# [1.17.0](https://github.com/sternyishai/arabic-learning/compare/v1.16.0...v1.17.0) (2026-12-24)
+
+### Features
+
+* **sentences:** send answers to the teacher, nikud replace, mobile controls ([ec682e6](https://github.com/sternyishai/arabic-learning/commit/ec682e640dc134b0cb6f4418554d30ae1fd88fc8))
+
 # [1.16.0](https://github.com/sternyishai/arabic-learning/compare/v1.15.0...v1.16.0) (2026-12-24)
 
 ### Features
