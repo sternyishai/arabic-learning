@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useLocation, useNavigate, useNavigation, useParams } from "react-router";
 import { Moon, Sun } from "lucide-react";
 import { useLang, type Key } from "../shared/i18n";
+import { Picker } from "../shared/Picker";
 import { Seg } from "../shared/Seg";
 import { useTheme } from "../shared/theme";
 import { findLesson, LESSONS } from "../lessons/catalog";
@@ -36,9 +37,8 @@ export function RootLayout() {
       <header>
         <h1>{t("title")}</h1>
         {LESSONS.length > 1 && known ? (
-          <select className="lesson-pick" value={lessonId} onChange={(e) => chooseLesson(e.target.value)}>
-            {LESSONS.map((l) => <option key={l.id} value={l.id}>{loc(l.title)}</option>)}
-          </select>
+          <Picker className="lesson-pick" value={lessonId!} onChange={chooseLesson} dir={lang === "he" ? "rtl" : "ltr"}
+            ariaLabel={t("nav_lessons")} options={LESSONS.map((l) => ({ value: l.id, label: loc(l.title) }))} />
         ) : null}
         <div id="lang">
           <Seg options={[{ value: "en", label: "EN" }, { value: "he", label: "עב" }]} value={lang} onChange={setLang} />
