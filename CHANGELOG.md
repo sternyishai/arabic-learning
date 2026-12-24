@@ -1,3 +1,9 @@
+# [1.16.0](https://github.com/sternyishai/arabic-learning/compare/v1.15.0...v1.16.0) (2026-12-24)
+
+### Features
+
+* **sentences:** add sentence practice for lesson 2 ([4d3cbe6](https://github.com/sternyishai/arabic-learning/commit/4d3cbe66e0e509eeb898f95031949d1c424105ac))
+
 # [1.15.0](https://github.com/sternyishai/arabic-learning/compare/v1.14.0...v1.15.0) (2026-12-24)
 
 ### Bug Fixes
