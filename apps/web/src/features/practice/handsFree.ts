@@ -88,16 +88,38 @@ export function sayHebrew(text: string, clip: string | undefined, signal: AbortS
   return clip ? playClip(clip, signal) : speakHebrew(text, signal);
 }
 
-/** Keep the screen on while hands-free runs (released on stop). No-op where unsupported. */
-export async function keepScreenOn(signal: AbortSignal): Promise<void> {
-  try {
-    const lock = await navigator.wakeLock?.request("screen");
-    if (!lock) return;
-    if (signal.aborted) lock.release();
-    else signal.addEventListener("abort", () => lock.release(), { once: true });
-  } catch {
-    // denied (battery saver, not visible): the run works without it
-  }
+/**
+ * Keep the screen on while hands-free runs, until `signal` aborts. No-op where unsupported.
+ *
+ * The phone drops a wake lock every time the page is hidden (another app, a notification,
+ * the lock button), so it is asked for again each time the page comes back on screen.
+ */
+export function keepScreenOn(signal: AbortSignal): void {
+  if (signal.aborted || !navigator.wakeLock) return;
+  let lock: WakeLockSentinel | null = null;
+  let asking = false;   // one request at a time, so a quick hide-and-show can't take two locks
+
+  const acquire = async () => {
+    if (asking || signal.aborted || document.visibilityState !== "visible" || (lock && !lock.released)) return;
+    asking = true;
+    try {
+      const l = await navigator.wakeLock.request("screen");
+      if (signal.aborted) l.release(); else lock = l;
+    } catch {
+      // denied (battery saver): the run works without it
+    } finally {
+      asking = false;
+    }
+  };
+
+  const onVisible = () => { if (document.visibilityState === "visible") acquire(); };
+  document.addEventListener("visibilitychange", onVisible);
+  acquire();
+
+  signal.addEventListener("abort", () => {
+    document.removeEventListener("visibilitychange", onVisible);
+    lock?.release().catch(() => {});
+  }, { once: true });
 }
 
 export const isAbort = (e: unknown) => e instanceof DOMException && e.name === "AbortError";
