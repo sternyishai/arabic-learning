@@ -20,8 +20,8 @@
 
   :root {
     color-scheme: light;
-    --bg: #f6f3ee; --card: #fffdf9; --ink: #2b2622; --muted: #7a7068; --line: #e6dfd5;
-    --accent: #1f6f5c; --accent-soft: #e3f0eb; --rec: #c2412d; --warn: #b7791f;
+    --bg: #f6f3ee; --card: #fffdf9; --ink: #2b2622; --muted: #71675f; --line: #e6dfd5;
+    --accent: #1f6f5c; --accent-soft: #e3f0eb; --rec: #c2412d; --warn: #8f5e14;
     --on-accent: #fff; --on-ink: #fff; --on-rec: #fff; --field: #fff; --bubble: #eef0f3;
     --warn-soft: #fbf1dc; --rec-soft: #f8e3df;
     --miss-line: #f0c9c1; --almost-line: #f0dcae; --got-line: #b9dccd;
