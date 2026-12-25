@@ -132,6 +132,12 @@
   .hf-bar input { width: 64px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px;
                   background: var(--field); color: var(--ink); font: inherit; }
   .hf-stop { padding: 12px 28px; font-size: var(--fs-md); border-color: var(--rec); color: var(--rec); }
+  .hf-opts { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .hf-more { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+             margin-bottom: 14px; padding: 12px 16px; border: 1px solid var(--accent); border-radius: var(--radius);
+             background: var(--card); }
+  .hf-more .row { display: flex; gap: 10px; }
+  .hf-more .btn { padding: 12px 22px; font-size: var(--fs-md); }
   .hf-count { font-size: var(--fs-lg); }
   .hf-forms { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 48px; }
   .hf-label { color: var(--muted); font-size: var(--fs-xs); margin-bottom: 2px; }

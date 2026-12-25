@@ -14,6 +14,18 @@ export function saveDelay(n: number): void {
   localStorage.setItem(DELAY_KEY, String(n));
 }
 
+// Build-up: practice a few words at a time, starting with BUILD_START and adding
+// BUILD_STEP more whenever the learner asks after a round
+const BUILD_KEY = "handsFreeBuildUp";
+export const BUILD_START = 4;
+export const BUILD_STEP = 3;
+
+export const loadBuildUp = (): boolean => localStorage.getItem(BUILD_KEY) === "1";
+
+export function saveBuildUp(on: boolean): void {
+  localStorage.setItem(BUILD_KEY, on ? "1" : "0");
+}
+
 /** Rejects with an AbortError once the signal fires, so `await` chains stop */
 function aborted(signal: AbortSignal): Promise<never> {
   return new Promise((_, reject) => {
