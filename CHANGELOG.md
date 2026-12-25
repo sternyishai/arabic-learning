@@ -1,3 +1,13 @@
+# [1.19.0](https://github.com/sternyishai/arabic-learning/compare/v1.18.0...v1.19.0) (2026-12-25)
+
+### Bug Fixes
+
+* **web:** darker muted and warn colors for contrast in light theme ([3f5c52d](https://github.com/sternyishai/arabic-learning/commit/3f5c52de467ebed9ef6529d39c1ab0a4fa710e85))
+
+### Features
+
+* **web:** build-up mode in hands-free practice ([06cc792](https://github.com/sternyishai/arabic-learning/commit/06cc792f5bbdaa14cae4a88ca2a9a2d0854b1485))
+
 # [1.18.0](https://github.com/sternyishai/arabic-learning/compare/v1.17.0...v1.18.0) (2026-12-24)
 
 ### Bug Fixes
