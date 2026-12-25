@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
-import { ArrowRight, Car, Check, Headphones, Mic, Minus, Shuffle, Square, Volume2, X } from "lucide-react";
+import { ArrowRight, Car, Check, Headphones, Layers, Mic, Minus, Plus, Shuffle, Square, Volume2, X } from "lucide-react";
 import type { Word, WordForm } from "@arabic/lesson-types";
 import { useLang, type Key } from "../../shared/i18n";
 import { pickWord, progressKey, recordScore } from "../../shared/progress";
@@ -9,7 +9,9 @@ import { useLesson } from "../../lessons/LessonLayout";
 import { RECORDING_ENABLED, useRecorder } from "./recorder";
 import { GEMINI_ENABLED, loadGeminiSettings, rateWithGemini, type GeminiRating } from "./gemini";
 import { GeminiKeyPanel } from "./GeminiKeyPanel";
-import { isAbort, keepScreenOn, loadDelay, playClip, saveDelay, sayHebrew, sleep, unlockAudio } from "./handsFree";
+import {
+  BUILD_START, BUILD_STEP, isAbort, keepScreenOn, loadBuildUp, loadDelay, playClip, saveBuildUp, saveDelay, sayHebrew, sleep, unlockAudio,
+} from "./handsFree";
 
 type Grader = "self" | "gemini";
 
@@ -57,12 +59,21 @@ export function PracticePage() {
   const [countdown, setCountdown] = useState<number | null>(null);
   // counts every new word, so hands-free restarts even when the same word comes again
   const [turn, setTurn] = useState(0);
+  // Build-up (hands-free only): practice the first `poolSize` words, and after each round
+  // offer to add BUILD_STEP more (`askMore` shows the offer)
+  const [buildUp, setBuildUpState] = useState(loadBuildUp);
+  const [poolSize, setPoolSize] = useState(BUILD_START);
+  const [askMore, setAskMore] = useState(false);
 
   const setGrader = (g: Grader) => { localStorage.setItem("grader", g); setGraderState(g); };
 
   // A round is the topic's words (or all of them). Plural is only a form of the same word, so it
   // doesn't change the list: a word with no plural is shown in singular even in plural mode.
   const words = lesson.words.filter((w) => !topic || w.topic === topic);
+  /** The words in play: in build-up, only the first `size` of the round's words */
+  const poolOf = (size: number, on = handsFree && buildUp) => (on ? words.slice(0, size) : words);
+  const active = poolOf(poolSize);
+  const canAddMore = handsFree && buildUp && active.length < words.length;
   const showPlural = plural && !!word?.plural;
 
   /** Clear the attempt on screen (recording, answer, rating) */
@@ -71,19 +82,27 @@ export function PracticePage() {
     setAnswerShown(false); setRated(null); setRating(null); setError(""); setBusy(false);
   };
 
-  const next = (skip?: string, round: ReadonlySet<string> = seen) => {
+  const next = (skip?: string, round: ReadonlySet<string> = seen, list: Word[] = active) => {
     resetAttempt();
     const r = dirMode === "mix" ? Math.random() < 0.5 : dirMode === "ar";
     setMixReverse(r);
-    const w = pickWord(words, progress, plural, skip, round, r);
+    const w = pickWord(list, progress, plural, skip, round, r);
     setWord(w);
     setTurn((n) => n + 1);
     // a word that was already seen means the round is over and a new one starts with it
-    if (w) setSeen(round.has(w.id) ? new Set([w.id]) : new Set(round).add(w.id));
+    const roundOver = !!w && round.has(w.id);
+    if (w) setSeen(roundOver ? new Set([w.id]) : new Set(round).add(w.id));
+    if (roundOver && handsFree && buildUp && list.length < words.length) setAskMore(true);
+  };
+
+  /** Start build-up over: back to the first BUILD_START words, in a fresh round */
+  const restartPool = (on: boolean, skip?: string) => {
+    setPoolSize(BUILD_START); setAskMore(false);
+    next(skip, new Set(), poolOf(BUILD_START, on));
   };
 
   // new word and a fresh round whenever the topic changes
-  useEffect(() => next(word?.id, new Set()), [topic]);
+  useEffect(() => restartPool(handsFree && buildUp, word?.id), [topic]);
 
   // Singular <-> plural keeps the same word and the same round, and only switches its form
   const switchForm = (pl: boolean) => {
@@ -111,8 +130,21 @@ export function PracticePage() {
 
   const toggleHandsFree = () => {
     if (!handsFree) unlockAudio(); // from the tap, so the page may play sound by itself later
-    resetAttempt(); setCountdown(null);
+    resetAttempt(); setCountdown(null); setAskMore(false);
+    // starting in build-up begins with the first few words
+    if (!handsFree && buildUp) restartPool(true);
     setHandsFree(!handsFree);
+  };
+
+  const toggleBuildUp = () => {
+    const on = !buildUp;
+    saveBuildUp(on); setBuildUpState(on); setCountdown(null);
+    restartPool(handsFree && on);
+  };
+
+  const addMore = () => {
+    setPoolSize(Math.min(active.length + BUILD_STEP, words.length));
+    setAskMore(false);
   };
 
   // keep the screen on while hands-free runs
@@ -254,11 +286,28 @@ export function PracticePage() {
       <div className="practice-main">
       {handsFree && (
         <div className="hf-bar">
-          <label>
-            {t("hf_delay")}
-            <input type="number" min={1} max={60} value={delay} onChange={(e) => setDelay(Number(e.target.value))} />
-          </label>
+          <div className="hf-opts">
+            <label>
+              {t("hf_delay")}
+              <input type="number" min={1} max={60} value={delay} onChange={(e) => setDelay(Number(e.target.value))} />
+            </label>
+            <button className={`hf-toggle ${buildUp ? "on" : ""}`} aria-pressed={buildUp}
+              title={t("hf_build_title")} onClick={toggleBuildUp}>
+              <Layers className="icon" /> {t("hf_build")}
+              {buildUp && ` · ${active.length} / ${words.length}`}
+            </button>
+          </div>
           <button className="btn hf-stop" onClick={toggleHandsFree}><Square className="icon filled" /> {t("hf_stop")}</button>
+        </div>
+      )}
+
+      {askMore && canAddMore && (
+        <div className="hf-more">
+          <span>{t("hf_more_q")}</span>
+          <div className="row">
+            <button className="btn primary" onClick={addMore}><Plus className="icon" /> {t("hf_more_yes")}</button>
+            <button className="btn" onClick={() => setAskMore(false)}>{t("hf_more_no")}</button>
+          </div>
         </div>
       )}
 
@@ -269,7 +318,7 @@ export function PracticePage() {
       <div className="card">
         <div className="prompt">
           <div className="label">{t(reverse ? (showPlural ? "what_means_plural" : "what_means") : (showPlural ? "how_say_plural" : "how_say"))}</div>
-          {words.length > 0 && <div className="round">{Math.min(seen.size, words.length)} / {words.length}</div>}
+          {active.length > 0 && <div className="round">{Math.min(seen.size, active.length)} / {active.length}</div>}
           {reverse ? (
             <div className="prompt-ar">
               <div className="ar" lang="ar">

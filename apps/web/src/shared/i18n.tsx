@@ -59,6 +59,8 @@ const en = {
   sent_report_title: "Arabic sentences", sent_q: "Sentence", sent_mine: "My answer", sent_answer: "Answer",
   sent_check_note: "Answers by Claude, in the teacher's spellings; the recording is a computer voice. Check them with your teacher.",
   hf_delay: "Answer after (seconds)", hf_stop: "Stop", hf_answer_in: "Answer in", hf_listen: "Listen…",
+  hf_build: "Build up", hf_build_title: "Start with 4 words and add 3 more after each round",
+  hf_more_q: "Round done. Add 3 more words?", hf_more_yes: "+3 words", hf_more_no: "Not now",
 };
 
 const he: Partial<typeof en> = {
@@ -118,6 +120,8 @@ const he: Partial<typeof en> = {
   sent_report_title: "משפטים בערבית", sent_q: "משפט", sent_mine: "התשובה שלי", sent_answer: "תשובה",
   sent_check_note: "התשובות נכתבו על ידי Claude באיות של המורה, וההקלטה היא קול ממוחשב: כדאי לבדוק עם המורה.",
   hf_delay: "התשובה אחרי (שניות)", hf_stop: "עצירה", hf_answer_in: "התשובה בעוד", hf_listen: "הקשיבו…",
+  hf_build: "בהדרגה", hf_build_title: "מתחילים עם 4 מילים ומוסיפים עוד 3 אחרי כל סבב",
+  hf_more_q: "סיימתם סבב. להוסיף עוד 3 מילים?", hf_more_yes: "עוד 3 מילים", hf_more_no: "לא עכשיו",
 };
 
 export type Key = keyof typeof en;
