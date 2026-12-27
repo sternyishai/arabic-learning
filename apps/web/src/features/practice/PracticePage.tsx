@@ -1,14 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
-import { ArrowLeft, ArrowRight, Car, Check, Headphones, Layers, Mic, Minus, Plus, Shuffle, Square, Volume2, X } from "lucide-react";
-import type { Word, WordForm } from "@arabic/lesson-types";
+import { ArrowLeft, ArrowRight, Car, Headphones, Mic, Shuffle, Square, Volume2 } from "lucide-react";
+import type { Word } from "@arabic/lesson-types";
 import { useLang, type Key } from "../../shared/i18n";
 import { pickWord, progressKey, recordScore } from "../../shared/progress";
 import { Seg } from "../../shared/Seg";
 import { useLesson } from "../../lessons/LessonLayout";
 import { RECORDING_ENABLED, useRecorder } from "./recorder";
 import { GEMINI_ENABLED, loadGeminiSettings, rateWithGemini, type GeminiRating } from "./gemini";
+import { AnswerView } from "./AnswerView";
 import { GeminiKeyPanel } from "./GeminiKeyPanel";
+import { GeminiResult } from "./GeminiResult";
+import { HandsFreeBar } from "./HandsFreeBar";
+import { SelfRate, type SelfRating } from "./SelfRate";
+import { usePracticeKeys } from "./usePracticeKeys";
 import {
   BUILD_START, BUILD_STEP, isAbort, keepScreenOn, loadBuildUp, loadDelay, playClip, saveBuildUp, saveDelay, sayHebrew, sleep, unlockAudio,
 } from "./handsFree";
@@ -16,7 +21,7 @@ import {
 type Grader = "self" | "gemini";
 
 /** Self-rating buttons map to scores on the same 1-10 scale Gemini uses */
-const SELF_SCORES = { miss: 3, almost: 7, got: 9 } as const;
+const SELF_SCORES: Record<SelfRating, number> = { miss: 3, almost: 7, got: 9 };
 
 /** A word that was shown, and which way it was asked in mixed mode */
 interface TrailStep { word: Word; reverse: boolean }
@@ -244,6 +249,7 @@ export function PracticePage() {
     setProgress(recordScore(progress, progressKey(word.id, showPlural, reverse), score));
     setRated(score);
   };
+  const rateSelf = (r: SelfRating) => save(SELF_SCORES[r]);
 
   const askGemini = async () => {
     if (!word || !rec.blob) return;
@@ -258,41 +264,23 @@ export function PracticePage() {
     }
   };
 
-  // Keyboard shortcuts, for a computer: Space records, Enter shows the answer,
-  // 1 / 2 / 3 rate yourself, the arrow that points forward (→, or ← in Hebrew) moves on, and the other one goes back.
-  // The handler is read through a ref, so the listener is added once and always sees this render.
-  const keyRef = useRef<(e: KeyboardEvent) => void>(() => {});
-  keyRef.current = (e) => {
-    if (handsFree || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
-    const el = e.target as HTMLElement;
-    if (el.closest("input, textarea, select, [contenteditable], audio")) return;
-    const [back, forward] = document.documentElement.dir === "rtl" ? ["ArrowRight", "ArrowLeft"] : ["ArrowLeft", "ArrowRight"];
-    const canRecord = RECORDING_ENABLED && !reverse;
-    const canRate = rater === "self" && answerShown && word && rated == null;
-    let act: (() => void) | null = null;
-    if (e.key === " " && canRecord) act = rec.toggle;
-    else if (e.key === "Enter" && !answerShown) act = () => setAnswerShown(true);
-    else if (e.key === forward || (e.key === "Enter" && rated != null)) act = () => next(word?.id);
-    else if (e.key === back && canGoBack) act = previous;
-    else if (canRate && e.key === "1") act = () => save(SELF_SCORES.miss);
-    else if (canRate && e.key === "2") act = () => save(SELF_SCORES.almost);
-    else if (canRate && e.key === "3") act = () => save(SELF_SCORES.got);
-    if (!act) return;
-    e.preventDefault(); // also keeps Space/Enter from clicking a button that still has focus
-    act();
-  };
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => keyRef.current(e);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  // Gemini and recording rate Arabic pronunciation, so Arabic → Hebrew is always self-rated
+  const rater: Grader = reverse ? "self" : grader;
+
+  usePracticeKeys({
+    enabled: !handsFree,
+    record: RECORDING_ENABLED && !reverse ? rec.toggle : null,
+    showAnswer: answerShown ? null : () => setAnswerShown(true),
+    rate: rater === "self" && answerShown && word && rated == null ? rateSelf : null,
+    next: () => next(word?.id),
+    previous: canGoBack ? previous : null,
+    enterMovesOn: rated != null,
+  });
 
   const form = word ? (showPlural ? word.plural : word.singular) : null;
   // Hebrew → Arabic: the Arabic is the answer, so it can be heard again only once it is shown
   const canReplay = reverse ? !!form?.audio : answerShown && !!(word?.singular.audio || word?.plural?.audio);
   const meaning = (showPlural && word?.plural?.hebrew) || word?.hebrew;
-  // Gemini and recording rate Arabic pronunciation, so Arabic → Hebrew is always self-rated
-  const rater: Grader = reverse ? "self" : grader;
   // asked about Gemini whenever some words may go Hebrew → Arabic, so mixed mode doesn't flicker
   const needsKey = grader === "gemini" && dirMode !== "ar" && (!gemini.key || editingKey);
   const hint = rec.recording ? "hint_recording" : rec.blob ? "hint_done" : "hint_idle";
@@ -321,30 +309,9 @@ export function PracticePage() {
 
       <div className="practice-main">
       {handsFree && (
-        <div className="hf-bar">
-          <div className="hf-opts">
-            <label>
-              {t("hf_delay")}
-              <input type="number" min={1} max={60} value={delay} onChange={(e) => setDelay(Number(e.target.value))} />
-            </label>
-            <button className={`hf-toggle ${buildUp ? "on" : ""}`} aria-pressed={buildUp}
-              title={t("hf_build_title")} onClick={toggleBuildUp}>
-              <Layers className="icon" /> {t("hf_build")}
-              {buildUp && ` · ${active.length} / ${words.length}`}
-            </button>
-          </div>
-          <button className="btn hf-stop" onClick={toggleHandsFree}><Square className="icon filled" /> {t("hf_stop")}</button>
-        </div>
-      )}
-
-      {askMore && canAddMore && (
-        <div className="hf-more">
-          <span>{t("hf_more_q")}</span>
-          <div className="row">
-            <button className="btn primary" onClick={addMore}><Plus className="icon" /> {t("hf_more_yes")}</button>
-            <button className="btn" onClick={() => setAskMore(false)}>{t("hf_more_no")}</button>
-          </div>
-        </div>
+        <HandsFreeBar delay={delay} onDelay={setDelay} buildUp={buildUp} onToggleBuildUp={toggleBuildUp}
+          activeCount={active.length} totalCount={words.length} onStop={toggleHandsFree}
+          offerMore={askMore && canAddMore} onAddMore={addMore} onDeclineMore={() => setAskMore(false)} />
       )}
 
       {needsKey && (
@@ -372,33 +339,8 @@ export function PracticePage() {
           )}
         </div>
 
-        <div className="answer">
-          {answerShown && reverse && meaning ? (
-            <div className="meaning" lang="he">{meaning}</div>
-          ) : answerShown && form && handsFree && word ? (
-            <div className="hf-forms">
-              <HandsFreeForm label={t("singular")} form={word.singular} />
-              {word.plural && <HandsFreeForm label={t("plural")} form={word.plural} />}
-            </div>
-          ) : answerShown && form ? (
-            <div className="options">
-              {[form, ...(form.also ?? [])].map((f, i) => (
-                <div className="option" key={f.arabic}>
-                  <div className="ar">{f.arabic}</div>
-                  <div className="he" lang="he">{f.hebrew_letters}</div>
-                  <div className="lat">{f.latin}</div>
-                  {f.audio && <audio key={f.audio} controls autoPlay={i === 0} src={f.audio} />}
-                </div>
-              ))}
-            </div>
-          ) : handsFree ? (
-            <div className="hidden-answer hf-count">
-              {countdown != null ? `${t("hf_answer_in")} ${countdown}…` : t("hf_listen")}
-            </div>
-          ) : (
-            <div className="hidden-answer">{t("try_memory")}</div>
-          )}
-        </div>
+        <AnswerView word={word} form={form} meaning={meaning} shown={answerShown}
+          reverse={reverse} handsFree={handsFree} countdown={countdown} />
 
         {RECORDING_ENABLED && !handsFree && !reverse && (
           <div className="rec-wrap">
@@ -437,34 +379,10 @@ export function PracticePage() {
         {busy && <div className="status"><span className="spinner" />{t("gemini_waiting")}</div>}
         {(error || rec.error) && <div className="error">{error || t("mic_error") + rec.error}</div>}
 
-        {rating && (
-          <div className="result">
-            <div className={`score ${rating.score >= 8 ? "good" : rating.score >= 6 ? "mid" : "bad"}`}>{rating.score}/10</div>
-            <div className="bubble" dir="auto">
-              {t("gemini_heard")}: {rating.heard} {rating.correct_word ? "" : t("gemini_wrong_word")}
-              {"\n"}✓ {rating.good}{"\n"}→ {rating.fix}
-            </div>
-          </div>
-        )}
+        {rating && <GeminiResult rating={rating} />}
 
         {rater === "self" && answerShown && word && !handsFree && (
-          <div className="self-rate">
-            {rated == null ? (
-              <>
-                <div className="q">{t("self_q")}</div>
-                <div className="row">
-                  <button className="btn miss" onClick={() => save(SELF_SCORES.miss)}><X className="icon" /> {t("self_miss")}</button>
-                  <button className="btn almost" onClick={() => save(SELF_SCORES.almost)}><Minus className="icon" /> {t("self_almost")}</button>
-                  <button className="btn got" onClick={() => save(SELF_SCORES.got)}><Check className="icon" /> {t("self_got")}</button>
-                </div>
-              </>
-            ) : (
-              <div className="saved">
-                {t("saved")}
-                <button className="btn primary" onClick={() => next(word.id)}>{t("next_word")} <ArrowRight className="icon flip-rtl" /></button>
-              </div>
-            )}
-          </div>
+          <SelfRate rated={rated != null} onRate={rateSelf} onNext={() => next(word.id)} />
         )}
       </div>
 
@@ -475,21 +393,5 @@ export function PracticePage() {
       )}
       </div>
     </section>
-  );
-}
-
-/** One form of the answer in hands-free mode: big, no controls (the page plays it).  */
-function HandsFreeForm({ label, form }: { label: string; form: WordForm }) {
-  return (
-    <div className="hf-form">
-      <div className="hf-label">{label}</div>
-      {[form, ...(form.also ?? [])].map((f) => (
-        <div className="option" key={f.arabic}>
-          <div className="ar">{f.arabic}</div>
-          <div className="he" lang="he">{f.hebrew_letters}</div>
-          <div className="lat">{f.latin}</div>
-        </div>
-      ))}
-    </div>
   );
 }
