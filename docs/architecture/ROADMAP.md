@@ -29,6 +29,10 @@ item instead, use the prompt under that item.
 
 ## 1. Practice session module (web) ☐
 
+**Progress (2026-12-27):** the Round rules moved to `practice/round.ts` with vitest tests, and
+`usePracticeWords.ts` connects them to the page. Still open: singular/plural switching and the asked Form
+are in `PracticePage.tsx`, `useHandsFree.ts` and `gemini.ts`, without tests.
+
 **Why:** the Round rules live in React handlers in `PracticePage.tsx` and have no tests. `pickWord` is tested,
 but the code around it (where the bugs would be) is not. "Which Form is asked" is written 5 different ways.
 
@@ -86,6 +90,9 @@ the Mac apps must keep working. Start with /mattpocock-skills:grilling.
 ```
 
 ## 4. Hands-free step inside `handsFree.ts` (web) ☐
+
+**Progress (2026-12-27):** the sequence moved from `PracticePage.tsx` to `practice/useHandsFree.ts`.
+Still open: the voice seam, a test without real audio or time, and the delay clamp written twice.
 
 **Why:** `handsFree.ts` exports 8 small helpers, while the real sequence (say the Hebrew, count down, reveal,
 play singular then plural, pause, next) sits in a `useEffect` in `PracticePage.tsx` and can only be checked
