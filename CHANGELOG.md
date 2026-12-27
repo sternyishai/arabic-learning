@@ -1,3 +1,9 @@
+# [1.20.0](https://github.com/sternyishai/arabic-learning/compare/v1.19.0...v1.20.0) (2026-12-27)
+
+### Features
+
+* **practice:** implement navigation and replay functionality in hands-free mode ([04fdb87](https://github.com/sternyishai/arabic-learning/commit/04fdb8724218f63e020f64df3d9d7fa750ee560e))
+
 # [1.19.0](https://github.com/sternyishai/arabic-learning/compare/v1.18.0...v1.19.0) (2026-12-25)
 
 ### Bug Fixes
