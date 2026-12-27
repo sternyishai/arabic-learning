@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
-import { ArrowRight, Car, Check, Headphones, Layers, Mic, Minus, Plus, Shuffle, Square, Volume2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Car, Check, Headphones, Layers, Mic, Minus, Plus, Shuffle, Square, Volume2, X } from "lucide-react";
 import type { Word, WordForm } from "@arabic/lesson-types";
 import { useLang, type Key } from "../../shared/i18n";
 import { pickWord, progressKey, recordScore } from "../../shared/progress";
@@ -17,6 +17,9 @@ type Grader = "self" | "gemini";
 
 /** Self-rating buttons map to scores on the same 1-10 scale Gemini uses */
 const SELF_SCORES = { miss: 3, almost: 7, got: 9 } as const;
+
+/** A word that was shown, and which way it was asked in mixed mode */
+interface TrailStep { word: Word; reverse: boolean }
 
 export function PracticePage() {
   const { lesson, progress, setProgress } = useLesson();
@@ -47,6 +50,8 @@ export function PracticePage() {
   const [word, setWord] = useState<Word | null>(null);
   // Words shown in this round: every word comes once before any comes again
   const [seen, setSeen] = useState<ReadonlySet<string>>(new Set());
+  // The words shown so far and where we are in them, for going back (and forward again)
+  const [trail, setTrail] = useState<{ steps: TrailStep[]; at: number }>({ steps: [], at: -1 });
   const [answerShown, setAnswerShown] = useState(false);
   const [rated, setRated] = useState<number | null>(null);
   const [rating, setRating] = useState<GeminiRating | null>(null);
@@ -59,6 +64,8 @@ export function PracticePage() {
   const [countdown, setCountdown] = useState<number | null>(null);
   // counts every new word, so hands-free restarts even when the same word comes again
   const [turn, setTurn] = useState(0);
+  // counts taps on "hear again", which restart the hands-free step on the same word
+  const [replay, setReplay] = useState(0);
   // Build-up (hands-free only): practice the first `poolSize` words, and after each round
   // offer to add BUILD_STEP more (`askMore` shows the offer)
   const [buildUp, setBuildUpState] = useState(loadBuildUp);
@@ -82,13 +89,34 @@ export function PracticePage() {
     setAnswerShown(false); setRated(null); setRating(null); setError(""); setBusy(false);
   };
 
-  const next = (skip?: string, round: ReadonlySet<string> = seen, list: Word[] = active) => {
+  /** Show a word that is already in the trail */
+  const goTo = (at: number) => {
+    const step = trail.steps[at];
+    if (!step) return;
+    resetAttempt(); setCountdown(null);
+    setMixReverse(step.reverse);
+    setWord(step.word);
+    setTurn((n) => n + 1);
+    setTrail({ ...trail, at });
+  };
+  const canGoBack = trail.at > 0;
+  const previous = () => goTo(trail.at - 1);
+
+  /** The next word: after going back, the one that came next then; otherwise a new one */
+  const next = (skip?: string) => {
+    if (trail.at < trail.steps.length - 1) goTo(trail.at + 1);
+    else draw(skip, seen, active, trail.steps);
+  };
+
+  /** Pick a new word and add it to the end of `steps` */
+  const draw = (skip: string | undefined, round: ReadonlySet<string>, list: Word[], steps: TrailStep[]) => {
     resetAttempt();
     const r = dirMode === "mix" ? Math.random() < 0.5 : dirMode === "ar";
     setMixReverse(r);
     const w = pickWord(list, progress, plural, skip, round, r);
     setWord(w);
     setTurn((n) => n + 1);
+    setTrail({ steps: w ? [...steps, { word: w, reverse: r }] : steps, at: w ? steps.length : steps.length - 1 });
     // a word that was already seen means the round is over and a new one starts with it
     const roundOver = !!w && round.has(w.id);
     if (w) setSeen(roundOver ? new Set([w.id]) : new Set(round).add(w.id));
@@ -98,7 +126,7 @@ export function PracticePage() {
   /** Start build-up over: back to the first BUILD_START words, in a fresh round */
   const restartPool = (on: boolean, skip?: string) => {
     setPoolSize(BUILD_START); setAskMore(false);
-    next(skip, new Set(), poolOf(BUILD_START, on));
+    draw(skip, new Set(), poolOf(BUILD_START, on), []);
   };
 
   // new word and a fresh round whenever the topic changes
@@ -168,6 +196,7 @@ export function PracticePage() {
   // One hands-free step per word: say the Hebrew, count down, show and play the answer
   // (singular, then plural if there is one), pause, next word. Arabic → Hebrew: play the
   // Arabic, count down, say the Hebrew, play the Arabic again. Stopping aborts it.
+  // "Hear again" reruns it: with the answer on screen, only the Arabic is played again.
   useEffect(() => {
     if (!handsFree || !word) return;
     const ac = new AbortController();
@@ -176,12 +205,14 @@ export function PracticePage() {
     if (reverse) {
       (async () => {
         const playArabic = () => (asked.audio ? playClip(asked.audio, s) : sleep(1500, s));
-        await playArabic();
-        for (let i = delay; i > 0; i--) { setCountdown(i); await sleep(1000, s); }
-        setCountdown(null);
-        setAnswerShown(true);
-        await sayHebrew((showPlural && word.plural?.hebrew) || word.hebrew, asked.hebrew_audio, s);
-        await sleep(700, s);
+        if (!answerShown) {
+          await playArabic();
+          for (let i = delay; i > 0; i--) { setCountdown(i); await sleep(1000, s); }
+          setCountdown(null);
+          setAnswerShown(true);
+          await sayHebrew((showPlural && word.plural?.hebrew) || word.hebrew, asked.hebrew_audio, s);
+          await sleep(700, s);
+        }
         await playArabic();
         await sleep(2000, s);
         nextRef.current(word.id);
@@ -189,10 +220,12 @@ export function PracticePage() {
       return () => ac.abort();
     }
     (async () => {
-      await sayHebrew((showPlural && word.plural?.hebrew) || word.hebrew, asked.hebrew_audio, s);
-      for (let i = delay; i > 0; i--) { setCountdown(i); await sleep(1000, s); }
-      setCountdown(null);
-      setAnswerShown(true);
+      if (!answerShown) {
+        await sayHebrew((showPlural && word.plural?.hebrew) || word.hebrew, asked.hebrew_audio, s);
+        for (let i = delay; i > 0; i--) { setCountdown(i); await sleep(1000, s); }
+        setCountdown(null);
+        setAnswerShown(true);
+      }
       let played = false;
       for (const f of [word.singular, word.plural]) {
         if (!f?.audio) continue;
@@ -204,7 +237,7 @@ export function PracticePage() {
       nextRef.current(word.id);
     })().catch((e) => { if (!isAbort(e)) setError(String(e)); });
     return () => ac.abort();
-  }, [handsFree, turn, showPlural, reverse]);
+  }, [handsFree, turn, showPlural, reverse, replay]);
 
   const save = (score: number) => {
     if (!word) return;
@@ -226,20 +259,21 @@ export function PracticePage() {
   };
 
   // Keyboard shortcuts, for a computer: Space records, Enter shows the answer,
-  // 1 / 2 / 3 rate yourself, and the arrow that points forward (→, or ← in Hebrew) moves on.
+  // 1 / 2 / 3 rate yourself, the arrow that points forward (→, or ← in Hebrew) moves on, and the other one goes back.
   // The handler is read through a ref, so the listener is added once and always sees this render.
   const keyRef = useRef<(e: KeyboardEvent) => void>(() => {});
   keyRef.current = (e) => {
     if (handsFree || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
     const el = e.target as HTMLElement;
     if (el.closest("input, textarea, select, [contenteditable], audio")) return;
-    const forward = document.documentElement.dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+    const [back, forward] = document.documentElement.dir === "rtl" ? ["ArrowRight", "ArrowLeft"] : ["ArrowLeft", "ArrowRight"];
     const canRecord = RECORDING_ENABLED && !reverse;
     const canRate = rater === "self" && answerShown && word && rated == null;
     let act: (() => void) | null = null;
     if (e.key === " " && canRecord) act = rec.toggle;
     else if (e.key === "Enter" && !answerShown) act = () => setAnswerShown(true);
     else if (e.key === forward || (e.key === "Enter" && rated != null)) act = () => next(word?.id);
+    else if (e.key === back && canGoBack) act = previous;
     else if (canRate && e.key === "1") act = () => save(SELF_SCORES.miss);
     else if (canRate && e.key === "2") act = () => save(SELF_SCORES.almost);
     else if (canRate && e.key === "3") act = () => save(SELF_SCORES.got);
@@ -254,6 +288,8 @@ export function PracticePage() {
   }, []);
 
   const form = word ? (showPlural ? word.plural : word.singular) : null;
+  // Hebrew → Arabic: the Arabic is the answer, so it can be heard again only once it is shown
+  const canReplay = reverse ? !!form?.audio : answerShown && !!(word?.singular.audio || word?.plural?.audio);
   const meaning = (showPlural && word?.plural?.hebrew) || word?.hebrew;
   // Gemini and recording rate Arabic pronunciation, so Arabic → Hebrew is always self-rated
   const rater: Grader = reverse ? "self" : grader;
@@ -374,8 +410,16 @@ export function PracticePage() {
           </div>
         )}
 
+        {handsFree && <div className="actions hf-actions">
+          <button className="btn" onClick={previous} disabled={!canGoBack}><ArrowLeft className="icon flip-rtl" /> {t("prev_word")}</button>
+          <button className="btn primary" onClick={() => { setCountdown(null); setReplay((n) => n + 1); }} disabled={!canReplay}>
+            <Volume2 className="icon" /> {t("hf_again")}
+          </button>
+        </div>}
+
         {!handsFree && <div className="actions">
-          <button className="btn" onClick={() => setAnswerShown(true)} disabled={answerShown}>{t("show_answer")}</button>
+          <button className="btn" onClick={previous} disabled={!canGoBack}><ArrowLeft className="icon flip-rtl" /> {t("prev_word")}</button>
+          <button className="btn show-answer" onClick={() => setAnswerShown(true)} disabled={answerShown}>{t("show_answer")}</button>
           {rater === "gemini" && (
             <button className="btn primary" id="send" onClick={askGemini} disabled={!rec.blob || busy || !gemini.key || rating != null}>
               {t("get_rating")}
@@ -385,7 +429,7 @@ export function PracticePage() {
         </div>}
         {!handsFree && (
           <div className="kbd-hint">
-            {([RECORDING_ENABLED && !reverse && "kbd_record", "kbd_show", rater === "self" && "kbd_rate", "kbd_next"] as const)
+            {([RECORDING_ENABLED && !reverse && "kbd_record", "kbd_show", rater === "self" && "kbd_rate", "kbd_next", "kbd_prev"] as const)
               .filter((k) => k).map((k) => t(k as Key)).join(" · ")}
           </div>
         )}

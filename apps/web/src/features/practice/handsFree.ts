@@ -55,10 +55,16 @@ export function unlockAudio(): void {
   if ("speechSynthesis" in window) speechSynthesis.speak(new SpeechSynthesisUtterance(""));
 }
 
+// Which call uses the player / the speech now. A step that was cut cleans up a moment later,
+// when the next step may already be playing, and must not silence it.
+let clipTurn = 0;
+let speechTurn = 0;
+
 /** Play a clip to its end. A clip that fails to load is skipped rather than stopping the run. */
 export function playClip(url: string, signal: AbortSignal): Promise<void> {
   if (!player) return Promise.resolve();
   const p = player;
+  const mine = ++clipTurn;
   const done = new Promise<void>((resolve) => {
     p.onended = () => resolve();
     p.onerror = () => resolve();
@@ -66,6 +72,7 @@ export function playClip(url: string, signal: AbortSignal): Promise<void> {
     p.play().catch(() => resolve());
   });
   return Promise.race([done, aborted(signal)]).finally(() => {
+    if (mine !== clipTurn) return;
     p.onended = p.onerror = null;
     if (signal.aborted) p.pause();
   });
@@ -78,6 +85,7 @@ function hebrewVoice(): SpeechSynthesisVoice | undefined {
 /** Read Hebrew text aloud with the device's speech synthesis */
 export function speakHebrew(text: string, signal: AbortSignal): Promise<void> {
   if (!("speechSynthesis" in window)) return Promise.resolve();
+  const mine = ++speechTurn;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "he-IL";
   u.rate = 0.9;
@@ -91,7 +99,7 @@ export function speakHebrew(text: string, signal: AbortSignal): Promise<void> {
   speechSynthesis.speak(u);
   // some browsers never fire onend: give up after a generous time for one word
   return Promise.race([done, sleep(5000, signal), aborted(signal)]).finally(() => {
-    if (signal.aborted) speechSynthesis.cancel();
+    if (signal.aborted && mine === speechTurn) speechSynthesis.cancel();
   });
 }
 

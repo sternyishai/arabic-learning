@@ -138,6 +138,7 @@
              background: var(--card); }
   .hf-more .row { display: flex; gap: 10px; }
   .hf-more .btn { padding: 12px 22px; font-size: var(--fs-md); }
+  .hf-actions .btn { padding: 14px 24px; font-size: var(--fs-md); }
   .hf-count { font-size: var(--fs-lg); }
   .hf-forms { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 48px; }
   .hf-label { color: var(--muted); font-size: var(--fs-xs); margin-bottom: 2px; }
@@ -221,7 +222,8 @@
     .answer .ar { --fs-display-2: 30px; }
     .rec { width: 76px; height: 76px; }
     .actions { display: grid; grid-template-columns: 1fr 1fr; }
-    .actions #send { grid-column: 1 / -1; order: -1; }
+    .actions #send, .actions .show-answer { grid-column: 1 / -1; order: -1; }
+    .hf-actions .btn { padding: 14px 10px; }
     .btn { padding: 11px 14px; }
     .bubble { max-width: 92%; }
     .thread { height: calc(100dvh - 330px); min-height: 280px; }
