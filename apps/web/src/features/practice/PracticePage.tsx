@@ -223,6 +223,7 @@ export function PracticePage() {
           <button className="btn primary" onClick={replay} disabled={!canReplay}>
             <Volume2 className="icon" /> {t("hf_again")}
           </button>
+          <button className="btn" onClick={next} disabled={!word}>{t("next_word")} <ArrowRight className="icon flip-rtl" /></button>
         </div>}
 
         {!handsFree && <div className="actions">
