@@ -1,3 +1,9 @@
+# [1.24.0](https://github.com/sternyishai/arabic-learning/compare/v1.23.1...v1.24.0) (2026-12-29)
+
+### Features
+
+* **lessons:** add lesson 3 with endings practice, numbers and security vocabulary ([4983d8c](https://github.com/sternyishai/arabic-learning/commit/4983d8cb1a37673f2288f0356c5e90340eab047f))
+
 ## [1.23.1](https://github.com/sternyishai/arabic-learning/compare/v1.23.0...v1.23.1) (2026-12-29)
 
 ### Bug Fixes
