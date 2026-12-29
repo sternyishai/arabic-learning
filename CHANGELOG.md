@@ -1,3 +1,9 @@
+# [1.23.0](https://github.com/sternyishai/arabic-learning/compare/v1.22.0...v1.23.0) (2026-12-29)
+
+### Features
+
+* **practice:** enhance hands-free mode and improve UI responsiveness on mobile ([acb1c47](https://github.com/sternyishai/arabic-learning/commit/acb1c47c97c33a9f233c5918a514ba9dcd7ce05e))
+
 # [1.22.0](https://github.com/sternyishai/arabic-learning/compare/v1.21.0...v1.22.0) (2026-12-29)
 
 ### Features
