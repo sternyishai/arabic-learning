@@ -82,8 +82,8 @@ function hebrewVoice(): SpeechSynthesisVoice | undefined {
   return speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith("he"));
 }
 
-/** Read Hebrew text aloud with the device's speech synthesis */
-export function speakHebrew(text: string, signal: AbortSignal): Promise<void> {
+/** Read Hebrew text aloud with the device's speech synthesis, for at most `timeout` ms */
+export function speakHebrew(text: string, signal: AbortSignal, timeout = 5000): Promise<void> {
   if (!("speechSynthesis" in window)) return Promise.resolve();
   const mine = ++speechTurn;
   const u = new SpeechSynthesisUtterance(text);
@@ -97,8 +97,8 @@ export function speakHebrew(text: string, signal: AbortSignal): Promise<void> {
   });
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
-  // some browsers never fire onend: give up after a generous time for one word
-  return Promise.race([done, sleep(5000, signal), aborted(signal)]).finally(() => {
+  // some browsers never fire onend: give up after a generous time (the default fits one word)
+  return Promise.race([done, sleep(timeout, signal), aborted(signal)]).finally(() => {
     if (signal.aborted && mine === speechTurn) speechSynthesis.cancel();
   });
 }

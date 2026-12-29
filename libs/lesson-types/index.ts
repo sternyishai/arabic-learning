@@ -64,6 +64,7 @@ export interface Sentence {
   id: string;
   /** Which SentenceSet it belongs to */
   set: string;
+  /** With nikud, so speech synthesis reads it right in hands-free practice */
   hebrew: string;
   /** Every right answer; the first is the main one */
   answers: SentenceAnswer[];
