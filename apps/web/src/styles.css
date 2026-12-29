@@ -222,7 +222,7 @@
     .answer .ar { --fs-display-2: 30px; }
     .rec { width: 76px; height: 76px; }
     .actions { display: grid; grid-template-columns: 1fr 1fr; }
-    .actions #send, .actions .show-answer { grid-column: 1 / -1; order: -1; }
+    .actions #send, .actions .show-answer, .hf-actions .primary { grid-column: 1 / -1; order: -1; }
     .hf-actions .btn { padding: 14px 10px; }
     .btn { padding: 11px 14px; }
     .bubble { max-width: 92%; }
