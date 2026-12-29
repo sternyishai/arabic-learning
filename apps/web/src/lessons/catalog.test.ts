@@ -101,6 +101,12 @@ describe.each(loaded.filter(([, , l]) => l.sentences?.length))("lesson %s senten
     expect(unknown).toEqual([]);
   });
 
+  it("has nikud on every Hebrew word, so it is read aloud right", () => {
+    const bare = sentences.flatMap((s) => s.hebrew.split(/[\s/()?,]+/)
+      .filter((w) => w && !/[\u05B0-\u05BC]/.test(w)).map((w) => `${s.id}: ${w}`));
+    expect(bare).toEqual([]);
+  });
+
   it("has Hebrew letters with nikud, Arabic and Latin for every answer", () => {
     for (const s of sentences) {
       expect(s.answers.length, s.id).toBeGreaterThan(0);

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useSearchParams } from "react-router";
-import { ArrowLeft, ArrowRight, Check, FileDown, Keyboard, Lightbulb, MessageCircle, Shuffle, Trash2, Volume2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Car, Check, FileDown, Keyboard, Lightbulb, MessageCircle, Shuffle, Square, Trash2, Volume2 } from "lucide-react";
 import type { Sentence, SentenceAnswer } from "@arabic/lesson-types";
 import { useLang } from "../../shared/i18n";
 import { recordScore } from "../../shared/progress";
@@ -13,6 +13,8 @@ import { HebrewKeyboard } from "./HebrewKeyboard";
 import { addPoint, isPoint } from "./nikud";
 import { loadAttempts, MARK, reportGroups, reportText, saveAttempts, type Attempts, type ReportGroup } from "./report";
 import { whatsappUrl } from "../../shared/teacher";
+import { unlockAudio } from "../practice/handsFree";
+import { useSentenceHandsFree } from "./useSentenceHandsFree";
 
 /** Same 1-10 scale as word practice */
 const SCORES = { exact: 9, letters: 7, wrong: 3 } as const;
@@ -57,7 +59,11 @@ export function SentencesPage() {
   const inputChanged = useRef(false);
   useEffect(() => { inputChanged.current = false; }, [result]);
 
-  const reset = () => { setInput(""); setResult(null); setShown(false); setHint(0); setSaved(false); };
+  const [handsFree, setHandsFree] = useState(false);
+  /** Goes up whenever a sentence starts over, which starts the next hands-free step */
+  const [turn, setTurn] = useState(0);
+
+  const reset = () => { setTurn((n) => n + 1); setInput(""); setResult(null); setShown(false); setHint(0); setSaved(false); };
   useEffect(() => { setOrder(null); setIndex(0); reset(); }, [set]);
 
   const go = (i: number) => {
@@ -65,6 +71,14 @@ export function SentencesPage() {
     setIndex((i + list.length) % list.length);
     reset();
     field.current?.focus({ preventScroll: true });
+  };
+  const { delay, setDelay, countdown, replay } = useSentenceHandsFree({
+    on: handsFree, sentence, turn, shown, onReveal: () => setShown(true), onDone: () => go(index + 1),
+  });
+  const toggleHandsFree = () => {
+    if (!handsFree) { player?.pause(); unlockAudio(); } // from the tap, so the page may play sound by itself later
+    reset();
+    setHandsFree(!handsFree);
   };
   const shuffle = () => {
     setOrder(order ? null : freshShuffle(inSet, (s) => s.id, [inSet]));
@@ -139,22 +153,35 @@ export function SentencesPage() {
         <button className={`hf-toggle ${order ? "on" : ""}`} aria-pressed={!!order} onClick={shuffle}>
           <Shuffle className="icon" /> {t("sent_shuffle")}
         </button>
-        <button className={`hf-toggle ${keyboard ? "on" : ""}`} aria-pressed={keyboard} onClick={toggleKeyboard}>
+        {!handsFree && <button className={`hf-toggle ${keyboard ? "on" : ""}`} aria-pressed={keyboard} onClick={toggleKeyboard}>
           <Keyboard className="icon" /> {t("sent_keyboard")}
+        </button>}
+        <button className={`hf-toggle ${handsFree ? "on" : ""}`} aria-pressed={handsFree}
+          title={t("sent_hf_title")} onClick={toggleHandsFree}>
+          <Car className="icon" /> {t("hands_free")}
         </button>
       </div>
 
       <div className="practice-main">
+        {handsFree && (
+          <div className="hf-bar">
+            <label>
+              {t("hf_delay")}
+              <input type="number" min={1} max={60} value={delay} onChange={(e) => setDelay(Number(e.target.value))} />
+            </label>
+            <button className="btn hf-stop" onClick={toggleHandsFree}><Square className="icon filled" /> {t("hf_stop")}</button>
+          </div>
+        )}
         <div className="card">
           {sentence && (
             <>
               <div className="prompt">
-                <div className="label">{t("sent_prompt")}</div>
+                <div className="label">{t(handsFree ? "sent_hf_prompt" : "sent_prompt")}</div>
                 <div className="round">{index + 1} / {list.length}{p ? ` · ${"★".repeat(p.box)}${"☆".repeat(4 - p.box)}` : ""}</div>
                 <div className="hebrew sent-he" lang="he">{sentence.hebrew}</div>
               </div>
 
-              <div className="sent-input">
+              {!handsFree && <><div className="sent-input">
                 <textarea ref={field} className="sent-field" dir="rtl" lang="he" rows={2} value={input}
                   inputMode={keyboard ? "none" : "text"} autoComplete="off" autoCorrect="off" spellCheck={false}
                   placeholder={t("sent_placeholder")}
@@ -169,7 +196,15 @@ export function SentencesPage() {
                 </button>
                 <button className="btn primary" onClick={check} disabled={!input.trim()}><Check className="icon" /> {t("sent_check")}</button>
                 <button className="btn" onClick={reveal} disabled={shown}>{t("show_answer")}</button>
-              </div>
+              </div></>}
+
+              {handsFree && !shown && (
+                <div className="answer">
+                  <div className="hidden-answer hf-count">
+                    {countdown != null ? `${t("hf_answer_in")} ${countdown}…` : t("hf_listen")}
+                  </div>
+                </div>
+              )}
 
               {hint > 0 && (
                 <div className="sent-hints">
@@ -204,7 +239,7 @@ export function SentencesPage() {
                 <div className="answer sent-answers">
                   {/* the closest answer first */}
                   {(best ? [best, ...sentence.answers.filter((a) => a !== best)] : sentence.answers).map((a) => (
-                    <AnswerView key={a.hebrew_letters} a={a} />
+                    <AnswerView key={a.hebrew_letters} a={a} canPlay={!handsFree} />
                   ))}
                   <p className="rec-hint">{t("sent_check_note")}</p>
                 </div>
@@ -212,11 +247,12 @@ export function SentencesPage() {
             </>
           )}
 
-          <div className="actions">
+          <div className={`actions ${handsFree ? "hf-actions" : ""}`}>
             <button className="btn" onClick={() => go(index - 1)}><ArrowLeft className="icon flip-rtl" /> {t("sent_prev")}</button>
+            {handsFree && <button className="btn primary" onClick={replay} disabled={!shown}><Volume2 className="icon" /> {t("hf_again")}</button>}
             <button className="btn" onClick={() => go(index + 1)}>{t("sent_next")} <ArrowRight className="icon flip-rtl" /></button>
           </div>
-          <div className="kbd-hint">{t("sent_kbd")}</div>
+          {!handsFree && <div className="kbd-hint">{t("sent_kbd")}</div>}
         </div>
 
         <SendPanel groups={groups} title={title}
@@ -228,13 +264,13 @@ export function SentencesPage() {
   );
 }
 
-function AnswerView({ a }: { a: SentenceAnswer }) {
+function AnswerView({ a, canPlay }: { a: SentenceAnswer; canPlay: boolean }) {
   return (
     <div className="option">
       <div className="he" lang="he">{a.hebrew_letters}</div>
       <div className="ar" lang="ar">
         {a.arabic}
-        {a.audio && <button className="play-btn" title="▶" aria-label="▶" onClick={() => play(a.audio)}><Volume2 className="icon" /></button>}
+        {canPlay && a.audio && <button className="play-btn" title="▶" aria-label="▶" onClick={() => play(a.audio)}><Volume2 className="icon" /></button>}
       </div>
       <div className="lat">{a.latin}</div>
     </div>
