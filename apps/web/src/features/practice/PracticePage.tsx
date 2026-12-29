@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
-import { ArrowLeft, ArrowRight, Car, Headphones, Mic, Shuffle, Square, Volume2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Car, ChevronDown, Headphones, Mic, Shuffle, SlidersHorizontal, Square, Volume2 } from "lucide-react";
 import { useLang, type Key } from "../../shared/i18n";
 import { progressKey, recordScore } from "../../shared/progress";
 import { Seg } from "../../shared/Seg";
@@ -22,6 +22,8 @@ type Grader = "self" | "gemini";
 
 /** Self-rating buttons map to scores on the same 1-10 scale Gemini uses */
 const SELF_SCORES: Record<SelfRating, number> = { miss: 3, almost: 7, got: 9 };
+
+const DIRECTION_LABELS = { he: "dir_he_ar", ar: "dir_ar_he", mix: "dir_mix" } as const;
 
 export function PracticePage() {
   const { lesson, progress, setProgress } = useLesson();
@@ -53,6 +55,7 @@ export function PracticePage() {
   const [error, setError] = useState("");
   const rec = useRecorder();
   const [handsFree, setHandsFree] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   const setGrader = (g: Grader) => { localStorage.setItem("grader", g); setGraderState(g); };
 
@@ -98,7 +101,13 @@ export function PracticePage() {
     resetAttempt();
     handsFreeToggled(!handsFree);
     setHandsFree(!handsFree);
+    setSettingsOpen(false);
   };
+  // Nobody scrolls while driving: when hands-free starts, bring the whole card onto the screen
+  const cardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (handsFree) cardRef.current?.scrollIntoView({ block: "nearest" });
+  }, [handsFree]);
 
   // Arabic → Hebrew by hand: play the Arabic as soon as the word shows
   useEffect(() => {
@@ -149,18 +158,22 @@ export function PracticePage() {
   const meaning = (showPlural && word?.plural?.hebrew) || word?.hebrew;
   // asked about Gemini whenever some words may go Hebrew → Arabic, so mixed mode doesn't flicker
   const needsKey = grader === "gemini" && dirMode !== "ar" && (!gemini.key || editingKey);
+  const activeTopic = lesson.topics.find((tp) => tp.id === topic);
+  const topicLabel = activeTopic ? loc(activeTopic) : t("all");
   const hint = rec.recording ? "hint_recording" : rec.blob ? "hint_done" : "hint_idle";
 
   return (
     <section className="practice">
-      <div className="controls">
+      {/* Phone only (hidden by CSS elsewhere): the settings fold into this one line, so the word is on screen */}
+      <button className="settings-toggle" aria-expanded={settingsOpen} aria-controls="practice-settings"
+        onClick={() => setSettingsOpen(!settingsOpen)}>
+        <SlidersHorizontal className="icon" />
+        <span className="settings-summary">{topicLabel} · {t(DIRECTION_LABELS[dirMode])}</span>
+        <ChevronDown className="icon chevron" />
+      </button>
+      <div id="practice-settings" className={`controls ${settingsOpen ? "open" : ""}`}>
         <Seg className="topic-pick" value={topic} onChange={setTopic}
           options={[{ value: "", label: t("all") }, ...lesson.topics.map((tp) => ({ value: tp.id, label: loc(tp) }))]} />
-        <Seg value={showPlural ? "1" : "0"} onChange={(v) => switchForm(v === "1")}
-          options={[
-            { value: "0", label: t("singular") },
-            { value: "1", label: t("plural"), disabled: !!word && !word.plural },
-          ]} />
         <Seg value={dirMode} onChange={switchDirection} title={t("dir_title")}
           options={[{ value: "he", label: t("dir_he_ar") }, { value: "ar", label: t("dir_ar_he") }, { value: "mix", label: <><Shuffle className="icon" /> {t("dir_mix")}</> }]} />
         {GEMINI_ENABLED && dirMode !== "ar" && (
@@ -184,10 +197,16 @@ export function PracticePage() {
         <GeminiKeyPanel settings={gemini} onSave={(s) => { setGemini(s); setEditingKey(false); }} />
       )}
 
-      <div className="card">
+      <div className="card" ref={cardRef}>
         <div className="prompt">
-          <div className="label">{t(reverse ? (showPlural ? "what_means_plural" : "what_means") : (showPlural ? "how_say_plural" : "how_say"))}</div>
-          {activeCount > 0 && <div className="round">{position} / {activeCount}</div>}
+          <div className="prompt-top">
+            <div className="round">{activeCount > 0 && <>{position} / {activeCount}</>}</div>
+            <div className="label">{t(reverse ? (showPlural ? "what_means_plural" : "what_means") : (showPlural ? "how_say_plural" : "how_say"))}</div>
+            {word?.plural && (
+              <Seg className="form-pick" value={showPlural ? "1" : "0"} onChange={(v) => switchForm(v === "1")}
+                options={[{ value: "0", label: t("singular") }, { value: "1", label: t("plural") }]} />
+            )}
+          </div>
           {reverse ? (
             <div className="prompt-ar">
               <div className="ar" lang="ar">
@@ -218,6 +237,8 @@ export function PracticePage() {
           </div>
         )}
 
+        {/* On a phone this block sticks to the bottom of the screen, within reach of the thumb */}
+        <div className={`dock ${handsFree ? "" : "stick"}`}>
         {handsFree && <div className="actions hf-actions">
           <button className="btn" onClick={() => previous?.()} disabled={!previous}><ArrowLeft className="icon flip-rtl" /> {t("prev_word")}</button>
           <button className="btn primary" onClick={replay} disabled={!canReplay}>
@@ -243,14 +264,16 @@ export function PracticePage() {
           </div>
         )}
 
+        {rater === "self" && answerShown && word && !handsFree && (
+          <SelfRate rated={rated != null} onRate={rateSelf} onNext={next} />
+        )}
+        </div>
+
         {busy && <div className="status"><span className="spinner" />{t("gemini_waiting")}</div>}
         {(error || rec.error) && <div className="error">{error || t("mic_error") + rec.error}</div>}
 
         {rating && <GeminiResult rating={rating} />}
 
-        {rater === "self" && answerShown && word && !handsFree && (
-          <SelfRate rated={rated != null} onRate={rateSelf} onNext={next} />
-        )}
       </div>
 
       {grader === "gemini" && dirMode !== "ar" && gemini.key && !editingKey && (

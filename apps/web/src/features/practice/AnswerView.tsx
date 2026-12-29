@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import type { Word, WordForm } from "@arabic/lesson-types";
 import { useLang } from "../../shared/i18n";
 
@@ -14,8 +15,14 @@ export function AnswerView({ word, form, meaning, shown, reverse, handsFree, cou
   countdown: number | null;
 }) {
   const { t } = useLang();
+  // On a short phone screen a tall answer can start under the buttons stuck to the bottom: bring it
+  // into view (.answer's scroll-margin leaves room for them). Does nothing when it is already visible.
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (shown) ref.current?.scrollIntoView({ block: "nearest" });
+  }, [shown, form]);
   return (
-    <div className="answer">
+    <div className="answer" ref={ref}>
       {shown && reverse && meaning ? (
         <div className="meaning" lang="he">{meaning}</div>
       ) : shown && form && handsFree && word ? (

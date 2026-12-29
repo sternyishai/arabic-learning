@@ -79,6 +79,10 @@
   .prompt .label { color: var(--muted); font-size: var(--fs-sm); }
   .prompt .round { color: var(--muted); font-size: var(--fs-xs); margin-top: 2px; }
   .prompt .hebrew { font-size: var(--fs-display); font-weight: 700; margin: 6px 0 2px; direction: rtl; }
+  /* the card's top line: place in the round, and a small singular / plural switch in the corner */
+  .prompt-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; min-height: 32px; margin-bottom: 8px; }
+  .prompt-top .round { margin: 0; text-align: start; white-space: nowrap; }
+  .prompt-top .form-pick { justify-self: end; }
   .answer { text-align: center; margin: 14px 0 4px; min-height: 64px; }
   .answer .ar { font-size: var(--fs-display-2); direction: rtl; }
   .answer .he { font-size: var(--fs-lg); direction: rtl; color: var(--accent); }
@@ -379,6 +383,40 @@
 @media (max-width: 700px) {
   .controls .topic-pick { flex: 1 1 100%; border-radius: 18px; }
   .controls .topic-pick button { flex: 1 1 auto; white-space: normal; line-height: 1.2; }
+}
+
+/* small on purpose: it belongs to the word, and must not compete with it */
+.prompt .form-pick { padding: 2px; }
+.prompt .form-pick button { position: relative; flex: none; min-height: 0; padding: 2px 10px; font-size: var(--fs-xs); }
+.prompt .form-pick button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+@media (pointer: coarse) {
+  .prompt .form-pick button { padding-block: 4px; }
+  .prompt .form-pick button::after { content: ""; position: absolute; inset: -9px 0; } /* finger-sized, still looks small */
+}
+
+/* ---------- practice on a phone: everything for one word fits on one screen ---------- */
+.settings-toggle { display: none; }
+@media (max-width: 700px) {
+  .settings-toggle { display: flex; align-items: center; gap: 8px; width: 100%; min-height: var(--tap); margin-bottom: 10px;
+                     padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card);
+                     color: var(--muted); font: inherit; font-size: var(--fs-sm); cursor: pointer; }
+  .settings-summary { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
+  .settings-toggle .chevron { transition: transform .15s; }
+  .settings-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+  .practice > .controls:not(.open) { display: none; }
+  .practice .dock.stick { position: sticky; bottom: 0; z-index: 2; }
+  .practice .dock { display: flex; flex-direction: column; background: var(--card);
+                    margin: 0 -14px -18px; padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+                    border-radius: 0 0 var(--radius) var(--radius); }
+  .practice .answer { scroll-margin-bottom: calc(140px + env(safe-area-inset-bottom)); }
+  .practice .dock .kbd-hint, .practice .dock .self-rate .q { display: none; } /* the three buttons say it themselves */
+  .practice .dock .self-rate .row { flex-wrap: nowrap; }
+  .practice .dock .self-rate .row .btn { flex: 1; padding-inline: 6px; }
+  .practice .dock .actions { margin-top: 0; }
+  /* once the answer shows, rating takes the place of "show answer" */
+  .practice .dock .show-answer:disabled { display: none; }
+  .practice .dock .self-rate { order: -1; margin: 0 0 10px; padding-top: 0; border-top: 0; }
+  .practice .dock .saved .btn { display: none; } /* "next word" is already right below */
 }
 
 /* ---------- sending answers to the teacher ---------- */
