@@ -29,6 +29,11 @@ describe("checkAnswer", () => {
     expect(checkAnswer("חַאל", ["חַ׳אל"]).level).toBe("wrong");
   });
 
+  it("accepts ת with or without ׳", () => {
+    expect(checkAnswer("תַלַאתֶה", ["תַ׳לַאתֶ׳ה"]).level).toBe("exact");
+    expect(checkAnswer("תַ'לַאתֶ'ה", ["תַלַאתֶה"]).level).toBe("exact");
+  });
+
   it("says letters when only the nikud differs, and marks the word", () => {
     const r = checkAnswer("אל-בית אֶל-כְּבִּיר", ["אֶל-בֶּית אֶל-כְּבִּיר"]);
     expect(r.level).toBe("letters");

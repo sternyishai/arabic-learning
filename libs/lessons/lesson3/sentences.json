@@ -1,0 +1,1423 @@
+{
+ "source": "Pronoun sentences: written by Claude from the slides. Counting and order: the teacher's sentences in המספרים.pptx. Numbers: the slides' exercise, answers composed by Claude from the slides' tables. Arabic and Latin by Claude - verify with your teacher. The possession sets (basic, family, ta) are built from endings.json in index.ts. Set \"num-sheet\" is דף תרגול מספרים.docx (its answers by Claude).",
+ "sets": [
+  {
+   "id": "basic",
+   "en": "Endings: things",
+   "he": "הטיות: חפצים ואנשים"
+  },
+  {
+   "id": "family",
+   "en": "Endings: family and home",
+   "he": "הטיות: משפחה ובית"
+  },
+  {
+   "id": "ta",
+   "en": "Endings: ta marbuta",
+   "he": "הטיות: תא מרבוטה"
+  },
+  {
+   "id": "sheet",
+   "en": "Endings: practice sheet",
+   "he": "הטיות: דף תרגול"
+  },
+  {
+   "id": "numbers",
+   "en": "Numbers: 23, 1,432…",
+   "he": "מספרים: 23, 1,432…"
+  },
+  {
+   "id": "num-sheet",
+   "en": "Numbers: practice sheet",
+   "he": "מספרים: דף תרגול"
+  },
+  {
+   "id": "counting",
+   "en": "Counting things",
+   "he": "ספירה: ארבעה בתים"
+  },
+  {
+   "id": "order",
+   "en": "First, second, next time",
+   "he": "ראשון, שני, פעם הבאה"
+  }
+ ],
+ "rules": {
+  "suffix": {
+   "en": "Ownership is an ending on the noun, one word: my book",
+   "he": "כינוי הקניין נדבק לסוף שם העצם, במילה אחת: הספר שלי",
+   "example": "כְּתַאבּ ← כְּתַאבִּי"
+  },
+  "long": {
+   "en": "Her, our, your (pl) and their: the noun's last letter gets a sheva, then the ending",
+   "he": "שלה, שלנו, שלכם, שלהם: האות האחרונה של המילה בשווא, ואחריה הסיומת",
+   "example": "בֶּית ← בֶּיתְהַא, בֶּיתְנַא"
+  },
+  "t_link": {
+   "en": "Ta marbuta: a silent ־ַה / ־ֶה at the end becomes ת before the ending",
+   "he": "תא מרבוטה: ־ַה / ־ֶה שותקת בסוף המילה הופכת ל־ת לפני הסיומת",
+   "example": "סַיַארַה ← סַיַארֶתְנַא"
+  },
+  "stress": {
+   "en": "After a word that ends in a vowel, the long endings move the stress to the end",
+   "he": "במילה שמסתיימת באם קריאה, הסיומות הארוכות מעבירות את ההטעמה לסוף",
+   "example": "סַיַארַה ← סַיַארֶ֫תְנַא"
+  },
+  "num_order": {
+   "en": "Hundreds, then units, then tens, with וּ between them",
+   "he": "קודם מאות, אחר כך יחידות ואז עשרות, וביניהן וּ",
+   "example": "258 = מִיתֶין וּתַמַנְיֶה וּחַ׳מְסִין"
+  },
+  "num_thousands": {
+   "en": "3,000 to 10,000: a short number + אַאלַאף. From 11,000 on: אַלְף",
+   "he": "3,000 עד 10,000: המספר בצורת סמיכות + אַאלַאף. מ־11,000: אַלְף",
+   "example": "תַלַאתֶת אַאלַאף, עִשְׁרִין אַלְף"
+  },
+  "num_hundreds": {
+   "en": "300 to 900: the short number + מִיֶה",
+   "he": "300 עד 900: המספר הקצר + מִיֶה",
+   "example": "אַרְבַּע מִיֶה"
+  },
+  "num_short": {
+   "en": "3 to 10 before a noun: the short number, and the noun in the plural",
+   "he": "3 עד 10 לפני שם עצם: המספר בצורה הקצרה, ושם העצם ברבים",
+   "example": "אַרְבַּע בֻּיוּת"
+  },
+  "num_single": {
+   "en": "12 and up: the noun stays in the singular",
+   "he": "מ־12 ומעלה: שם העצם ביחיד",
+   "example": "תְנֶעַשׁ וַלַד"
+  },
+  "num_one": {
+   "en": "One comes after the noun and agrees with it: וַאחַד / וַאחַדֶה",
+   "he": "אחד/אחת בא אחרי שם העצם ומתאים לו: וַאחַד / וַאחַדֶה",
+   "example": "וַלַד וַאחַד, בִּנֶת וַאחַדֶה"
+  },
+  "ordinal": {
+   "en": "Before the noun the ordinal stays masculine (אַוַל מַרַה); after it, it agrees (מַרַה תַאנְיֶה)",
+   "he": "לפני שם העצם הסודר נשאר בזכר (אַוַל מַרַה), ואחריו הוא מתאים לו (מַרַה תַאנְיֶה)",
+   "example": "אַוַל מַרַה = מַרַה אוּלַא"
+  }
+ },
+ "sentences": [
+  {
+   "id": "number-01",
+   "set": "numbers",
+   "hebrew": "21",
+   "answers": [
+    { "hebrew_letters": "וַאחַד וּעִשְׁרִין", "arabic": "واحَد وعِشرين", "latin": "wahad u-'ishrin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "1": "וַאחַד",
+    "20": "עִשְׁרִין"
+   }
+  },
+  {
+   "id": "number-02",
+   "set": "numbers",
+   "hebrew": "121",
+   "answers": [
+    { "hebrew_letters": "מִיֶה וּוַאחַד וּעִשְׁרִין", "arabic": "مِيّة وواحَد وعِشرين", "latin": "miyye u-wahad u-'ishrin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "100": "מִיֶה",
+    "1": "וַאחַד",
+    "20": "עִשְׁרִין"
+   }
+  },
+  {
+   "id": "number-03",
+   "set": "numbers",
+   "hebrew": "258",
+   "answers": [
+    { "hebrew_letters": "מִיתֶין וּתַמַנְיֶה וּחַ׳מְסִין", "arabic": "ميتين وتَمَنية وخَمسين", "latin": "mitein u-tamanye u-khamsin" },
+    { "hebrew_letters": "מִיתֶין וּתַמַאנְיֶה וּחַ׳מְסִין", "arabic": "ميتين وتَمانية وخَمسين", "latin": "mitein u-tamanye u-khamsin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "200": "מִיתֶין",
+    "8": "תַמַנְיֶה",
+    "50": "חַ׳מְסִין"
+   }
+  },
+  {
+   "id": "number-04",
+   "set": "numbers",
+   "hebrew": "93",
+   "answers": [
+    { "hebrew_letters": "תַלַאתֶה וּתִסְעִין", "arabic": "تَلاتة وتِسعين", "latin": "talate u-tis'in" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "3": "תַלַאתֶה",
+    "90": "תִסְעִין"
+   }
+  },
+  {
+   "id": "number-05",
+   "set": "numbers",
+   "hebrew": "23",
+   "answers": [
+    { "hebrew_letters": "תַלַאתֶה וּעִשְׁרִין", "arabic": "تَلاتة وعِشرين", "latin": "talate u-'ishrin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "3": "תַלַאתֶה",
+    "20": "עִשְׁרִין"
+   }
+  },
+  {
+   "id": "number-06",
+   "set": "numbers",
+   "hebrew": "54",
+   "answers": [
+    { "hebrew_letters": "אַרְבַּעַה וּחַ׳מְסִין", "arabic": "أَربَعة وخَمسين", "latin": "arba'a u-khamsin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "4": "אַרְבַּעַה",
+    "50": "חַ׳מְסִין"
+   }
+  },
+  {
+   "id": "number-07",
+   "set": "numbers",
+   "hebrew": "76",
+   "answers": [
+    { "hebrew_letters": "סִתֶה וּסַבְּעִין", "arabic": "سِتّة وسَبعين", "latin": "sitte u-sab'in" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "6": "סִתֶה",
+    "70": "סַבְּעִין"
+   }
+  },
+  {
+   "id": "number-08",
+   "set": "numbers",
+   "hebrew": "99",
+   "answers": [
+    { "hebrew_letters": "תִסְעַה וּתִסְעִין", "arabic": "تِسعة وتِسعين", "latin": "tis'a u-tis'in" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "9": "תִסְעַה",
+    "90": "תִסְעִין"
+   }
+  },
+  {
+   "id": "number-09",
+   "set": "numbers",
+   "hebrew": "14",
+   "answers": [
+    { "hebrew_letters": "אַרְבַּעתַעֶשׁ", "arabic": "أَربَعتَعِش", "latin": "arba'ta'esh" }
+   ],
+   "rules": [],
+   "words": {
+    "14": "אַרְבַּעתַעֶשׁ"
+   }
+  },
+  {
+   "id": "number-10",
+   "set": "numbers",
+   "hebrew": "123",
+   "answers": [
+    { "hebrew_letters": "מִיֶה וּתַלַאתֶה וּעִשְׁרִין", "arabic": "مِيّة وتَلاتة وعِشرين", "latin": "miyye u-talate u-'ishrin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "100": "מִיֶה",
+    "3": "תַלַאתֶה",
+    "20": "עִשְׁרִין"
+   }
+  },
+  {
+   "id": "number-11",
+   "set": "numbers",
+   "hebrew": "214",
+   "answers": [
+    { "hebrew_letters": "מִיתֶין וּאַרְבַּעתַעֶשׁ", "arabic": "ميتين وأَربَعتَعِش", "latin": "mitein u-arba'ta'esh" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "200": "מִיתֶין",
+    "14": "אַרְבַּעתַעֶשׁ"
+   }
+  },
+  {
+   "id": "number-12",
+   "set": "numbers",
+   "hebrew": "345",
+   "answers": [
+    { "hebrew_letters": "תַלַת מִיֶה וּחַ׳מְסֶה וּאַרְבַּעִין", "arabic": "تَلَت مِيّة وخَمسة وأَربَعين", "latin": "talat miyye u-khamse u-arba'in" }
+   ],
+   "rules": [
+    "num_order",
+    "num_hundreds"
+   ],
+   "words": {
+    "300": "תַלַת מִיֶה",
+    "5": "חַ׳מְסֶה",
+    "40": "אַרְבַּעִין"
+   }
+  },
+  {
+   "id": "number-13",
+   "set": "numbers",
+   "hebrew": "115",
+   "answers": [
+    { "hebrew_letters": "מִיֶה וּחַ׳מֶסְתַעֶשׁ", "arabic": "مِيّة وخَمِستَعِش", "latin": "miyye u-khamesta'esh" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "100": "מִיֶה",
+    "15": "חַ׳מֶסְתַעֶשׁ"
+   }
+  },
+  {
+   "id": "number-14",
+   "set": "numbers",
+   "hebrew": "983",
+   "answers": [
+    { "hebrew_letters": "תִסַע מִיֶה וּתַלַאתֶה וּתַמַנִין", "arabic": "تِسَع مِيّة وتَلاتة وتَمَنين", "latin": "tisa' miyye u-talate u-tamanin" }
+   ],
+   "rules": [
+    "num_order",
+    "num_hundreds"
+   ],
+   "words": {
+    "900": "תִסַע מִיֶה",
+    "3": "תַלַאתֶה",
+    "80": "תַמַנִין"
+   }
+  },
+  {
+   "id": "number-15",
+   "set": "numbers",
+   "hebrew": "871",
+   "answers": [
+    { "hebrew_letters": "תַמַן מִיֶה וּוַאחַד וּסַבְּעִין", "arabic": "تَمَن مِيّة وواحَد وسَبعين", "latin": "taman miyye u-wahad u-sab'in" }
+   ],
+   "rules": [
+    "num_order",
+    "num_hundreds"
+   ],
+   "words": {
+    "800": "תַמַן מִיֶה",
+    "1": "וַאחַד",
+    "70": "סַבְּעִין"
+   }
+  },
+  {
+   "id": "number-16",
+   "set": "numbers",
+   "hebrew": "1012",
+   "answers": [
+    { "hebrew_letters": "אַלְף וּתְנֶעַשׁ", "arabic": "أَلف وتْنَعَش", "latin": "alf u-tne'ash" }
+   ],
+   "rules": [],
+   "words": {
+    "1,000": "אַלְף",
+    "12": "תְנֶעַשׁ"
+   }
+  },
+  {
+   "id": "number-17",
+   "set": "numbers",
+   "hebrew": "1021",
+   "answers": [
+    { "hebrew_letters": "אַלְף וּוַאחַד וּעִשְׁרִין", "arabic": "أَلف وواحَد وعِشرين", "latin": "alf u-wahad u-'ishrin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "1,000": "אַלְף",
+    "1": "וַאחַד",
+    "20": "עִשְׁרִין"
+   }
+  },
+  {
+   "id": "number-18",
+   "set": "numbers",
+   "hebrew": "1121",
+   "answers": [
+    { "hebrew_letters": "אַלְף וּמִיֶה וּוַאחַד וּעִשְׁרִין", "arabic": "أَلف ومِيّة وواحَد وعِشرين", "latin": "alf u-miyye u-wahad u-'ishrin" },
+    { "hebrew_letters": "אַלְף מִיֶה וּוַאחַד וּעִשְׁרִין", "arabic": "أَلف مِيّة وواحَد وعِشرين", "latin": "alf miyye u-wahad u-'ishrin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "1,000": "אַלְף",
+    "100": "מִיֶה",
+    "1": "וַאחַד",
+    "20": "עִשְׁרִין"
+   }
+  },
+  {
+   "id": "number-19",
+   "set": "numbers",
+   "hebrew": "1432",
+   "answers": [
+    { "hebrew_letters": "אַלְף וּאַרְבַּע מִיֶה וּתְנֶין וּתַלַאתִין", "arabic": "أَلف وأَربَع مِيّة وتْنين وتَلاتين", "latin": "alf u-arba' miyye u-tnein u-talatin" },
+    { "hebrew_letters": "אַלְף אַרְבַּע מִיֶה וּתְנֶין וּתַלַאתִין", "arabic": "أَلف أَربَع مِيّة وتْنين وتَلاتين", "latin": "alf arba' miyye u-tnein u-talatin" }
+   ],
+   "rules": [
+    "num_order",
+    "num_hundreds"
+   ],
+   "words": {
+    "1,000": "אַלְף",
+    "400": "אַרְבַּע מִיֶה",
+    "2": "תְנֶין",
+    "30": "תַלַאתִין"
+   }
+  },
+  {
+   "id": "number-20",
+   "set": "numbers",
+   "hebrew": "1500",
+   "answers": [
+    { "hebrew_letters": "אַלְף וּחַ׳מְס מִיֶה", "arabic": "أَلف وخَمس مِيّة", "latin": "alf u-khams miyye" },
+    { "hebrew_letters": "אַלְף חַ׳מְס מִיֶה", "arabic": "أَلف خَمس مِيّة", "latin": "alf khams miyye" }
+   ],
+   "rules": [
+    "num_order",
+    "num_hundreds"
+   ],
+   "words": {
+    "1,000": "אַלְף",
+    "500": "חַ׳מְס מִיֶה"
+   }
+  },
+  {
+   "id": "number-21",
+   "set": "numbers",
+   "hebrew": "1501",
+   "answers": [
+    { "hebrew_letters": "אַלְף וּחַ׳מְס מִיֶה וּוַאחַד", "arabic": "أَلف وخَمس مِيّة وواحَد", "latin": "alf u-khams miyye u-wahad" },
+    { "hebrew_letters": "אַלְף חַ׳מְס מִיֶה וּוַאחַד", "arabic": "أَلف خَمس مِيّة وواحَد", "latin": "alf khams miyye u-wahad" }
+   ],
+   "rules": [
+    "num_order",
+    "num_hundreds"
+   ],
+   "words": {
+    "1,000": "אַלְף",
+    "500": "חַ׳מְס מִיֶה",
+    "1": "וַאחַד"
+   }
+  },
+  {
+   "id": "number-22",
+   "set": "numbers",
+   "hebrew": "1510",
+   "answers": [
+    { "hebrew_letters": "אַלְף וּחַ׳מְס מִיֶה וּעַשַׁרַה", "arabic": "أَلف وخَمس مِيّة وعَشَرة", "latin": "alf u-khams miyye u-'ashara" },
+    { "hebrew_letters": "אַלְף חַ׳מְס מִיֶה וּעַשַׁרַה", "arabic": "أَلف خَمس مِيّة وعَشَرة", "latin": "alf khams miyye u-'ashara" }
+   ],
+   "rules": [
+    "num_order",
+    "num_hundreds"
+   ],
+   "words": {
+    "1,000": "אַלְף",
+    "500": "חַ׳מְס מִיֶה",
+    "10": "עַשַׁרַה"
+   }
+  },
+  {
+   "id": "number-23",
+   "set": "numbers",
+   "hebrew": "2013",
+   "answers": [
+    { "hebrew_letters": "אַלְפֶין וּתַלַתַעֶשׁ", "arabic": "أَلفين وتَلَتَّعِش", "latin": "alfein u-talata'esh" }
+   ],
+   "rules": [],
+   "words": {
+    "2,000": "אַלְפֶין",
+    "13": "תַלַתַעֶשׁ"
+   }
+  },
+  {
+   "id": "number-24",
+   "set": "numbers",
+   "hebrew": "2021",
+   "answers": [
+    { "hebrew_letters": "אַלְפֶין וּוַאחַד וּעִשְׁרִין", "arabic": "أَلفين وواحَد وعِشرين", "latin": "alfein u-wahad u-'ishrin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "2,000": "אַלְפֶין",
+    "1": "וַאחַד",
+    "20": "עִשְׁרִין"
+   }
+  },
+  {
+   "id": "number-25",
+   "set": "numbers",
+   "hebrew": "2500",
+   "answers": [
+    { "hebrew_letters": "אַלְפֶין וּחַ׳מְס מִיֶה", "arabic": "أَلفين وخَمس مِيّة", "latin": "alfein u-khams miyye" },
+    { "hebrew_letters": "אַלְפֶין חַ׳מְס מִיֶה", "arabic": "أَلفين خَمس مِيّة", "latin": "alfein khams miyye" }
+   ],
+   "rules": [
+    "num_order",
+    "num_hundreds"
+   ],
+   "words": {
+    "2,000": "אַלְפֶין",
+    "500": "חַ׳מְס מִיֶה"
+   }
+  },
+  {
+   "id": "number-26",
+   "set": "numbers",
+   "hebrew": "3542",
+   "answers": [
+    { "hebrew_letters": "תַלַאתֶת אַאלַאף וּחַ׳מְס מִיֶה וּתְנֶין וּאַרְבַּעִין", "arabic": "تَلاتِت آلاف وخَمس مِيّة وتْنين وأَربَعين", "latin": "talatet alaf u-khams miyye u-tnein u-arba'in" },
+    { "hebrew_letters": "תַלַאתֶת אַאלַאף חַ׳מְס מִיֶה וּתְנֶין וּאַרְבַּעִין", "arabic": "تَلاتِت آلاف خَمس مِيّة وتْنين وأَربَعين", "latin": "talatet alaf khams miyye u-tnein u-arba'in" }
+   ],
+   "rules": [
+    "num_order",
+    "num_hundreds",
+    "num_thousands"
+   ],
+   "words": {
+    "3,000": "תַלַאתֶת אַאלַאף",
+    "500": "חַ׳מְס מִיֶה",
+    "2": "תְנֶין",
+    "40": "אַרְבַּעִין"
+   }
+  },
+  {
+   "id": "number-27",
+   "set": "numbers",
+   "hebrew": "6052",
+   "answers": [
+    { "hebrew_letters": "סִתֶת אַאלַאף וּתְנֶין וּחַ׳מְסִין", "arabic": "سِتِّت آلاف وتْنين وخَمسين", "latin": "sittet alaf u-tnein u-khamsin" }
+   ],
+   "rules": [
+    "num_order",
+    "num_thousands"
+   ],
+   "words": {
+    "6,000": "סִתֶת אַאלַאף",
+    "2": "תְנֶין",
+    "50": "חַ׳מְסִין"
+   }
+  },
+  {
+   "id": "number-28",
+   "set": "numbers",
+   "hebrew": "10,456",
+   "answers": [
+    { "hebrew_letters": "עַשְׁרַת אַאלַאף וּאַרְבַּע מִיֶה וּסִתֶה וּחַ׳מְסִין", "arabic": "عَشرَت آلاف وأَربَع مِيّة وسِتّة وخَمسين", "latin": "'ashrat alaf u-arba' miyye u-sitte u-khamsin" },
+    { "hebrew_letters": "עַשְׁרַת אַאלַאף אַרְבַּע מִיֶה וּסִתֶה וּחַ׳מְסִין", "arabic": "عَشرَت آلاف أَربَع مِيّة وسِتّة وخَمسين", "latin": "'ashrat alaf arba' miyye u-sitte u-khamsin" }
+   ],
+   "rules": [
+    "num_order",
+    "num_hundreds",
+    "num_thousands"
+   ],
+   "words": {
+    "10,000": "עַשְׁרַת אַאלַאף",
+    "400": "אַרְבַּע מִיֶה",
+    "6": "סִתֶה",
+    "50": "חַ׳מְסִין"
+   }
+  },
+  {
+   "id": "number-29",
+   "set": "numbers",
+   "hebrew": "10,981",
+   "answers": [
+    { "hebrew_letters": "עַשְׁרַת אַאלַאף וּתִסַע מִיֶה וּוַאחַד וּתַמַנִין", "arabic": "عَشرَت آلاف وتِسَع مِيّة وواحَد وتَمَنين", "latin": "'ashrat alaf u-tisa' miyye u-wahad u-tamanin" },
+    { "hebrew_letters": "עַשְׁרַת אַאלַאף תִסַע מִיֶה וּוַאחַד וּתַמַנִין", "arabic": "عَشرَت آلاف تِسَع مِيّة وواحَد وتَمَنين", "latin": "'ashrat alaf tisa' miyye u-wahad u-tamanin" }
+   ],
+   "rules": [
+    "num_order",
+    "num_hundreds",
+    "num_thousands"
+   ],
+   "words": {
+    "10,000": "עַשְׁרַת אַאלַאף",
+    "900": "תִסַע מִיֶה",
+    "1": "וַאחַד",
+    "80": "תַמַנִין"
+   }
+  },
+  {
+   "id": "number-30",
+   "set": "numbers",
+   "hebrew": "20,001",
+   "answers": [
+    { "hebrew_letters": "עִשְׁרִין אַלְף וּוַאחַד", "arabic": "عِشرين أَلف وواحَد", "latin": "'ishrin alf u-wahad" }
+   ],
+   "rules": [
+    "num_order",
+    "num_thousands"
+   ],
+   "words": {
+    "20": "עִשְׁרִין",
+    "1,000": "אַלְף",
+    "1": "וַאחַד"
+   }
+  },
+  {
+   "id": "number-31",
+   "set": "numbers",
+   "hebrew": "123,456",
+   "answers": [
+    { "hebrew_letters": "מִיֶה וּתַלַאתֶה וּעִשְׁרִין אַלְף וּאַרְבַּע מִיֶה וּסִתֶה וּחַ׳מְסִין", "arabic": "مِيّة وتَلاتة وعِشرين أَلف وأَربَع مِيّة وسِتّة وخَمسين", "latin": "miyye u-talate u-'ishrin alf u-arba' miyye u-sitte u-khamsin" },
+    { "hebrew_letters": "מִיֶה וּתַלַאתֶה וּעִשְׁרִין אַלְף אַרְבַּע מִיֶה וּסִתֶה וּחַ׳מְסִין", "arabic": "مِيّة وتَلاتة وعِشرين أَلف أَربَع مِيّة وسِتّة وخَمسين", "latin": "miyye u-talate u-'ishrin alf arba' miyye u-sitte u-khamsin" }
+   ],
+   "rules": [
+    "num_order",
+    "num_hundreds",
+    "num_thousands"
+   ],
+   "words": {
+    "100": "מִיֶה",
+    "3": "תַלַאתֶה",
+    "20": "עִשְׁרִין",
+    "1,000": "אַלְף",
+    "400": "אַרְבַּע מִיֶה",
+    "6": "סִתֶה",
+    "50": "חַ׳מְסִין"
+   }
+  },
+  {
+   "id": "count-01",
+   "set": "counting",
+   "hebrew": "יֶלֶד אֶחָד",
+   "answers": [
+    { "hebrew_letters": "וַלַד וַאחַד", "arabic": "وَلَد واحَد", "latin": "walad wahad" }
+   ],
+   "rules": [
+    "num_one"
+   ],
+   "words": {
+    "ילד": "וַלַד",
+    "אחד": "וַאחַד"
+   }
+  },
+  {
+   "id": "count-02",
+   "set": "counting",
+   "hebrew": "יַלְדָּה אַחַת",
+   "answers": [
+    { "hebrew_letters": "בִּנֶת וַאחַדֶה", "arabic": "بِنِت واحدة", "latin": "binet wahade" }
+   ],
+   "rules": [
+    "num_one"
+   ],
+   "words": {
+    "ילדה": "בִּנֶת",
+    "אחת": "וַאחַדֶה"
+   }
+  },
+  {
+   "id": "count-03",
+   "set": "counting",
+   "hebrew": "אַרְבָּעָה בָּתִּים",
+   "answers": [
+    { "hebrew_letters": "אַרְבַּע בֻּיוּת", "arabic": "أَربَع بيوت", "latin": "arba' buyut" }
+   ],
+   "rules": [
+    "num_short"
+   ],
+   "words": {
+    "ארבעה": "אַרְבַּע",
+    "בתים": "בֻּיוּת"
+   }
+  },
+  {
+   "id": "count-04",
+   "set": "counting",
+   "hebrew": "שְׁנֵים עָשָׂר יְלָדִים",
+   "answers": [
+    { "hebrew_letters": "תְנֶעַשׁ וַלַד", "arabic": "تْنَعَش وَلَد", "latin": "tne'ash walad" }
+   ],
+   "rules": [
+    "num_single"
+   ],
+   "words": {
+    "שנים עשר": "תְנֶעַשׁ",
+    "ילד": "וַלַד"
+   }
+  },
+  {
+   "id": "count-05",
+   "set": "counting",
+   "hebrew": "עֶשְׂרִים וְאַחַת מְכוֹנִיּוֹת",
+   "answers": [
+    { "hebrew_letters": "וַאחַד וּעִשְׁרִין סַיַארַה", "arabic": "واحَد وعِشرين سَيّارة", "latin": "wahad u-'ishrin sayyara" }
+   ],
+   "rules": [
+    "num_single",
+    "num_order"
+   ],
+   "words": {
+    "אחד": "וַאחַד",
+    "עשרים": "עִשְׁרִין",
+    "מכונית": "סַיַארַה"
+   }
+  },
+  {
+   "id": "count-06",
+   "set": "counting",
+   "hebrew": "שְׁנַת 1978",
+   "answers": [
+    { "hebrew_letters": "עַאם אַלְף תִסְעַה מִיֶה וּתַמַנְיֶה וּסַבְּעִין", "arabic": "عام أَلف تِسعة مِيّة وتَمَنية وسَبعين", "latin": "'am alf tis'a miyye u-tamanye u-sab'in" },
+    { "hebrew_letters": "עַאם אַלְף וּתִסַע מִיֶה וּתַמַאנְיֶה וּסַבְּעִין", "arabic": "عام أَلف وتِسَع مِيّة وتَمانية وسَبعين", "latin": "'am alf u-tisa' miyye u-tamanye u-sab'in" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "שנה": "עַאם",
+    "1,000": "אַלְף",
+    "900": "תִסְעַה מִיֶה / תִסַע מִיֶה",
+    "8": "תַמַנְיֶה",
+    "70": "סַבְּעִין"
+   }
+  },
+  {
+   "id": "count-07",
+   "set": "counting",
+   "hebrew": "שְׁלוֹשָׁה יְלָדִים",
+   "answers": [
+    { "hebrew_letters": "תַלַת אַוְלַאד", "arabic": "تَلَت أَولاد", "latin": "talat awlad" }
+   ],
+   "rules": [
+    "num_short"
+   ],
+   "words": {
+    "שלושה": "תַלַת",
+    "ילדים": "אַוְלַאד"
+   }
+  },
+  {
+   "id": "count-08",
+   "set": "counting",
+   "hebrew": "עֶשֶׂר מְכוֹנִיּוֹת",
+   "answers": [
+    { "hebrew_letters": "עַשְׁר סַיַארַאת", "arabic": "عَشر سَيّارات", "latin": "'ashr sayyarat" }
+   ],
+   "rules": [
+    "num_short"
+   ],
+   "words": {
+    "עשר": "עַשְׁר",
+    "מכוניות": "סַיַארַאת"
+   }
+  },
+  {
+   "id": "count-09",
+   "set": "counting",
+   "hebrew": "חֲמִשָּׁה עָשָׂר כִּסְאוֹת",
+   "answers": [
+    { "hebrew_letters": "חַ׳מֶסְתַעֶשׁ כֻּרְסִי", "arabic": "خَمِستَعِش كُرسي", "latin": "khamesta'esh kursi" },
+    { "hebrew_letters": "חַ׳מֶסְתַעשַׁר כֻּרְסִי", "arabic": "خَمِستَعشَر كُرسي", "latin": "khamesta'shar kursi" }
+   ],
+   "rules": [
+    "num_single"
+   ],
+   "words": {
+    "חמישה עשר": "חַ׳מֶסְתַעֶשׁ",
+    "כיסא": "כֻּרְסִי"
+   }
+  },
+  {
+   "id": "count-10",
+   "set": "counting",
+   "hebrew": "אַרְבָּעָה בַּחוּרִים",
+   "answers": [
+    { "hebrew_letters": "אַרְבַּע שַׁבַּאבּ", "arabic": "أَربَع شَباب", "latin": "arba' shabab" }
+   ],
+   "rules": [
+    "num_short"
+   ],
+   "words": {
+    "ארבעה": "אַרְבַּע",
+    "בחורים": "שַׁבַּאבּ"
+   }
+  },
+  {
+   "id": "count-11",
+   "set": "counting",
+   "hebrew": "אֲנַחְנוּ פֹּה אַרְבָּעָה",
+   "answers": [
+    { "hebrew_letters": "אִחְנַא הוֹן אַרְבַּעַה", "arabic": "اِحنا هون أَربَعة", "latin": "ihna hon arba'a" }
+   ],
+   "rules": [],
+   "words": {
+    "אנחנו": "אִחְנַא",
+    "פה": "הוֹן",
+    "ארבעה": "אַרְבַּעַה"
+   }
+  },
+  {
+   "id": "order-01",
+   "set": "order",
+   "hebrew": "מִי הָרִאשׁוֹן בַּתּוֹר?",
+   "answers": [
+    { "hebrew_letters": "מִן אֶל-אַוַל פִי אֶ-דוֹר?", "arabic": "مين الأَوَّل في الدّور؟", "latin": "min el-awwal fi d-dor?" }
+   ],
+   "rules": [],
+   "words": {
+    "מי": "מִן",
+    "ראשון": "אַוַל",
+    "תור": "דוֹר"
+   }
+  },
+  {
+   "id": "order-02",
+   "set": "order",
+   "hebrew": "אֲנִי רוֹצֶה לִרְאוֹת מִי הָרִאשׁוֹן, מִי הַשֵּׁנִי וּמִי הָרְבִיעִי",
+   "answers": [
+    { "hebrew_letters": "בִּדִי אַשׁוּף מִן אֶל-אַוַל, מִן אֶ-תַאנִי, וּמִן אֶ-רַאבֶּע", "arabic": "بِدّي أَشوف مين الأَوَّل، مين التّاني، ومين الرّابِع", "latin": "biddi ashuf min el-awwal, min et-tani, u-min er-rabe'" }
+   ],
+   "rules": [],
+   "words": {
+    "אני רוצה לראות": "בִּדִי אַשׁוּף",
+    "מי": "מִן",
+    "ראשון": "אַוַל",
+    "שני": "תַאנִי",
+    "רביעי": "רַאבֶּע"
+   }
+  },
+  {
+   "id": "order-03",
+   "set": "order",
+   "hebrew": "שְׁאָר הַפּוֹעֲלִים – אֲחוֹרָה!",
+   "answers": [
+    { "hebrew_letters": "בַּאקִי אֶל-עֻמַאל לַוַרַא!", "arabic": "باقي العُمّال لَوَرا!", "latin": "baki el-'ummal lawara!" }
+   ],
+   "rules": [],
+   "words": {
+    "שאר": "בַּאקִי",
+    "פועלים": "עֻמַאל",
+    "אחורה": "לַוַרַא"
+   }
+  },
+  {
+   "id": "order-04",
+   "set": "order",
+   "hebrew": "לָמָּה אַתָּה פֹּה בְּלִי שׁוֹמֵר?",
+   "answers": [
+    { "hebrew_letters": "לֶישׁ אִנְתֶ הוֹן בִּדוּן חַארֶס?", "arabic": "ليش اِنتِ هون بِدون حارِس؟", "latin": "leish inte hon bidun hares?" }
+   ],
+   "rules": [],
+   "words": {
+    "למה": "לֶישׁ",
+    "אתה": "אִנְתֶ",
+    "פה": "הוֹן",
+    "בלי": "בִּדוּן",
+    "שומר": "חַארֶס"
+   }
+  },
+  {
+   "id": "order-05",
+   "set": "order",
+   "hebrew": "זוֹ פַּעַם רִאשׁוֹנָה וְלֹא תִּקְרֶה פַּעַם שְׁנִיָּה, מַבְטִיחַ לְךָ!",
+   "answers": [
+    { "hebrew_letters": "הַאי אַוַל מַרַה וּבִּיצִירֶשׁ מַרַה תַאנְיֶה, בַּוְעַדַכּ!", "arabic": "هاي أَوَّل مَرّة وبيصيرِش مَرّة تانية، بَوعَدَك!", "latin": "hay awwal marra u-bisiresh marra tanye, baw'adak!" }
+   ],
+   "rules": [
+    "ordinal"
+   ],
+   "words": {
+    "זו": "הַאי",
+    "פעם": "מַרַה",
+    "לא יקרה": "בִּיצִירֶשׁ",
+    "מבטיח לך": "בַּוְעַדַכּ"
+   }
+  },
+  {
+   "id": "order-06",
+   "set": "order",
+   "hebrew": "זוֹ פַּעַם רִאשׁוֹנָה שֶׁאַתָּה אִתִּי פֹּה, נָכוֹן?",
+   "answers": [
+    { "hebrew_letters": "הַאי מַרַה אוּלַא אִנְתֶ מַעִי הוֹן, צַח?", "arabic": "هاي مَرّة أولى اِنتِ مَعي هون، صَحّ؟", "latin": "hay marra ula inte ma'i hon, sahh?" },
+    { "hebrew_letters": "הַאי אַוַל מַרַה אִנְתֶ מַעִי הוֹן, צַח?", "arabic": "هاي أَوَّل مَرّة اِنتِ مَعي هون، صَحّ؟", "latin": "hay awwal marra inte ma'i hon, sahh?" }
+   ],
+   "rules": [
+    "ordinal"
+   ],
+   "words": {
+    "זו": "הַאי",
+    "אתה": "אִנְתֶ",
+    "איתי": "מַעִי",
+    "פה": "הוֹן",
+    "נכון": "צַח"
+   }
+  },
+  {
+   "id": "order-07",
+   "set": "order",
+   "hebrew": "פַּעַם רִאשׁוֹנָה שֶׁקָּרָה כָּכָה",
+   "answers": [
+    { "hebrew_letters": "אַוַל מַרַה צַאר הֵיכּ", "arabic": "أَوَّل مَرّة صار هيك", "latin": "awwal marra sar heik" }
+   ],
+   "rules": [
+    "ordinal"
+   ],
+   "words": {
+    "פעם": "מַרַה",
+    "קרה": "צַאר",
+    "ככה": "הֵיכּ"
+   }
+  },
+  {
+   "id": "order-08",
+   "set": "order",
+   "hebrew": "פַּעַם אַחֲרוֹנָה שֶׁאַתָּה בְּלִי שׁוֹמֵר, מוּבָן?",
+   "answers": [
+    { "hebrew_letters": "אַאחֶ׳ר מַרַה אִנְתֶ בִּדוּן חַארֶס, מַפְהוּם?", "arabic": "آخِر مَرّة اِنتِ بِدون حارِس، مَفهوم؟", "latin": "akher marra inte bidun hares, mafhum?" }
+   ],
+   "rules": [
+    "ordinal"
+   ],
+   "words": {
+    "אחרון": "אַאחֶ׳ר",
+    "בלי": "בִּדוּן",
+    "שומר": "חַארֶס",
+    "מובן": "מַפְהוּם"
+   }
+  },
+  {
+   "id": "order-09",
+   "set": "order",
+   "hebrew": "אַתָּה רוֹצֶה קָפֶה? פַּעַם אַחֶרֶת",
+   "answers": [
+    { "hebrew_letters": "בִּדַכּ קַהְוֶה? מַרַה אֻחְ׳רַא", "arabic": "بِدَّك قَهوة؟ مَرّة أُخرى", "latin": "biddak kahwe? marra ukhra" },
+    { "hebrew_letters": "בִּדַכּ קַהְוֶה? מַרַה תַאנְיֶה", "arabic": "بِدَّك قَهوة؟ مَرّة تانية", "latin": "biddak kahwe? marra tanye" }
+   ],
+   "rules": [],
+   "words": {
+    "אתה רוצה": "בִּדַכּ",
+    "קפה": "קַהְוֶה",
+    "אחרת": "אֻחְ׳רַא"
+   }
+  },
+  {
+   "id": "order-10",
+   "set": "order",
+   "hebrew": "אֲנִי לֹא רוֹצֶה בְּעָיוֹת פַּעַם אַחֶרֶת, טוֹב?",
+   "answers": [
+    { "hebrew_letters": "בִּדִישׁ מַשַׁאכֶּל מַרַה תַאנְיֶה, טַיֶבּ?", "arabic": "بِدّيش مَشاكِل مَرّة تانية، طَيِّب؟", "latin": "biddish mashakel marra tanye, tayyeb?" }
+   ],
+   "rules": [],
+   "words": {
+    "אני לא רוצה": "בִּדִישׁ",
+    "בעיות": "מַשַׁאכֶּל",
+    "טוב": "טַיֶבּ"
+   }
+  },
+  {
+   "id": "order-11",
+   "set": "order",
+   "hebrew": "הַפַּעַם הַקּוֹדֶמֶת הָיְתָה קָשָׁה",
+   "answers": [
+    { "hebrew_letters": "הַדִיכּ אֶל-מַרַה כַּאן צַעֶבּ", "arabic": "هَديك المَرّة كان صَعِب", "latin": "hadik el-marra kan sa'eb" }
+   ],
+   "rules": [],
+   "words": {
+    "הפעם הקודמת": "הַדִיכּ אֶל-מַרַה",
+    "היה": "כַּאן",
+    "קשה": "צַעֶבּ"
+   }
+  },
+  {
+   "id": "order-12",
+   "set": "order",
+   "hebrew": "פַּעַם הַבָּאָה יִהְיֶה טוֹב",
+   "answers": [
+    { "hebrew_letters": "מַרַה אֶל-גַ׳איֶה יֶכּוּן מְנִיח", "arabic": "مَرّة الجاية يكون مْنيح", "latin": "marra el-jaye yekun mnih" }
+   ],
+   "rules": [],
+   "words": {
+    "הבאה": "אֶל-גַ׳איֶה",
+    "יהיה": "יֶכּוּן",
+    "טוב": "מְנִיח"
+   }
+  },
+  {
+   "id": "order-13",
+   "set": "order",
+   "hebrew": "עוֹד פַּעַם אַחַת וְזֶהוּ, טוֹב?",
+   "answers": [
+    { "hebrew_letters": "כַּמַאן מַרַה וַאחַדֶה וּחַ׳לַץ, טַיֶבּ?", "arabic": "كَمان مَرّة واحدة وخَلَص، طَيِّب؟", "latin": "kaman marra wahade u-khalas, tayyeb?" }
+   ],
+   "rules": [
+    "num_one"
+   ],
+   "words": {
+    "עוד": "כַּמַאן",
+    "אחת": "וַאחַדֶה",
+    "זהו": "חַ׳לַץ",
+    "טוב": "טַיֶבּ"
+   }
+  },
+  {
+   "id": "order-14",
+   "set": "order",
+   "hebrew": "פַּעַם רִאשׁוֹנָה וְאַחֲרוֹנָה",
+   "answers": [
+    { "hebrew_letters": "אַוַל וּאַאחֶ׳ר מַרַה", "arabic": "أَوَّل وآخِر مَرّة", "latin": "awwal u-akher marra" },
+    { "hebrew_letters": "אַוַל מַרַה וּאַאחֶ׳ר מַרַה", "arabic": "أَوَّل مَرّة وآخِر مَرّة", "latin": "awwal marra u-akher marra" }
+   ],
+   "rules": [
+    "ordinal"
+   ],
+   "words": {
+    "ראשון": "אַוַל",
+    "אחרון": "אַאחֶ׳ר"
+   }
+  },
+  {
+   "id": "sheet-1",
+   "set": "num-sheet",
+   "hebrew": "1",
+   "answers": [
+    { "hebrew_letters": "וַאחַד", "arabic": "واحَد", "latin": "wahad" },
+    { "hebrew_letters": "וַאחַדֶה", "arabic": "واحدة", "latin": "wahade" }
+   ],
+   "rules": [],
+   "words": {
+    "1": "וַאחַד"
+   }
+  },
+  {
+   "id": "sheet-2",
+   "set": "num-sheet",
+   "hebrew": "2",
+   "answers": [
+    { "hebrew_letters": "תְנֶין", "arabic": "تْنين", "latin": "tnein" },
+    { "hebrew_letters": "תִנְתֶין", "arabic": "تِنتين", "latin": "tintein" }
+   ],
+   "rules": [],
+   "words": {
+    "2": "תְנֶין"
+   }
+  },
+  {
+   "id": "sheet-4",
+   "set": "num-sheet",
+   "hebrew": "4",
+   "answers": [
+    { "hebrew_letters": "אַרְבַּעַה", "arabic": "أَربَعة", "latin": "arba'a" }
+   ],
+   "rules": [],
+   "words": {
+    "4": "אַרְבַּעַה"
+   }
+  },
+  {
+   "id": "sheet-6",
+   "set": "num-sheet",
+   "hebrew": "6",
+   "answers": [
+    { "hebrew_letters": "סִתֶה", "arabic": "سِتّة", "latin": "sitte" }
+   ],
+   "rules": [],
+   "words": {
+    "6": "סִתֶה"
+   }
+  },
+  {
+   "id": "sheet-8",
+   "set": "num-sheet",
+   "hebrew": "8",
+   "answers": [
+    { "hebrew_letters": "תַמַאנְיֶה", "arabic": "تَمانية", "latin": "tamanye" },
+    { "hebrew_letters": "תַמַנְיֶה", "arabic": "تَمَنية", "latin": "tamanye" }
+   ],
+   "rules": [],
+   "words": {
+    "8": "תַמַנְיֶה"
+   }
+  },
+  {
+   "id": "sheet-11",
+   "set": "num-sheet",
+   "hebrew": "11",
+   "answers": [
+    { "hebrew_letters": "אִחְדֶעַשׁ", "arabic": "إحدَعَش", "latin": "ihde'ash" }
+   ],
+   "rules": [],
+   "words": {
+    "11": "אִחְדֶעַשׁ"
+   }
+  },
+  {
+   "id": "sheet-14",
+   "set": "num-sheet",
+   "hebrew": "14",
+   "answers": [
+    { "hebrew_letters": "אַרְבַּעתַעֶשׁ", "arabic": "أَربَعتَعِش", "latin": "arba'ta'esh" }
+   ],
+   "rules": [],
+   "words": {
+    "14": "אַרְבַּעתַעֶשׁ"
+   }
+  },
+  {
+   "id": "sheet-18",
+   "set": "num-sheet",
+   "hebrew": "18",
+   "answers": [
+    { "hebrew_letters": "תַמַנְתַעֶשׁ", "arabic": "تَمَنتَعِش", "latin": "tamanta'esh" }
+   ],
+   "rules": [],
+   "words": {
+    "18": "תַמַנְתַעֶשׁ"
+   }
+  },
+  {
+   "id": "sheet-21",
+   "set": "num-sheet",
+   "hebrew": "21",
+   "answers": [
+    { "hebrew_letters": "וַאחַד וּעִשְׁרִין", "arabic": "واحَد وعِشرين", "latin": "wahad u-'ishrin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "1": "וַאחַד",
+    "20": "עִשְׁרִין"
+   }
+  },
+  {
+   "id": "sheet-23",
+   "set": "num-sheet",
+   "hebrew": "23",
+   "answers": [
+    { "hebrew_letters": "תַלַאתֶה וּעִשְׁרִין", "arabic": "تَلاتة وعِشرين", "latin": "talate u-'ishrin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "3": "תַלַאתֶה",
+    "20": "עִשְׁרִין"
+   }
+  },
+  {
+   "id": "sheet-27",
+   "set": "num-sheet",
+   "hebrew": "27",
+   "answers": [
+    { "hebrew_letters": "סַבְּעַה וּעִשְׁרִין", "arabic": "سَبعة وعِشرين", "latin": "sab'a u-'ishrin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "7": "סַבְּעַה",
+    "20": "עִשְׁרִין"
+   }
+  },
+  {
+   "id": "sheet-34",
+   "set": "num-sheet",
+   "hebrew": "34",
+   "answers": [
+    { "hebrew_letters": "אַרְבַּעַה וּתַלַאתִין", "arabic": "أَربَعة وتَلاتين", "latin": "arba'a u-talatin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "4": "אַרְבַּעַה",
+    "30": "תַלַאתִין"
+   }
+  },
+  {
+   "id": "sheet-36",
+   "set": "num-sheet",
+   "hebrew": "36",
+   "answers": [
+    { "hebrew_letters": "סִתֶה וּתַלַאתִין", "arabic": "سِتّة وتَلاتين", "latin": "sitte u-talatin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "6": "סִתֶה",
+    "30": "תַלַאתִין"
+   }
+  },
+  {
+   "id": "sheet-48",
+   "set": "num-sheet",
+   "hebrew": "48",
+   "answers": [
+    { "hebrew_letters": "תַמַנְיֶה וּאַרְבַּעִין", "arabic": "تَمَنية وأَربَعين", "latin": "tamanye u-arba'in" },
+    { "hebrew_letters": "תַמַאנְיֶה וּאַרְבַּעִין", "arabic": "تَمانية وأَربَعين", "latin": "tamanye u-arba'in" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "8": "תַמַנְיֶה",
+    "40": "אַרְבַּעִין"
+   }
+  },
+  {
+   "id": "sheet-49",
+   "set": "num-sheet",
+   "hebrew": "49",
+   "answers": [
+    { "hebrew_letters": "תִסְעַה וּאַרְבַּעִין", "arabic": "تِسعة وأَربَعين", "latin": "tis'a u-arba'in" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "9": "תִסְעַה",
+    "40": "אַרְבַּעִין"
+   }
+  },
+  {
+   "id": "sheet-99",
+   "set": "num-sheet",
+   "hebrew": "99",
+   "answers": [
+    { "hebrew_letters": "תִסְעַה וּתִסְעִין", "arabic": "تِسعة وتِسعين", "latin": "tis'a u-tis'in" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "9": "תִסְעַה",
+    "90": "תִסְעִין"
+   }
+  },
+  {
+   "id": "sheet-100",
+   "set": "num-sheet",
+   "hebrew": "100",
+   "answers": [
+    { "hebrew_letters": "מִיֶה", "arabic": "مِيّة", "latin": "miyye" }
+   ],
+   "rules": [],
+   "words": {
+    "100": "מִיֶה"
+   }
+  },
+  {
+   "id": "sheet-107",
+   "set": "num-sheet",
+   "hebrew": "107",
+   "answers": [
+    { "hebrew_letters": "מִיֶה וּסַבְּעַה", "arabic": "مِيّة وسَبعة", "latin": "miyye u-sab'a" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "100": "מִיֶה",
+    "7": "סַבְּעַה"
+   }
+  },
+  {
+   "id": "sheet-114",
+   "set": "num-sheet",
+   "hebrew": "114",
+   "answers": [
+    { "hebrew_letters": "מִיֶה וּאַרְבַּעתַעֶשׁ", "arabic": "مِيّة وأَربَعتَعِش", "latin": "miyye u-arba'ta'esh" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "100": "מִיֶה",
+    "14": "אַרְבַּעתַעֶשׁ"
+   }
+  },
+  {
+   "id": "sheet-121",
+   "set": "num-sheet",
+   "hebrew": "121",
+   "answers": [
+    { "hebrew_letters": "מִיֶה וּוַאחַד וּעִשְׁרִין", "arabic": "مِيّة وواحَد وعِشرين", "latin": "miyye u-wahad u-'ishrin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "100": "מִיֶה",
+    "1": "וַאחַד",
+    "20": "עִשְׁרִין"
+   }
+  },
+  {
+   "id": "sheet-136",
+   "set": "num-sheet",
+   "hebrew": "136",
+   "answers": [
+    { "hebrew_letters": "מִיֶה וּסִתֶה וּתַלַאתִין", "arabic": "مِيّة وسِتّة وتَلاتين", "latin": "miyye u-sitte u-talatin" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "100": "מִיֶה",
+    "6": "סִתֶה",
+    "30": "תַלַאתִין"
+   }
+  },
+  {
+   "id": "sheet-147",
+   "set": "num-sheet",
+   "hebrew": "147",
+   "answers": [
+    { "hebrew_letters": "מִיֶה וּסַבְּעַה וּאַרְבַּעִין", "arabic": "مِيّة وسَبعة وأَربَعين", "latin": "miyye u-sab'a u-arba'in" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "100": "מִיֶה",
+    "7": "סַבְּעַה",
+    "40": "אַרְבַּעִין"
+   }
+  },
+  {
+   "id": "sheet-174",
+   "set": "num-sheet",
+   "hebrew": "174",
+   "answers": [
+    { "hebrew_letters": "מִיֶה וּאַרְבַּעַה וּסַבְּעִין", "arabic": "مِيّة وأَربَعة وسَبعين", "latin": "miyye u-arba'a u-sab'in" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "100": "מִיֶה",
+    "4": "אַרְבַּעַה",
+    "70": "סַבְּעִין"
+   }
+  },
+  {
+   "id": "sheet-200",
+   "set": "num-sheet",
+   "hebrew": "200",
+   "answers": [
+    { "hebrew_letters": "מִיתֶין", "arabic": "ميتين", "latin": "mitein" }
+   ],
+   "rules": [],
+   "words": {
+    "200": "מִיתֶין"
+   }
+  },
+  {
+   "id": "sheet-209",
+   "set": "num-sheet",
+   "hebrew": "209",
+   "answers": [
+    { "hebrew_letters": "מִיתֶין וּתִסְעַה", "arabic": "ميتين وتِسعة", "latin": "mitein u-tis'a" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "200": "מִיתֶין",
+    "9": "תִסְעַה"
+   }
+  },
+  {
+   "id": "sheet-290",
+   "set": "num-sheet",
+   "hebrew": "290",
+   "answers": [
+    { "hebrew_letters": "מִיתֶין וּתִסְעִין", "arabic": "ميتين وتِسعين", "latin": "mitein u-tis'in" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "200": "מִיתֶין",
+    "90": "תִסְעִין"
+   }
+  },
+  {
+   "id": "sheet-299",
+   "set": "num-sheet",
+   "hebrew": "299",
+   "answers": [
+    { "hebrew_letters": "מִיתֶין וּתִסְעַה וּתִסְעִין", "arabic": "ميتين وتِسعة وتِسعين", "latin": "mitein u-tis'a u-tis'in" }
+   ],
+   "rules": [
+    "num_order"
+   ],
+   "words": {
+    "200": "מִיתֶין",
+    "9": "תִסְעַה",
+    "90": "תִסְעִין"
+   }
+  },
+  {
+   "id": "sheet-1000",
+   "set": "num-sheet",
+   "hebrew": "1000",
+   "answers": [
+    { "hebrew_letters": "אַלְף", "arabic": "أَلف", "latin": "alf" }
+   ],
+   "rules": [],
+   "words": {
+    "1,000": "אַלְף"
+   }
+  },
+  {
+   "id": "sheet-1437",
+   "set": "num-sheet",
+   "hebrew": "1437",
+   "answers": [
+    { "hebrew_letters": "אַלְף וּאַרְבַּע מִיֶה וּסַבְּעַה וּתַלַאתִין", "arabic": "أَلف وأَربَع مِيّة وسَبعة وتَلاتين", "latin": "alf u-arba' miyye u-sab'a u-talatin" },
+    { "hebrew_letters": "אַלְף אַרְבַּע מִיֶה וּסַבְּעַה וּתַלַאתִין", "arabic": "أَلف أَربَع مِيّة وسَبعة وتَلاتين", "latin": "alf arba' miyye u-sab'a u-talatin" }
+   ],
+   "rules": [
+    "num_order",
+    "num_hundreds"
+   ],
+   "words": {
+    "1,000": "אַלְף",
+    "400": "אַרְבַּע מִיֶה",
+    "7": "סַבְּעַה",
+    "30": "תַלַאתִין"
+   }
+  }
+ ]
+}

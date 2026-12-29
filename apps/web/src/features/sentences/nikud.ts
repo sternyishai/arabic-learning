@@ -29,3 +29,18 @@ export function addPoint(text: string, caret: number, mark: string): { text: str
   const cluster = next.join("");
   return { text: text.slice(0, base + 1) + cluster + text.slice(end), caret: base + 1 + cluster.length };
 }
+
+export interface Edit { text: string; caret: number }
+
+/** Types `key` over the selection; a point goes on the letter before the caret instead */
+export function typeKey(text: string, start: number, end: number, key: string): Edit {
+  return key.length === 1 && isPoint(key) && start === end
+    ? addPoint(text, start, key)
+    : { text: text.slice(0, start) + key + text.slice(end), caret: start + key.length };
+}
+
+/** Deletes the selection, or the character before the caret */
+export function deleteBack(text: string, start: number, end: number): Edit {
+  const from = start === end ? Math.max(0, start - 1) : start;
+  return { text: text.slice(0, from) + text.slice(end), caret: from };
+}

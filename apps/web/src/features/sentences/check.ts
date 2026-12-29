@@ -47,7 +47,8 @@ function letters(word: string, index: number): Letter[] {
   for (const c of word.normalize("NFD").replace(GERESH, "\u05F3")) {
     const last = out[out.length - 1];
     if (isPoint(c)) { if (last) last.points = [...last.points, c].sort().join(""); }
-    else if (c === "\u05F3") { if (last) last.base += c; }
+    // the teacher writes ث both as ת׳ and as ת (תַ׳לַאתֶ׳ה, תַלַאתֶה), so ׳ on a ת is not graded
+    else if (c === "\u05F3") { if (last && last.base !== "ת") last.base += c; }
     else out.push({ base: FINALS[c] ?? c, points: "", word: index });
   }
   return out;

@@ -1,0 +1,1147 @@
+{
+ "source": "הגופים וכינויי הקניין.pptx and דף תרגול גופים וכינויי קניין.docx, set \"sheet\" (the teacher's slides: pronouns, endings and the nouns of the exercise tables). The inflected forms, Arabic script and Latin were written by Claude from the slides' rules - verify with your teacher.",
+ "persons": [
+  {
+   "id": "i",
+   "hebrew": "אֲנִי",
+   "pronoun": { "hebrew_letters": "אַנַא", "arabic": "أَنا", "latin": "ana" },
+   "of": "שֶׁלִּי",
+   "ending": "ִי",
+   "en": "my"
+  },
+  {
+   "id": "you-m",
+   "hebrew": "אַתָּה",
+   "pronoun": { "hebrew_letters": "אִנְתֶ", "arabic": "اِنتِ", "latin": "inte" },
+   "of": "שֶׁלְּךָ",
+   "ending": "ַכּ",
+   "en": "your (m)"
+  },
+  {
+   "id": "you-f",
+   "hebrew": "אַתְּ",
+   "pronoun": { "hebrew_letters": "אִנְתִי", "arabic": "اِنتي", "latin": "inti" },
+   "of": "שֶׁלָּךְ",
+   "ending": "ֶכּ",
+   "en": "your (f)"
+  },
+  {
+   "id": "he",
+   "hebrew": "הוּא",
+   "pronoun": { "hebrew_letters": "הֻוֶ", "arabic": "هُوِّ", "latin": "huwwe" },
+   "of": "שֶׁלּוֹ",
+   "ending": "וֹ",
+   "en": "his"
+  },
+  {
+   "id": "she",
+   "hebrew": "הִיא",
+   "pronoun": { "hebrew_letters": "הִיֶ", "arabic": "هِيِّ", "latin": "hiyye" },
+   "of": "שֶׁלָּהּ",
+   "ending": "הַא",
+   "en": "her"
+  },
+  {
+   "id": "we",
+   "hebrew": "אֲנַחְנוּ",
+   "pronoun": { "hebrew_letters": "אִחְנַא", "arabic": "اِحنا", "latin": "ihna" },
+   "of": "שֶׁלָּנוּ",
+   "ending": "נַא",
+   "en": "our"
+  },
+  {
+   "id": "you-pl",
+   "hebrew": "אַתֶּם",
+   "pronoun": { "hebrew_letters": "אִנְתוּ", "arabic": "اِنتو", "latin": "intu" },
+   "of": "שֶׁלָּכֶם",
+   "ending": "כֹּם",
+   "en": "your (pl)"
+  },
+  {
+   "id": "they",
+   "hebrew": "הֵם",
+   "pronoun": { "hebrew_letters": "הֹם", "arabic": "هُم", "latin": "hom" },
+   "of": "שֶׁלָּהֶם",
+   "ending": "הֹם",
+   "en": "their"
+  }
+ ],
+ "nouns": [
+  {
+   "id": "beit",
+   "set": "basic",
+   "hebrew": "בַּיִת",
+   "the": "הַבַּיִת",
+   "word": { "hebrew_letters": "בֶּית", "arabic": "بيت", "latin": "beit" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "בֶּיתִי", "arabic": "بيتي", "latin": "beiti" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "בֶּיתַכּ", "arabic": "بيتَك", "latin": "beitak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "בֶּיתֶכּ", "arabic": "بيتِك", "latin": "beitek" }
+    ],
+    "he": [
+     { "hebrew_letters": "בֶּיתוֹ", "arabic": "بيتُه", "latin": "beito" }
+    ],
+    "she": [
+     { "hebrew_letters": "בֶּיתְהַא", "arabic": "بيتْها", "latin": "beit-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "בֶּיתְנַא", "arabic": "بيتْنا", "latin": "beitna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "בֶּיתְכֹּם", "arabic": "بيتْكُم", "latin": "beitkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "בֶּיתְהֹם", "arabic": "بيتْهُم", "latin": "beit-hom" }
+    ]
+   }
+  },
+  {
+   "id": "ktab",
+   "set": "basic",
+   "hebrew": "סֵפֶר",
+   "the": "הַסֵּפֶר",
+   "word": { "hebrew_letters": "כְּתַאבּ", "arabic": "كتاب", "latin": "ktab" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "כְּתַאבִּי", "arabic": "كتابي", "latin": "ktabi" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "כְּתַאבַּכּ", "arabic": "كتابَك", "latin": "ktabak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "כְּתַאבֶּכּ", "arabic": "كتابِك", "latin": "ktabek" }
+    ],
+    "he": [
+     { "hebrew_letters": "כְּתַאבּוֹ", "arabic": "كتابُه", "latin": "ktabo" }
+    ],
+    "she": [
+     { "hebrew_letters": "כְּתַאבְּהַא", "arabic": "كتابْها", "latin": "ktab-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "כְּתַאבְּנַא", "arabic": "كتابْنا", "latin": "ktabna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "כְּתַאבְּכֹּם", "arabic": "كتابْكُم", "latin": "ktabkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "כְּתַאבְּהֹם", "arabic": "كتابْهُم", "latin": "ktab-hom" }
+    ]
+   }
+  },
+  {
+   "id": "jawwal",
+   "set": "basic",
+   "hebrew": "טֶלֶפוֹן",
+   "the": "הַטֶּלֶפוֹן",
+   "word": { "hebrew_letters": "גַ׳וַאל", "arabic": "جوال", "latin": "jawwal" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "גַ׳וַאלִי", "arabic": "جَوّالي", "latin": "jawwali" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "גַ׳וַאלַכּ", "arabic": "جَوّالَك", "latin": "jawwalak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "גַ׳וַאלֶכּ", "arabic": "جَوّالِك", "latin": "jawwalek" }
+    ],
+    "he": [
+     { "hebrew_letters": "גַ׳וַאלוֹ", "arabic": "جَوّالُه", "latin": "jawwalo" }
+    ],
+    "she": [
+     { "hebrew_letters": "גַ׳וַאלְהַא", "arabic": "جَوّالْها", "latin": "jawwal-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "גַ׳וַאלְנַא", "arabic": "جَوّالْنا", "latin": "jawwalna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "גַ׳וַאלְכֹּם", "arabic": "جَوّالْكُم", "latin": "jawwalkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "גַ׳וַאלְהֹם", "arabic": "جَوّالْهُم", "latin": "jawwal-hom" }
+    ]
+   }
+  },
+  {
+   "id": "tasrih",
+   "set": "basic",
+   "hebrew": "אִשּׁוּר",
+   "the": "הָאִשּׁוּר",
+   "word": { "hebrew_letters": "תַצְרִיח", "arabic": "تصريح", "latin": "tasrih" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "תַצְרִיחִי", "arabic": "تصريحي", "latin": "tasrihi" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "תַצְרִיחַכּ", "arabic": "تصريحَك", "latin": "tasrihak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "תַצְרִיחֶכּ", "arabic": "تصريحِك", "latin": "tasrihek" }
+    ],
+    "he": [
+     { "hebrew_letters": "תַצְרִיחוֹ", "arabic": "تصريحُه", "latin": "tasriho" }
+    ],
+    "she": [
+     { "hebrew_letters": "תַצְרִיחְהַא", "arabic": "تصريحْها", "latin": "tasrih-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "תַצְרִיחְנַא", "arabic": "تصريحْنا", "latin": "tasrihna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "תַצְרִיחְכֹּם", "arabic": "تصريحْكُم", "latin": "tasrihkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "תַצְרִיחְהֹם", "arabic": "تصريحْهُم", "latin": "tasrih-hom" }
+    ]
+   }
+  },
+  {
+   "id": "mallem",
+   "set": "basic",
+   "hebrew": "מוֹרֶה / מְנַהֵל",
+   "the": "הַמּוֹרֶה",
+   "word": { "hebrew_letters": "מְעַלֶם", "arabic": "معلم", "latin": "m'allem" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "מְעַלֶמִי", "arabic": "مْعَلِّمي", "latin": "m'allemi" },
+     { "hebrew_letters": "מְעַלְמִי", "arabic": "مْعَلّمي", "latin": "m'allmi" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "מְעַלֶמַכּ", "arabic": "مْعَلِّمَك", "latin": "m'allemak" },
+     { "hebrew_letters": "מְעַלְמַכּ", "arabic": "مْعَلّمَك", "latin": "m'allmak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "מְעַלֶמֶכּ", "arabic": "مْعَلِّمِك", "latin": "m'allemek" },
+     { "hebrew_letters": "מְעַלְמֶכּ", "arabic": "مْعَلّمِك", "latin": "m'allmek" }
+    ],
+    "he": [
+     { "hebrew_letters": "מְעַלֶמוֹ", "arabic": "مْعَلِّمُه", "latin": "m'allemo" },
+     { "hebrew_letters": "מְעַלְמוֹ", "arabic": "مْعَلّمُه", "latin": "m'allmo" }
+    ],
+    "she": [
+     { "hebrew_letters": "מְעַלֶמְהַא", "arabic": "مْعَلِّمْها", "latin": "m'allem-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "מְעַלֶמְנַא", "arabic": "مْعَلِّمْنا", "latin": "m'allemna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "מְעַלֶמְכֹּם", "arabic": "مْعَلِّمْكُم", "latin": "m'allemkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "מְעַלֶמְהֹם", "arabic": "مْعَلِّمْهُم", "latin": "m'allem-hom" }
+    ]
+   }
+  },
+  {
+   "id": "zabet",
+   "set": "basic",
+   "hebrew": "קָצִין",
+   "the": "הַקָּצִין",
+   "word": { "hebrew_letters": "זַ׳אבֶּט", "arabic": "ضابط", "latin": "zabet" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "זַ׳אבֶּטִי", "arabic": "ضابِطي", "latin": "zabeti" },
+     { "hebrew_letters": "זַ׳אבְּטִי", "arabic": "ضابْطي", "latin": "zabti" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "זַ׳אבֶּטַכּ", "arabic": "ضابِطَك", "latin": "zabetak" },
+     { "hebrew_letters": "זַ׳אבְּטַכּ", "arabic": "ضابْطَك", "latin": "zabtak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "זַ׳אבֶּטֶכּ", "arabic": "ضابِطِك", "latin": "zabetek" },
+     { "hebrew_letters": "זַ׳אבְּטֶכּ", "arabic": "ضابْطِك", "latin": "zabtek" }
+    ],
+    "he": [
+     { "hebrew_letters": "זַ׳אבֶּטוֹ", "arabic": "ضابِطُه", "latin": "zabeto" },
+     { "hebrew_letters": "זַ׳אבְּטוֹ", "arabic": "ضابْطُه", "latin": "zabto" }
+    ],
+    "she": [
+     { "hebrew_letters": "זַ׳אבֶּטְהַא", "arabic": "ضابِطْها", "latin": "zabet-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "זַ׳אבֶּטְנַא", "arabic": "ضابِطْنا", "latin": "zabetna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "זַ׳אבֶּטְכֹּם", "arabic": "ضابِطْكُم", "latin": "zabetkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "זַ׳אבֶּטְהֹם", "arabic": "ضابِطْهُم", "latin": "zabet-hom" }
+    ]
+   }
+  },
+  {
+   "id": "bantalon",
+   "set": "basic",
+   "hebrew": "מִכְנָסַיִם",
+   "the": "הַמִּכְנָסַיִם",
+   "word": { "hebrew_letters": "בַּנטַלוֹן", "arabic": "بنطلون", "latin": "bantalon" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "בַּנטַלוֹנִי", "arabic": "بنطلوني", "latin": "bantaloni" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "בַּנטַלוֹנַכּ", "arabic": "بنطلونَك", "latin": "bantalonak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "בַּנטַלוֹנֶכּ", "arabic": "بنطلونِك", "latin": "bantalonek" }
+    ],
+    "he": [
+     { "hebrew_letters": "בַּנטַלוֹנוֹ", "arabic": "بنطلونُه", "latin": "bantalono" }
+    ],
+    "she": [
+     { "hebrew_letters": "בַּנטַלוֹנְהַא", "arabic": "بنطلونْها", "latin": "bantalon-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "בַּנטַלוֹנְנַא", "arabic": "بنطلونْنا", "latin": "bantalonna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "בַּנטַלוֹנְכֹּם", "arabic": "بنطلونْكُم", "latin": "bantalonkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "בַּנטַלוֹנְהֹם", "arabic": "بنطلونْهُم", "latin": "bantalon-hom" }
+    ]
+   }
+  },
+  {
+   "id": "slah",
+   "set": "basic",
+   "hebrew": "נֶשֶׁק",
+   "the": "הַנֶּשֶׁק",
+   "word": { "hebrew_letters": "צְלַאח", "arabic": "سلاح", "latin": "slah" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "צְלַאחִי", "arabic": "سلاحي", "latin": "slahi" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "צְלַאחַכּ", "arabic": "سلاحَك", "latin": "slahak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "צְלַאחֶכּ", "arabic": "سلاحِك", "latin": "slahek" }
+    ],
+    "he": [
+     { "hebrew_letters": "צְלַאחוֹ", "arabic": "سلاحُه", "latin": "slaho" }
+    ],
+    "she": [
+     { "hebrew_letters": "צְלַאחְהַא", "arabic": "سلاحْها", "latin": "slah-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "צְלַאחְנַא", "arabic": "سلاحْنا", "latin": "slahna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "צְלַאחְכֹּם", "arabic": "سلاحْكُم", "latin": "slahkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "צְלַאחְהֹם", "arabic": "سلاحْهُم", "latin": "slah-hom" }
+    ]
+   }
+  },
+  {
+   "id": "maskar",
+   "set": "basic",
+   "hebrew": "מַחֲנֶה צְבָאִי",
+   "the": "הַמַּחֲנֶה הַצְּבָאִי",
+   "word": { "hebrew_letters": "מְעַסְכַּר", "arabic": "معسكر", "latin": "m'askar" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "מְעַסְכַּרִי", "arabic": "مْعَسكَري", "latin": "m'askari" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "מְעַסְכַּרַכּ", "arabic": "مْعَسكَرَك", "latin": "m'askarak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "מְעַסְכַּרֶכּ", "arabic": "مْعَسكَرِك", "latin": "m'askarek" }
+    ],
+    "he": [
+     { "hebrew_letters": "מְעַסְכַּרוֹ", "arabic": "مْعَسكَرُه", "latin": "m'askaro" }
+    ],
+    "she": [
+     { "hebrew_letters": "מְעַסְכַּרְהַא", "arabic": "مْعَسكَرْها", "latin": "m'askar-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "מְעַסְכַּרְנַא", "arabic": "مْعَسكَرْنا", "latin": "m'askarna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "מְעַסְכַּרְכֹּם", "arabic": "مْعَسكَرْكُم", "latin": "m'askarkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "מְעַסְכַּרְהֹם", "arabic": "مْعَسكَرْهُم", "latin": "m'askar-hom" }
+    ]
+   }
+  },
+  {
+   "id": "amm",
+   "set": "family",
+   "hebrew": "דּוֹד (מִצַּד הָאָב)",
+   "the": "הַדּוֹד (מִצַּד הָאָב)",
+   "word": { "hebrew_letters": "עַם", "arabic": "عم", "latin": "'amm" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "עַמִּי", "arabic": "عَمّي", "latin": "'ammi" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "עַמַּכּ", "arabic": "عَمَّك", "latin": "'ammak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "עַמֶּכּ", "arabic": "عَمِّك", "latin": "'ammek" }
+    ],
+    "he": [
+     { "hebrew_letters": "עַמּוֹ", "arabic": "عَمُّه", "latin": "'ammo" }
+    ],
+    "she": [
+     { "hebrew_letters": "עַמְהַא", "arabic": "عَمّْها", "latin": "'amm-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "עַמְנַא", "arabic": "عَمّْنا", "latin": "'ammna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "עַמְכֹּם", "arabic": "عَمّْكُم", "latin": "'ammkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "עַמְהֹם", "arabic": "عَمّْهُم", "latin": "'amm-hom" }
+    ]
+   }
+  },
+  {
+   "id": "khal",
+   "set": "family",
+   "hebrew": "דּוֹד (מִצַּד הָאֵם)",
+   "the": "הַדּוֹד (מִצַּד הָאֵם)",
+   "word": { "hebrew_letters": "חַ׳אל", "arabic": "خال", "latin": "khal" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "חַ׳אלִי", "arabic": "خالي", "latin": "khali" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "חַ׳אלַכּ", "arabic": "خالَك", "latin": "khalak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "חַ׳אלֶכּ", "arabic": "خالِك", "latin": "khalek" }
+    ],
+    "he": [
+     { "hebrew_letters": "חַ׳אלוֹ", "arabic": "خالُه", "latin": "khalo" }
+    ],
+    "she": [
+     { "hebrew_letters": "חַ׳אלְהַא", "arabic": "خالْها", "latin": "khal-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "חַ׳אלְנַא", "arabic": "خالْنا", "latin": "khalna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "חַ׳אלְכֹּם", "arabic": "خالْكُم", "latin": "khalkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "חַ׳אלְהֹם", "arabic": "خالْهُم", "latin": "khal-hom" }
+    ]
+   }
+  },
+  {
+   "id": "dar",
+   "set": "family",
+   "hebrew": "בַּיִת (דָאר)",
+   "the": "הַבַּיִת (דַאר)",
+   "word": { "hebrew_letters": "דַאר", "arabic": "دار", "latin": "dar" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "דַארִי", "arabic": "داري", "latin": "dari" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "דַארַכּ", "arabic": "دارَك", "latin": "darak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "דַארֶכּ", "arabic": "دارِك", "latin": "darek" }
+    ],
+    "he": [
+     { "hebrew_letters": "דַארוֹ", "arabic": "دارُه", "latin": "daro" }
+    ],
+    "she": [
+     { "hebrew_letters": "דַארְהַא", "arabic": "دارْها", "latin": "dar-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "דַארְנַא", "arabic": "دارْنا", "latin": "darna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "דַארְכֹּם", "arabic": "دارْكُم", "latin": "darkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "דַארְהֹם", "arabic": "دارْهُم", "latin": "dar-hom" }
+    ]
+   }
+  },
+  {
+   "id": "bab",
+   "set": "family",
+   "hebrew": "דֶּלֶת",
+   "the": "הַדֶּלֶת",
+   "word": { "hebrew_letters": "בַּאבּ", "arabic": "باب", "latin": "bab" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "בַּאבִּי", "arabic": "بابي", "latin": "babi" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "בַּאבַּכּ", "arabic": "بابَك", "latin": "babak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "בַּאבֶּכּ", "arabic": "بابِك", "latin": "babek" }
+    ],
+    "he": [
+     { "hebrew_letters": "בַּאבּוֹ", "arabic": "بابُه", "latin": "babo" }
+    ],
+    "she": [
+     { "hebrew_letters": "בַּאבְּהַא", "arabic": "بابْها", "latin": "bab-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "בַּאבְּנַא", "arabic": "بابْنا", "latin": "babna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "בַּאבְּכֹּם", "arabic": "بابْكُم", "latin": "babkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "בַּאבְּהֹם", "arabic": "بابْهُم", "latin": "bab-hom" }
+    ]
+   }
+  },
+  {
+   "id": "hal",
+   "set": "family",
+   "hebrew": "מַצָּב",
+   "the": "הַמַּצָּב",
+   "word": { "hebrew_letters": "חַאל", "arabic": "حال", "latin": "hal" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "חַאלִי", "arabic": "حالي", "latin": "hali" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "חַאלַכּ", "arabic": "حالَك", "latin": "halak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "חַאלֶכּ", "arabic": "حالِك", "latin": "halek" }
+    ],
+    "he": [
+     { "hebrew_letters": "חַאלוֹ", "arabic": "حالُه", "latin": "halo" }
+    ],
+    "she": [
+     { "hebrew_letters": "חַאלְהַא", "arabic": "حالْها", "latin": "hal-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "חַאלְנַא", "arabic": "حالْنا", "latin": "halna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "חַאלְכֹּם", "arabic": "حالْكُم", "latin": "halkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "חַאלְהֹם", "arabic": "حالْهُم", "latin": "hal-hom" }
+    ]
+   }
+  },
+  {
+   "id": "sayyara",
+   "set": "ta",
+   "hebrew": "מְכוֹנִית",
+   "the": "הַמְּכוֹנִית",
+   "word": { "hebrew_letters": "סַיַארַה", "arabic": "سيارة", "latin": "sayyara" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "סַיַארְתִי", "arabic": "سَيّارْتي", "latin": "sayyarti" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "סַיַארְתַכּ", "arabic": "سَيّارْتَك", "latin": "sayyartak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "סַיַארְתֶכּ", "arabic": "سَيّارْتِك", "latin": "sayyartek" }
+    ],
+    "he": [
+     { "hebrew_letters": "סַיַארְתוֹ", "arabic": "سَيّارْتُه", "latin": "sayyarto" }
+    ],
+    "she": [
+     { "hebrew_letters": "סַיַארֶתְהַא", "arabic": "سَيّارِتْها", "latin": "sayyaret-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "סַיַארֶתְנַא", "arabic": "سَيّارِتْنا", "latin": "sayyaretna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "סַיַארֶתְכֹּם", "arabic": "سَيّارِتْكُم", "latin": "sayyaretkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "סַיַארֶתְהֹם", "arabic": "سَيّارِتْهُم", "latin": "sayyaret-hom" }
+    ]
+   }
+  },
+  {
+   "id": "bluze",
+   "set": "ta",
+   "hebrew": "חֻלְצָה",
+   "the": "הַחֻלְצָה",
+   "word": { "hebrew_letters": "בֶּלוּזַה", "arabic": "بلوزة", "latin": "beluza" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "בֶּלוּזְתִי", "arabic": "بلوزْتي", "latin": "beluzti" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "בֶּלוּזְתַכּ", "arabic": "بلوزْتَك", "latin": "beluztak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "בֶּלוּזְתֶכּ", "arabic": "بلوزْتِك", "latin": "beluztek" }
+    ],
+    "he": [
+     { "hebrew_letters": "בֶּלוּזְתוֹ", "arabic": "بلوزْتُه", "latin": "beluzto" }
+    ],
+    "she": [
+     { "hebrew_letters": "בֶּלוּזֶתְהַא", "arabic": "بلوزِتْها", "latin": "beluzet-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "בֶּלוּזֶתְנַא", "arabic": "بلوزِتْنا", "latin": "beluzetna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "בֶּלוּזֶתְכֹּם", "arabic": "بلوزِتْكُم", "latin": "beluzetkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "בֶּלוּזֶתְהֹם", "arabic": "بلوزِتْهُم", "latin": "beluzet-hom" }
+    ]
+   }
+  },
+  {
+   "id": "jamaa",
+   "set": "ta",
+   "hebrew": "קְבוּצָה",
+   "the": "הַקְּבוּצָה",
+   "word": { "hebrew_letters": "גַ׳מַאעַה", "arabic": "جماعة", "latin": "jama'a" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "גַ׳מַאעְתִי", "arabic": "جَماعْتي", "latin": "jama'ti" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "גַ׳מַאעְתַכּ", "arabic": "جَماعْتَك", "latin": "jama'tak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "גַ׳מַאעְתֶכּ", "arabic": "جَماعْتِك", "latin": "jama'tek" }
+    ],
+    "he": [
+     { "hebrew_letters": "גַ׳מַאעְתוֹ", "arabic": "جَماعْتُه", "latin": "jama'to" }
+    ],
+    "she": [
+     { "hebrew_letters": "גַ׳מַאעֶתְהַא", "arabic": "جَماعِتْها", "latin": "jama'et-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "גַ׳מַאעֶתְנַא", "arabic": "جَماعِتْنا", "latin": "jama'etna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "גַ׳מַאעֶתְכֹּם", "arabic": "جَماعِتْكُم", "latin": "jama'etkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "גַ׳מַאעֶתְהֹם", "arabic": "جَماعِتْهُم", "latin": "jama'et-hom" }
+    ]
+   }
+  },
+  {
+   "id": "mahal",
+   "set": "sheet",
+   "hebrew": "מָקוֹם",
+   "the": "הַמָּקוֹם",
+   "word": { "hebrew_letters": "מַחַל", "arabic": "محل", "latin": "mahal" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "מַחַלִּי", "arabic": "مَحَلّي", "latin": "mahalli" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "מַחַלַּכּ", "arabic": "مَحَلَّك", "latin": "mahallak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "מַחַלֶּכּ", "arabic": "مَحَلِّك", "latin": "mahallek" }
+    ],
+    "he": [
+     { "hebrew_letters": "מַחַלּוֹ", "arabic": "مَحَلُّه", "latin": "mahallo" }
+    ],
+    "she": [
+     { "hebrew_letters": "מַחַלְהַא", "arabic": "مَحَلّْها", "latin": "mahal-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "מַחַלְנַא", "arabic": "مَحَلّْنا", "latin": "mahalna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "מַחַלְכֹּם", "arabic": "مَحَلّْكُم", "latin": "mahalkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "מַחַלְהֹם", "arabic": "مَحَلّْهُم", "latin": "mahal-hom" }
+    ]
+   }
+  },
+  {
+   "id": "tariq",
+   "set": "sheet",
+   "hebrew": "דֶּרֶךְ / כְּבִישׁ",
+   "the": "הַדֶּרֶךְ",
+   "word": { "hebrew_letters": "טָרִיק", "arabic": "طريق", "latin": "tariq" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "טָרִיקִי", "arabic": "طَريقي", "latin": "tariqi" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "טָרִיקַכּ", "arabic": "طَريقَك", "latin": "tariqak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "טָרִיקֶכּ", "arabic": "طَريقِك", "latin": "tariqek" }
+    ],
+    "he": [
+     { "hebrew_letters": "טָרִיקוֹ", "arabic": "طَريقُه", "latin": "tariqo" }
+    ],
+    "she": [
+     { "hebrew_letters": "טָרִיקְהַא", "arabic": "طَريقْها", "latin": "tariq-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "טָרִיקְנַא", "arabic": "طَريقْنا", "latin": "tariqna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "טָרִיקְכֹּם", "arabic": "طَريقْكُم", "latin": "tariqkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "טָרִיקְהֹם", "arabic": "طَريقْهُم", "latin": "tariq-hom" }
+    ]
+   }
+  },
+  {
+   "id": "amud",
+   "set": "sheet",
+   "hebrew": "עַמּוּד",
+   "the": "הָעַמּוּד",
+   "word": { "hebrew_letters": "עַמוּד", "arabic": "عمود", "latin": "'amud" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "עַמוּדִי", "arabic": "عَمودي", "latin": "'amudi" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "עַמוּדַכּ", "arabic": "عَمودَك", "latin": "'amudak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "עַמוּדֶכּ", "arabic": "عَمودِك", "latin": "'amudek" }
+    ],
+    "he": [
+     { "hebrew_letters": "עַמוּדוֹ", "arabic": "عَمودُه", "latin": "'amudo" }
+    ],
+    "she": [
+     { "hebrew_letters": "עַמוּדְהַא", "arabic": "عَمودْها", "latin": "'amud-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "עַמוּדְנַא", "arabic": "عَمودْنا", "latin": "'amudna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "עַמוּדְכֹּם", "arabic": "عَمودْكُم", "latin": "'amudkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "עַמוּדְהֹם", "arabic": "عَمودْهُم", "latin": "'amud-hom" }
+    ]
+   }
+  },
+  {
+   "id": "doctor",
+   "set": "sheet",
+   "hebrew": "דּוֹקְטוֹר",
+   "the": "הַדּוֹקְטוֹר",
+   "word": { "hebrew_letters": "דוֹקטוֹר", "arabic": "دكتور", "latin": "doktor" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "דוֹקטוֹרִי", "arabic": "دُكتوري", "latin": "doktori" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "דוֹקטוֹרַכּ", "arabic": "دُكتورَك", "latin": "doktorak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "דוֹקטוֹרֶכּ", "arabic": "دُكتورِك", "latin": "doktorek" }
+    ],
+    "he": [
+     { "hebrew_letters": "דוֹקטוֹרוֹ", "arabic": "دُكتورُه", "latin": "doktoro" }
+    ],
+    "she": [
+     { "hebrew_letters": "דוֹקטוֹרְהַא", "arabic": "دُكتورْها", "latin": "doktor-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "דוֹקטוֹרְנַא", "arabic": "دُكتورْنا", "latin": "doktorna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "דוֹקטוֹרְכֹּם", "arabic": "دُكتورْكُم", "latin": "doktorkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "דוֹקטוֹרְהֹם", "arabic": "دُكتورْهُم", "latin": "doktor-hom" }
+    ]
+   }
+  },
+  {
+   "id": "matam",
+   "set": "sheet",
+   "hebrew": "מִסְעָדָה",
+   "the": "הַמִּסְעָדָה",
+   "word": { "hebrew_letters": "מַטעַם", "arabic": "مطعم", "latin": "mat'am" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "מַטעַמִי", "arabic": "مَطعَمي", "latin": "mat'ami" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "מַטעַמַכּ", "arabic": "مَطعَمَك", "latin": "mat'amak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "מַטעַמֶכּ", "arabic": "مَطعَمِك", "latin": "mat'amek" }
+    ],
+    "he": [
+     { "hebrew_letters": "מַטעַמוֹ", "arabic": "مَطعَمُه", "latin": "mat'amo" }
+    ],
+    "she": [
+     { "hebrew_letters": "מַטעַמְהַא", "arabic": "مَطعَمْها", "latin": "mat'am-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "מַטעַמְנַא", "arabic": "مَطعَمْنا", "latin": "mat'amna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "מַטעַמְכֹּם", "arabic": "مَطعَمْكُم", "latin": "mat'amkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "מַטעַמְהֹם", "arabic": "مَطعَمْهُم", "latin": "mat'am-hom" }
+    ]
+   }
+  },
+  {
+   "id": "mudir",
+   "set": "sheet",
+   "hebrew": "מְנַהֵל",
+   "the": "הַמְּנַהֵל",
+   "word": { "hebrew_letters": "מֻדִיר", "arabic": "مدير", "latin": "mudir" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "מֻדִירִי", "arabic": "مُديري", "latin": "mudiri" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "מֻדִירַכּ", "arabic": "مُديرَك", "latin": "mudirak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "מֻדִירֶכּ", "arabic": "مُديرِك", "latin": "mudirek" }
+    ],
+    "he": [
+     { "hebrew_letters": "מֻדִירוֹ", "arabic": "مُديرُه", "latin": "mudiro" }
+    ],
+    "she": [
+     { "hebrew_letters": "מֻדִירְהַא", "arabic": "مُديرْها", "latin": "mudir-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "מֻדִירְנַא", "arabic": "مُديرْنا", "latin": "mudirna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "מֻדִירְכֹּם", "arabic": "مُديرْكُم", "latin": "mudirkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "מֻדִירְהֹם", "arabic": "مُديرْهُم", "latin": "mudir-hom" }
+    ]
+   }
+  },
+  {
+   "id": "makhzan",
+   "set": "sheet",
+   "hebrew": "מַחְסָן",
+   "the": "הַמַּחְסָן",
+   "word": { "hebrew_letters": "מַחְ׳זַן", "arabic": "مخزن", "latin": "makhzan" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "מַחְ׳זַנִי", "arabic": "مَخزَني", "latin": "makhzani" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "מַחְ׳זַנַכּ", "arabic": "مَخزَنَك", "latin": "makhzanak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "מַחְ׳זַנֶכּ", "arabic": "مَخزَنِك", "latin": "makhzanek" }
+    ],
+    "he": [
+     { "hebrew_letters": "מַחְ׳זַנוֹ", "arabic": "مَخزَنُه", "latin": "makhzano" }
+    ],
+    "she": [
+     { "hebrew_letters": "מַחְ׳זַנְהַא", "arabic": "مَخزَنْها", "latin": "makhzan-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "מַחְ׳זַנְנַא", "arabic": "مَخزَنْنا", "latin": "makhzanna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "מַחְ׳זַנְכֹּם", "arabic": "مَخزَنْكُم", "latin": "makhzankom" }
+    ],
+    "they": [
+     { "hebrew_letters": "מַחְ׳זַנְהֹם", "arabic": "مَخزَنْهُم", "latin": "makhzan-hom" }
+    ]
+   }
+  },
+  {
+   "id": "ibn",
+   "set": "sheet",
+   "hebrew": "בֵּן",
+   "the": "הַבֵּן",
+   "word": { "hebrew_letters": "אִבֶּן", "arabic": "ابن", "latin": "iben" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "אִבְּנִי", "arabic": "اِبني", "latin": "ibni" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "אִבְּנַכּ", "arabic": "اِبنَك", "latin": "ibnak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "אִבְּנֶכּ", "arabic": "اِبنِك", "latin": "ibnek" }
+    ],
+    "he": [
+     { "hebrew_letters": "אִבְּנוֹ", "arabic": "اِبنُه", "latin": "ibno" }
+    ],
+    "she": [
+     { "hebrew_letters": "אִבֶּנְהַא", "arabic": "اِبِنْها", "latin": "iben-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "אִבֶּנְנַא", "arabic": "اِبِنْنا", "latin": "ibenna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "אִבֶּנְכֹּם", "arabic": "اِبِنْكُم", "latin": "ibenkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "אִבֶּנְהֹם", "arabic": "اِبِنْهُم", "latin": "iben-hom" }
+    ]
+   }
+  },
+  {
+   "id": "bint",
+   "set": "sheet",
+   "hebrew": "בַּת",
+   "the": "הַבַּת",
+   "word": { "hebrew_letters": "בִּנְת", "arabic": "بنت", "latin": "bint" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "בִּנְתִי", "arabic": "بِنتي", "latin": "binti" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "בִּנְתַכּ", "arabic": "بِنتَك", "latin": "bintak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "בִּנְתֶכּ", "arabic": "بِنتِك", "latin": "bintek" }
+    ],
+    "he": [
+     { "hebrew_letters": "בִּנְתוֹ", "arabic": "بِنتُه", "latin": "binto" }
+    ],
+    "she": [
+     { "hebrew_letters": "בִּנְתְהַא", "arabic": "بِنتْها", "latin": "bint-ha" },
+     { "hebrew_letters": "בִּנֶתְהַא", "arabic": "بِنِتْها", "latin": "binet-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "בִּנְתְנַא", "arabic": "بِنتْنا", "latin": "bintna" },
+     { "hebrew_letters": "בִּנֶתְנַא", "arabic": "بِنِتْنا", "latin": "binetna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "בִּנְתְכֹּם", "arabic": "بِنتْكُم", "latin": "bintkom" },
+     { "hebrew_letters": "בִּנֶתְכֹּם", "arabic": "بِنِتْكُم", "latin": "binetkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "בִּנְתְהֹם", "arabic": "بِنتْهُم", "latin": "bint-hom" },
+     { "hebrew_letters": "בִּנֶתְהֹם", "arabic": "بِنِتْهُم", "latin": "binet-hom" }
+    ]
+   }
+  },
+  {
+   "id": "dawle",
+   "set": "sheet",
+   "hebrew": "מְדִינָה",
+   "the": "הַמְּדִינָה",
+   "word": { "hebrew_letters": "דַוְלַה", "arabic": "دولة", "latin": "dawle" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "דַוְלֶתִי", "arabic": "دَولِتي", "latin": "dawleti" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "דַוְלֶתַכּ", "arabic": "دَولِتَك", "latin": "dawletak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "דַוְלֶתֶכּ", "arabic": "دَولِتِك", "latin": "dawletek" }
+    ],
+    "he": [
+     { "hebrew_letters": "דַוְלֶתוֹ", "arabic": "دَولِتُه", "latin": "dawleto" }
+    ],
+    "she": [
+     { "hebrew_letters": "דַוְלֶתְהַא", "arabic": "دَولِتْها", "latin": "dawlet-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "דַוְלֶתְנַא", "arabic": "دَولِتْنا", "latin": "dawletna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "דַוְלֶתְכֹּם", "arabic": "دَولِتْكُم", "latin": "dawletkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "דַוְלֶתְהֹם", "arabic": "دَولِتْهُم", "latin": "dawlet-hom" }
+    ]
+   }
+  },
+  {
+   "id": "karye",
+   "set": "sheet",
+   "hebrew": "כְּפָר",
+   "the": "הַכְּפָר",
+   "word": { "hebrew_letters": "קַרְיֶה", "arabic": "قرية", "latin": "karye" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "קַרְיֶתִי", "arabic": "قَريِتي", "latin": "karyeti" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "קַרְיֶתַכּ", "arabic": "قَريِتَك", "latin": "karyetak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "קַרְיֶתֶכּ", "arabic": "قَريِتِك", "latin": "karyetek" }
+    ],
+    "he": [
+     { "hebrew_letters": "קַרְיֶתוֹ", "arabic": "قَريِتُه", "latin": "karyeto" }
+    ],
+    "she": [
+     { "hebrew_letters": "קַרְיֶתְהַא", "arabic": "قَريِتْها", "latin": "karyet-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "קַרְיֶתְנַא", "arabic": "قَريِتْنا", "latin": "karyetna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "קַרְיֶתְכֹּם", "arabic": "قَريِتْكُم", "latin": "karyetkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "קַרְיֶתְהֹם", "arabic": "قَريِتْهُم", "latin": "karyet-hom" }
+    ]
+   }
+  },
+  {
+   "id": "madrase",
+   "set": "sheet",
+   "hebrew": "בֵּית סֵפֶר",
+   "the": "בֵּית הַסֵּפֶר",
+   "word": { "hebrew_letters": "מַדְרַסֶה", "arabic": "مدرسة", "latin": "madrase" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "מַדְרַסְתִי", "arabic": "مَدرَسْتي", "latin": "madrasti" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "מַדְרַסְתַכּ", "arabic": "مَدرَسْتَك", "latin": "madrastak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "מַדְרַסְתֶכּ", "arabic": "مَدرَسْتِك", "latin": "madrastek" }
+    ],
+    "he": [
+     { "hebrew_letters": "מַדְרַסְתוֹ", "arabic": "مَدرَسْتُه", "latin": "madrasto" }
+    ],
+    "she": [
+     { "hebrew_letters": "מַדְרַסֶתְהַא", "arabic": "مَدرَسِتْها", "latin": "madraset-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "מַדְרַסֶתְנַא", "arabic": "مَدرَسِتْنا", "latin": "madrasetna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "מַדְרַסֶתְכֹּם", "arabic": "مَدرَسِتْكُم", "latin": "madrasetkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "מַדְרַסֶתְהֹם", "arabic": "مَدرَسِتْهُم", "latin": "madraset-hom" }
+    ]
+   }
+  },
+  {
+   "id": "hanafiye",
+   "set": "sheet",
+   "hebrew": "בֶּרֶז",
+   "the": "הַבֶּרֶז",
+   "word": { "hebrew_letters": "חַנַפִיֶה", "arabic": "حنفية", "latin": "hanafiyye" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "חַנַפִיְתִי", "arabic": "حَنَفِيّْتي", "latin": "hanafiyyti" },
+     { "hebrew_letters": "חַנַפִיֶתִי", "arabic": "حَنَفِيِّتي", "latin": "hanafiyyeti" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "חַנַפִיְתַכּ", "arabic": "حَنَفِيّْتَك", "latin": "hanafiyytak" },
+     { "hebrew_letters": "חַנַפִיֶתַכּ", "arabic": "حَنَفِيِّتَك", "latin": "hanafiyyetak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "חַנַפִיְתֶכּ", "arabic": "حَنَفِيّْتِك", "latin": "hanafiyytek" },
+     { "hebrew_letters": "חַנַפִיֶתֶכּ", "arabic": "حَنَفِيِّتِك", "latin": "hanafiyyetek" }
+    ],
+    "he": [
+     { "hebrew_letters": "חַנַפִיְתוֹ", "arabic": "حَنَفِيّْتُه", "latin": "hanafiyyto" },
+     { "hebrew_letters": "חַנַפִיֶתוֹ", "arabic": "حَنَفِيِّتُه", "latin": "hanafiyyeto" }
+    ],
+    "she": [
+     { "hebrew_letters": "חַנַפִיֶתְהַא", "arabic": "حَنَفِيِّتْها", "latin": "hanafiyyet-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "חַנַפִיֶתְנַא", "arabic": "حَنَفِيِّتْنا", "latin": "hanafiyyetna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "חַנַפִיֶתְכֹּם", "arabic": "حَنَفِيِّتْكُم", "latin": "hanafiyyetkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "חַנַפִיֶתְהֹם", "arabic": "حَنَفِيِّتْهُم", "latin": "hanafiyyet-hom" }
+    ]
+   }
+  },
+  {
+   "id": "jid",
+   "set": "sheet",
+   "hebrew": "סָבָא",
+   "the": "הַסָּבָא",
+   "word": { "hebrew_letters": "גִ׳ד", "arabic": "جد", "latin": "jidd" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "גִ׳דִּי", "arabic": "جِدّي", "latin": "jiddi" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "גִ׳דַּכּ", "arabic": "جِدَّك", "latin": "jiddak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "גִ׳דֶּכּ", "arabic": "جِدِّك", "latin": "jiddek" }
+    ],
+    "he": [
+     { "hebrew_letters": "גִ׳דּוֹ", "arabic": "جِدُّه", "latin": "jiddo" }
+    ],
+    "she": [
+     { "hebrew_letters": "גִ׳דְהַא", "arabic": "جِدّْها", "latin": "jidd-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "גִ׳דְנַא", "arabic": "جِدّْنا", "latin": "jiddna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "גִ׳דְכֹּם", "arabic": "جِدّْكُم", "latin": "jiddkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "גִ׳דְהֹם", "arabic": "جِدّْهُم", "latin": "jidd-hom" }
+    ]
+   }
+  },
+  {
+   "id": "jidde",
+   "set": "sheet",
+   "hebrew": "סָבְתָא",
+   "the": "הַסָּבְתָא",
+   "word": { "hebrew_letters": "גִ׳דֶה", "arabic": "جدة", "latin": "jidde" },
+   "forms": {
+    "i": [
+     { "hebrew_letters": "גִ׳דְתִי", "arabic": "جِدّْتي", "latin": "jiddti" },
+     { "hebrew_letters": "גִ׳דֶתִי", "arabic": "جِدِّتي", "latin": "jiddeti" }
+    ],
+    "you-m": [
+     { "hebrew_letters": "גִ׳דְתַכּ", "arabic": "جِدّْتَك", "latin": "jiddtak" },
+     { "hebrew_letters": "גִ׳דֶתַכּ", "arabic": "جِدِّتَك", "latin": "jiddetak" }
+    ],
+    "you-f": [
+     { "hebrew_letters": "גִ׳דְתֶכּ", "arabic": "جِدّْتِك", "latin": "jiddtek" },
+     { "hebrew_letters": "גִ׳דֶתֶכּ", "arabic": "جِدِّتِك", "latin": "jiddetek" }
+    ],
+    "he": [
+     { "hebrew_letters": "גִ׳דְתוֹ", "arabic": "جِدّْتُه", "latin": "jiddto" },
+     { "hebrew_letters": "גִ׳דֶתוֹ", "arabic": "جِدِّتُه", "latin": "jiddeto" }
+    ],
+    "she": [
+     { "hebrew_letters": "גִ׳דֶתְהַא", "arabic": "جِدِّتْها", "latin": "jiddet-ha" }
+    ],
+    "we": [
+     { "hebrew_letters": "גִ׳דֶתְנַא", "arabic": "جِدِّتْنا", "latin": "jiddetna" }
+    ],
+    "you-pl": [
+     { "hebrew_letters": "גִ׳דֶתְכֹּם", "arabic": "جِدِّتْكُم", "latin": "jiddetkom" }
+    ],
+    "they": [
+     { "hebrew_letters": "גִ׳דֶתְהֹם", "arabic": "جِدِّتْهُم", "latin": "jiddet-hom" }
+    ]
+   }
+  }
+ ]
+}
