@@ -1,3 +1,13 @@
+# [1.21.0](https://github.com/sternyishai/arabic-learning/compare/v1.20.0...v1.21.0) (2026-12-29)
+
+### Bug Fixes
+
+* **practice:** move the round counter back and forward with the word ([29c4931](https://github.com/sternyishai/arabic-learning/commit/29c49319e63e06e28306cc0c9b5dd548e9e8359c))
+
+### Features
+
+* **practice:** add a next word button in hands-free mode ([525da12](https://github.com/sternyishai/arabic-learning/commit/525da12f2f1f9b375f8572b327526486ac53d96d))
+
 # [1.20.0](https://github.com/sternyishai/arabic-learning/compare/v1.19.0...v1.20.0) (2026-12-27)
 
 ### Features
