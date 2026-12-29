@@ -1,6 +1,7 @@
 import type { Lesson, LessonMeta } from "@arabic/lesson-types";
 import lesson1 from "@arabic/lesson1/meta";
 import lesson2 from "@arabic/lesson2/meta";
+import lesson3 from "@arabic/lesson3/meta";
 
 export interface LessonEntry extends LessonMeta {
   /** Loads the full lesson. A dynamic import(), so Vite puts each lesson in its own chunk,
@@ -13,6 +14,7 @@ export interface LessonEntry extends LessonMeta {
 export const LESSONS: LessonEntry[] = [
   { ...lesson1, load: () => import("@arabic/lesson1").then((m) => m.default) },
   { ...lesson2, load: () => import("@arabic/lesson2").then((m) => m.default) },
+  { ...lesson3, load: () => import("@arabic/lesson3").then((m) => m.default) },
 ];
 
 export const findLesson = (id: string | undefined) => LESSONS.find((l) => l.id === id);

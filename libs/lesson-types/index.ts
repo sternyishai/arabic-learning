@@ -47,6 +47,8 @@ export interface LessonMeta {
   title: Localized;
   /** The lesson has sentence practice (Lesson.sentences), so the site shows its tab */
   hasSentences?: boolean;
+  /** The lesson has ending tables (Lesson.endings), so the site shows their tab */
+  hasEndings?: boolean;
 }
 
 /** One right way to say a sentence */
@@ -85,6 +87,38 @@ export interface GrammarRule extends Localized {
   example: string;
 }
 
+/** One of the 8 persons (אני, אתה…) and its ownership ending */
+export interface Person {
+  id: string;
+  /** The Hebrew pronoun: אֲנִי */
+  hebrew: string;
+  pronoun: SentenceAnswer;
+  /** The Hebrew "of" word: שֶׁלִּי */
+  of: string;
+  /** The ending added to the noun, in Hebrew letters */
+  ending: string;
+  /** English: my, your (m)… */
+  en: string;
+}
+
+/** A noun with its form for every person */
+export interface EndingNoun {
+  id: string;
+  /** Which SentenceSet it belongs to */
+  set: string;
+  hebrew: string;
+  /** The Hebrew with "the": הַבַּיִת */
+  the: string;
+  word: SentenceAnswer;
+  /** Person id → every right answer, the main one first */
+  forms: Record<string, SentenceAnswer[]>;
+}
+
+export interface Endings {
+  persons: Person[];
+  nouns: EndingNoun[];
+}
+
 export interface Lesson extends LessonMeta {
   dialect: string;
   topics: Topic[];
@@ -94,4 +128,6 @@ export interface Lesson extends LessonMeta {
   sentences?: Sentence[];
   sentenceSets?: SentenceSet[];
   rules?: Record<string, GrammarRule>;
+  /** Ending tables (הטיות). Each form is also a sentence, with the id <noun id>-<person id> */
+  endings?: Endings;
 }

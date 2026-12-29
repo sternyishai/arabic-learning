@@ -27,6 +27,7 @@ What it has:
 |---|---|
 | **Practice** | See a Hebrew word, click 🎙, say it in Arabic and listen back. Show the answer and rate yourself (*Missed it / Almost / Got it*), or, when running locally with `npm run dev`, switch **Rate with** to *Gemini 🎧* and paste your own Gemini key: it stays in that browser and goes only to Google. The GitHub Pages site does not show Gemini for now (`GEMINI_ENABLED` in `apps/web/src/features/practice/gemini.ts`). |
 | **Lessons** | The teacher's recordings and the full word list. |
+| **Endings** (הטיות, lesson 3) | A table per noun, like the teacher's: write the noun with each ending (my, your, his…) and check it. The same forms are in **Sentences**, one by one. |
 | **Progress** | Words grouped from *new* to *known*. Saved in the browser, separate from the Mac apps' progress. |
 
 Each page has its own link, so a reload or a shared link opens the same place: `#/lesson1/practice`, `#/lesson1/words`, `#/lesson1/progress`. Practice also keeps its filters in the link, e.g. `#/lesson1/practice?topic=family&form=plural`. All routes are listed in `apps/web/src/app/router.tsx` (React Router, hash mode, because GitHub Pages can't serve a path like `/lesson1/practice` on reload).
@@ -151,7 +152,7 @@ apps/
   web/                     React website for GitHub Pages (no Instinct)
     src/app/                 router (every URL) and the header layout
     src/lessons/             lesson catalog and the /:lessonId route that loads one
-    src/features/            one folder per page: practice/, words/, progress/
+    src/features/            one folder per page: practice/, sentences/, endings/, words/, progress/
     src/shared/              used by several pages: i18n, saved progress, Seg
   local-server/            Mac web page with Instinct (server.py + index.html)
   telegram-bot/            Telegram bot with Instinct

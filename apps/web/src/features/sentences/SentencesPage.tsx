@@ -10,16 +10,13 @@ import { Seg } from "../../shared/Seg";
 import { useLesson } from "../../lessons/LessonLayout";
 import { checkAnswer, type CheckResult } from "./check";
 import { HebrewKeyboard } from "./HebrewKeyboard";
-import { addPoint, isPoint } from "./nikud";
+import { deleteBack, typeKey, type Edit } from "./nikud";
 import { loadAttempts, MARK, reportGroups, reportText, saveAttempts, type Attempts, type ReportGroup } from "./report";
 import { whatsappUrl } from "../../shared/teacher";
 import { unlockAudio } from "../practice/handsFree";
+import { SCORES, sentenceKey } from "./score";
 import { useSentenceHandsFree } from "./useSentenceHandsFree";
 
-/** Same 1-10 scale as word practice */
-const SCORES = { exact: 9, letters: 7, wrong: 3 } as const;
-/** Progress key of a sentence, kept apart from the words' keys */
-export const sentenceKey = (id: string) => `sentence:${id}`;
 
 /** One shared player, so clips never overlap */
 const player = typeof Audio !== "undefined" ? new Audio() : null;
@@ -90,23 +87,15 @@ export function SentencesPage() {
     setKeyboard(!keyboard);
   };
 
-  /** Puts text at the caret; a point goes on the letter before it, replacing its vowel */
-  const insert = (text: string) => {
+  /** Applies an on-screen key at the caret (or over the selection) */
+  const edit = (change: (text: string, start: number, end: number) => Edit) => {
     const el = field.current;
-    const start = el?.selectionStart ?? input.length, end = el?.selectionEnd ?? input.length;
-    const r = text.length === 1 && isPoint(text) && start === end
-      ? addPoint(input, start, text)
-      : { text: input.slice(0, start) + text + input.slice(end), caret: start + text.length };
+    const r = change(input, el?.selectionStart ?? input.length, el?.selectionEnd ?? input.length);
     setInput(r.text); setResult(null);
     requestAnimationFrame(() => { el?.setSelectionRange(r.caret, r.caret); });
   };
-  const backspace = () => {
-    const el = field.current;
-    const start = el?.selectionStart ?? input.length, end = el?.selectionEnd ?? input.length;
-    const from = start === end ? Math.max(0, start - 1) : start;
-    setInput(input.slice(0, from) + input.slice(end)); setResult(null);
-    requestAnimationFrame(() => { el?.setSelectionRange(from, from); });
-  };
+  const insert = (key: string) => edit((text, start, end) => typeKey(text, start, end, key));
+  const backspace = () => edit(deleteBack);
 
   const check = () => {
     if (!sentence || !input.trim()) return;

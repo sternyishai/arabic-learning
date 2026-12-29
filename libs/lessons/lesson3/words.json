@@ -1,0 +1,1568 @@
+{
+ "lesson": 3,
+ "dialect": "spoken Palestinian/Levantine Arabic",
+ "source": "הגופים וכינויי הקניין.pptx, המספרים.pptx, אוצר מילים פחע ופלילים.docx (Hebrew-letter forms). Arabic script and Latin added by Claude - verify with your teacher.",
+ "words": [
+  {
+   "id": "noun-01",
+   "topic": "nouns",
+   "hebrew": "סֵפֶר",
+   "singular": { "hebrew_letters": "כְּתַאבּ", "arabic": "كتاب", "latin": "ktab" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "noun-02",
+   "topic": "nouns",
+   "hebrew": "טֶלֶפוֹן",
+   "singular": { "hebrew_letters": "גַ׳וַאל", "arabic": "جوال", "latin": "jawwal" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "noun-03",
+   "topic": "nouns",
+   "hebrew": "אִשּׁוּר",
+   "singular": { "hebrew_letters": "תַצְרִיח", "arabic": "تصريح", "latin": "tasrih" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "noun-04",
+   "topic": "nouns",
+   "hebrew": "מוֹרֶה / מְנַהֵל",
+   "singular": { "hebrew_letters": "מְעַלֶם", "arabic": "معلم", "latin": "m'allem" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "noun-05",
+   "topic": "nouns",
+   "hebrew": "קָצִין",
+   "singular": { "hebrew_letters": "זַ׳אבֶּט", "arabic": "ضابط", "latin": "zabet" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "noun-06",
+   "topic": "nouns",
+   "hebrew": "מִכְנָסַיִם",
+   "singular": { "hebrew_letters": "בַּנטַלוֹן", "arabic": "بنطلون", "latin": "bantalon" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "noun-09",
+   "topic": "nouns",
+   "hebrew": "מַצָּב",
+   "singular": { "hebrew_letters": "חַאל", "arabic": "حال", "latin": "hal" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "noun-10",
+   "topic": "nouns",
+   "hebrew": "מְכוֹנִית",
+   "singular": { "hebrew_letters": "סַיַארַה", "arabic": "سيارة", "latin": "sayyara" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "noun-11",
+   "topic": "nouns",
+   "hebrew": "חֻלְצָה",
+   "singular": { "hebrew_letters": "בֶּלוּזַה", "arabic": "بلوزة", "latin": "beluza" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "noun-12",
+   "topic": "nouns",
+   "hebrew": "קְבוּצָה",
+   "singular": { "hebrew_letters": "גַ׳מַאעַה", "arabic": "جماعة", "latin": "jama'a" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "noun-13",
+   "topic": "nouns",
+   "hebrew": "עַמּוּד",
+   "singular": { "hebrew_letters": "עַמוּד", "arabic": "عمود", "latin": "'amud" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "noun-14",
+   "topic": "nouns",
+   "hebrew": "מְנַהֵל",
+   "singular": { "hebrew_letters": "מֻדִיר", "arabic": "مدير", "latin": "mudir" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "adj-01",
+   "topic": "adjectives",
+   "hebrew": "גָּדוֹל",
+   "singular": { "hebrew_letters": "כְּבִּיר", "arabic": "كبير", "latin": "kbir" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "adj-02",
+   "topic": "adjectives",
+   "hebrew": "גְּדוֹלָה",
+   "singular": { "hebrew_letters": "כְּבִּירֶה", "arabic": "كبيرة", "latin": "kbire" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "adj-03",
+   "topic": "adjectives",
+   "hebrew": "יָפֶה",
+   "singular": { "hebrew_letters": "חִלוּ", "arabic": "حلو", "latin": "hilu" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "adj-04",
+   "topic": "adjectives",
+   "hebrew": "יָפָה",
+   "singular": { "hebrew_letters": "חִלְוֶה", "arabic": "حلوة", "latin": "hilwe" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-00",
+   "topic": "numbers",
+   "hebrew": "אֶפֶס",
+   "singular": { "hebrew_letters": "סִפֶר", "arabic": "صِفر · ٠", "latin": "sifer" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-01",
+   "topic": "numbers",
+   "hebrew": "אֶחָד",
+   "singular": { "hebrew_letters": "וַאחַד", "arabic": "واحَد · ١", "latin": "wahad" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-02",
+   "topic": "numbers",
+   "hebrew": "שְׁנַיִם",
+   "singular": { "hebrew_letters": "תְנֶין", "arabic": "تْنين · ٢", "latin": "tnein" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-03",
+   "topic": "numbers",
+   "hebrew": "שְׁלוֹשָׁה",
+   "singular": { "hebrew_letters": "תַ׳לַאתֶ׳ה", "arabic": "ثَلاثة · ٣", "latin": "thalathe" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-04",
+   "topic": "numbers",
+   "hebrew": "אַרְבָּעָה",
+   "singular": { "hebrew_letters": "אַרְבַּעַה", "arabic": "أَربَعة · ٤", "latin": "arba'a" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-05",
+   "topic": "numbers",
+   "hebrew": "חֲמִשָּׁה",
+   "singular": { "hebrew_letters": "חַ׳מְסֶה", "arabic": "خَمسة · ٥", "latin": "khamse" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-06",
+   "topic": "numbers",
+   "hebrew": "שִׁשָּׁה",
+   "singular": { "hebrew_letters": "סִתֶה", "arabic": "سِتّة · ٦", "latin": "sitte" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-07",
+   "topic": "numbers",
+   "hebrew": "שִׁבְעָה",
+   "singular": { "hebrew_letters": "סַבְּעַה", "arabic": "سَبعة · ٧", "latin": "sab'a" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-08",
+   "topic": "numbers",
+   "hebrew": "שְׁמוֹנָה",
+   "singular": { "hebrew_letters": "תַמַאנְיֶה", "arabic": "تَمانية · ٨", "latin": "tamanye" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-09",
+   "topic": "numbers",
+   "hebrew": "תִּשְׁעָה",
+   "singular": { "hebrew_letters": "תִסְעַה", "arabic": "تِسعة · ٩", "latin": "tis'a" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-10",
+   "topic": "numbers",
+   "hebrew": "עֲשָׂרָה",
+   "singular": { "hebrew_letters": "עַשַׁרַה", "arabic": "عَشَرة · ١٠", "latin": "'ashara" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-11",
+   "topic": "numbers",
+   "hebrew": "אַחַד עָשָׂר",
+   "singular": { "hebrew_letters": "אִחְדֶעַשׁ", "arabic": "إحدَعَش · ١١", "latin": "ihde'ash" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-12",
+   "topic": "numbers",
+   "hebrew": "שְׁנֵים עָשָׂר",
+   "singular": { "hebrew_letters": "תְנֶעַשׁ", "arabic": "تْنَعَش · ١٢", "latin": "tne'ash" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-13",
+   "topic": "numbers",
+   "hebrew": "שְׁלוֹשָׁה עָשָׂר",
+   "singular": { "hebrew_letters": "תַלַתַעֶשׁ", "arabic": "تَلَتَّعِش · ١٣", "latin": "talata'esh" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-14",
+   "topic": "numbers",
+   "hebrew": "אַרְבָּעָה עָשָׂר",
+   "singular": { "hebrew_letters": "אַרְבַּעתַעֶשׁ", "arabic": "أَربَعتَعِش · ١٤", "latin": "arba'ta'esh" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-15",
+   "topic": "numbers",
+   "hebrew": "חֲמִשָּׁה עָשָׂר",
+   "singular": { "hebrew_letters": "חַ׳מֶסְתַעֶשׁ", "arabic": "خَمِستَعِش · ١٥", "latin": "khamesta'esh" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-16",
+   "topic": "numbers",
+   "hebrew": "שִׁשָּׁה עָשָׂר",
+   "singular": { "hebrew_letters": "סִתַעֶשׁ", "arabic": "سِتَّعِش · ١٦", "latin": "sitta'esh" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-17",
+   "topic": "numbers",
+   "hebrew": "שִׁבְעָה עָשָׂר",
+   "singular": { "hebrew_letters": "סַבְּעַתַעֶשׁ", "arabic": "سَبعَتَعِش · ١٧", "latin": "sab'ata'esh" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-18",
+   "topic": "numbers",
+   "hebrew": "שְׁמוֹנָה עָשָׂר",
+   "singular": { "hebrew_letters": "תַמַנְתַעֶשׁ", "arabic": "تَمَنتَعِش · ١٨", "latin": "tamanta'esh" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-19",
+   "topic": "numbers",
+   "hebrew": "תִּשְׁעָה עָשָׂר",
+   "singular": { "hebrew_letters": "תִסְעַתַעֶשׁ", "arabic": "تِسعَتَعِش · ١٩", "latin": "tis'ata'esh" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "number-20",
+   "topic": "numbers",
+   "hebrew": "עֶשְׂרִים",
+   "singular": { "hebrew_letters": "עִשְׁרִין", "arabic": "عِشرين · ٢٠", "latin": "'ishrin" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "short-01",
+   "topic": "short",
+   "hebrew": "אַחַת (נְקֵבָה)",
+   "singular": { "hebrew_letters": "וַאחַדֶה", "arabic": "واحدة · ١", "latin": "wahade" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "short-02",
+   "topic": "short",
+   "hebrew": "שְׁתַּיִם (נְקֵבָה)",
+   "singular": { "hebrew_letters": "תִנְתֶין", "arabic": "تِنتين · ٢", "latin": "tintein" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "short-03",
+   "topic": "short",
+   "hebrew": "שְׁלוֹשָׁה (לִפְנֵי שֵׁם עֶצֶם)",
+   "singular": { "hebrew_letters": "תַ׳לַת׳", "arabic": "ثَلَث · ٣", "latin": "thalath" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "short-04",
+   "topic": "short",
+   "hebrew": "אַרְבָּעָה (לִפְנֵי שֵׁם עֶצֶם)",
+   "singular": { "hebrew_letters": "אַרְבַּע", "arabic": "أَربَع · ٤", "latin": "arba'" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "short-05",
+   "topic": "short",
+   "hebrew": "חֲמִשָּׁה (לִפְנֵי שֵׁם עֶצֶם)",
+   "singular": { "hebrew_letters": "חַ׳מְס", "arabic": "خَمس · ٥", "latin": "khams" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "short-06",
+   "topic": "short",
+   "hebrew": "שִׁשָּׁה (לִפְנֵי שֵׁם עֶצֶם)",
+   "singular": { "hebrew_letters": "סִתֶ", "arabic": "سِتّ · ٦", "latin": "sitt" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "short-07",
+   "topic": "short",
+   "hebrew": "שִׁבְעָה (לִפְנֵי שֵׁם עֶצֶם)",
+   "singular": { "hebrew_letters": "סַבַּע", "arabic": "سَبَع · ٧", "latin": "saba'" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "short-08",
+   "topic": "short",
+   "hebrew": "שְׁמוֹנָה (לִפְנֵי שֵׁם עֶצֶם)",
+   "singular": { "hebrew_letters": "תַמַן", "arabic": "تَمَن · ٨", "latin": "taman" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "short-09",
+   "topic": "short",
+   "hebrew": "תִּשְׁעָה (לִפְנֵי שֵׁם עֶצֶם)",
+   "singular": { "hebrew_letters": "תִסַע", "arabic": "تِسَع · ٩", "latin": "tisa'" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "short-10",
+   "topic": "short",
+   "hebrew": "עֲשָׂרָה (לִפְנֵי שֵׁם עֶצֶם)",
+   "singular": { "hebrew_letters": "עַשְׁר", "arabic": "عَشر · ١٠", "latin": "'ashr" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-30",
+   "topic": "big",
+   "hebrew": "שְׁלוֹשִׁים",
+   "singular": { "hebrew_letters": "תַלַאתִין", "arabic": "تَلاتين · ٣٠", "latin": "talatin" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-40",
+   "topic": "big",
+   "hebrew": "אַרְבָּעִים",
+   "singular": { "hebrew_letters": "אַרְבַּעִין", "arabic": "أَربَعين · ٤٠", "latin": "arba'in" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-50",
+   "topic": "big",
+   "hebrew": "חֲמִשִּׁים",
+   "singular": { "hebrew_letters": "חַ׳מְסִין", "arabic": "خَمسين · ٥٠", "latin": "khamsin" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-60",
+   "topic": "big",
+   "hebrew": "שִׁשִּׁים",
+   "singular": { "hebrew_letters": "סִתִין", "arabic": "سِتّين · ٦٠", "latin": "sittin" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-70",
+   "topic": "big",
+   "hebrew": "שִׁבְעִים",
+   "singular": { "hebrew_letters": "סַבְּעִין", "arabic": "سَبعين · ٧٠", "latin": "sab'in" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-80",
+   "topic": "big",
+   "hebrew": "שְׁמוֹנִים",
+   "singular": { "hebrew_letters": "תַמַנִין", "arabic": "تَمَنين · ٨٠", "latin": "tamanin" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-90",
+   "topic": "big",
+   "hebrew": "תִּשְׁעִים",
+   "singular": { "hebrew_letters": "תִסְעִין", "arabic": "تِسعين · ٩٠", "latin": "tis'in" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-100",
+   "topic": "big",
+   "hebrew": "מֵאָה",
+   "singular": { "hebrew_letters": "מִיֶה", "arabic": "مِيّة · ١٠٠", "latin": "miyye" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-200",
+   "topic": "big",
+   "hebrew": "מָאתַיִם",
+   "singular": { "hebrew_letters": "מִיתֶין", "arabic": "ميتين · ٢٠٠", "latin": "mitein" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-300",
+   "topic": "big",
+   "hebrew": "שְׁלוֹשׁ מֵאוֹת",
+   "singular": { "hebrew_letters": "תַלַת מִיֶה", "arabic": "تَلَت مِيّة · ٣٠٠", "latin": "talat miyye" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-400",
+   "topic": "big",
+   "hebrew": "אַרְבַּע מֵאוֹת",
+   "singular": { "hebrew_letters": "אַרְבַּע מִיֶה", "arabic": "أَربَع مِيّة · ٤٠٠", "latin": "arba' miyye" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-500",
+   "topic": "big",
+   "hebrew": "חֲמֵשׁ מֵאוֹת",
+   "singular": { "hebrew_letters": "חַ׳מְס מִיֶה", "arabic": "خَمس مِيّة · ٥٠٠", "latin": "khams miyye" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-600",
+   "topic": "big",
+   "hebrew": "שֵׁשׁ מֵאוֹת",
+   "singular": { "hebrew_letters": "סִת מִיֶה", "arabic": "سِتّ مِيّة · ٦٠٠", "latin": "sitt miyye" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-700",
+   "topic": "big",
+   "hebrew": "שְׁבַע מֵאוֹת",
+   "singular": { "hebrew_letters": "סַבַּע מִיֶה", "arabic": "سَبَع مِيّة · ٧٠٠", "latin": "saba' miyye" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-800",
+   "topic": "big",
+   "hebrew": "שְׁמוֹנֶה מֵאוֹת",
+   "singular": { "hebrew_letters": "תַמַן מִיֶה", "arabic": "تَمَن مِيّة · ٨٠٠", "latin": "taman miyye" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-900",
+   "topic": "big",
+   "hebrew": "תְּשַׁע מֵאוֹת",
+   "singular": { "hebrew_letters": "תִסַע מִיֶה", "arabic": "تِسَع مِيّة · ٩٠٠", "latin": "tisa' miyye" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-1000",
+   "topic": "big",
+   "hebrew": "אֶלֶף",
+   "singular": { "hebrew_letters": "אַלְף", "arabic": "أَلف · ١٠٠٠", "latin": "alf" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-2000",
+   "topic": "big",
+   "hebrew": "אַלְפַּיִם",
+   "singular": { "hebrew_letters": "אַלְפֶין", "arabic": "أَلفين · ٢٠٠٠", "latin": "alfein" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-3000",
+   "topic": "big",
+   "hebrew": "שְׁלוֹשֶׁת אֲלָפִים",
+   "singular": { "hebrew_letters": "תַלַאתֶת אַאלַאף", "arabic": "تَلاتِت آلاف · ٣٠٠٠", "latin": "talatet alaf" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-4000",
+   "topic": "big",
+   "hebrew": "אַרְבַּעַת אֲלָפִים",
+   "singular": { "hebrew_letters": "אַרְבַּעַת אַאלַאף", "arabic": "أَربَعَت آلاف · ٤٠٠٠", "latin": "arba'at alaf" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-5000",
+   "topic": "big",
+   "hebrew": "חֲמֵשֶׁת אֲלָפִים",
+   "singular": { "hebrew_letters": "חַ׳מְסַת אַאלַאף", "arabic": "خَمسَت آلاف · ٥٠٠٠", "latin": "khamsat alaf" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-6000",
+   "topic": "big",
+   "hebrew": "שֵׁשֶׁת אֲלָפִים",
+   "singular": { "hebrew_letters": "סִתֶת אַאלַאף", "arabic": "سِتِّت آلاف · ٦٠٠٠", "latin": "sittet alaf" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-7000",
+   "topic": "big",
+   "hebrew": "שִׁבְעַת אֲלָפִים",
+   "singular": { "hebrew_letters": "סַבַּעַת אַאלַאף", "arabic": "سَبَعَت آلاف · ٧٠٠٠", "latin": "saba'at alaf" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-8000",
+   "topic": "big",
+   "hebrew": "שְׁמוֹנַת אֲלָפִים",
+   "singular": { "hebrew_letters": "תַמַנת אַאלַאף", "arabic": "تَمَنت آلاف · ٨٠٠٠", "latin": "tamant alaf" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-9000",
+   "topic": "big",
+   "hebrew": "תִּשְׁעַת אֲלָפִים",
+   "singular": { "hebrew_letters": "תִסְעַת אַאלַאף", "arabic": "تِسعَت آلاف · ٩٠٠٠", "latin": "tis'at alaf" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "big-10000",
+   "topic": "big",
+   "hebrew": "עֲשֶׂרֶת אֲלָפִים",
+   "singular": { "hebrew_letters": "עַשְׁרַת אַאלַאף", "arabic": "عَشرَت آلاف · ١٠٠٠٠", "latin": "'ashrat alaf" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-01",
+   "topic": "ordinals",
+   "hebrew": "רִאשׁוֹן",
+   "singular": { "hebrew_letters": "אַוַל", "arabic": "أَوَّل", "latin": "awwal" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-01-f",
+   "topic": "ordinals",
+   "hebrew": "רִאשׁוֹנָה",
+   "singular": { "hebrew_letters": "אוּלַא", "arabic": "أولى", "latin": "ula" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-02",
+   "topic": "ordinals",
+   "hebrew": "שֵׁנִי",
+   "singular": { "hebrew_letters": "תַאנִי", "arabic": "تاني", "latin": "tani" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-02-f",
+   "topic": "ordinals",
+   "hebrew": "שְׁנִיָּה",
+   "singular": { "hebrew_letters": "תַאנְיֶה", "arabic": "تانية", "latin": "tanye" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-03",
+   "topic": "ordinals",
+   "hebrew": "שְׁלִישִׁי",
+   "singular": { "hebrew_letters": "תַאלֶת", "arabic": "تالِت", "latin": "talet" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-03-f",
+   "topic": "ordinals",
+   "hebrew": "שְׁלִישִׁית",
+   "singular": { "hebrew_letters": "תַאלְתֶה", "arabic": "تالتة", "latin": "talte" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-04",
+   "topic": "ordinals",
+   "hebrew": "רְבִיעִי",
+   "singular": { "hebrew_letters": "רַאבֶּע", "arabic": "رابِع", "latin": "rabe'" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-04-f",
+   "topic": "ordinals",
+   "hebrew": "רְבִיעִית",
+   "singular": { "hebrew_letters": "רַאבְּעַה", "arabic": "رابعة", "latin": "rab'a" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-05",
+   "topic": "ordinals",
+   "hebrew": "חֲמִישִׁי",
+   "singular": { "hebrew_letters": "חַ׳אמֶס", "arabic": "خامِس", "latin": "khames" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-05-f",
+   "topic": "ordinals",
+   "hebrew": "חֲמִישִׁית",
+   "singular": { "hebrew_letters": "חַ׳אמְסֶה", "arabic": "خامسة", "latin": "khamse" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-06",
+   "topic": "ordinals",
+   "hebrew": "שִׁשִּׁי",
+   "singular": { "hebrew_letters": "סַאדֶס", "arabic": "سادِس", "latin": "sades" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-06-f",
+   "topic": "ordinals",
+   "hebrew": "שִׁשִּׁית",
+   "singular": { "hebrew_letters": "סַאדְסֶה", "arabic": "سادسة", "latin": "sadse" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-07",
+   "topic": "ordinals",
+   "hebrew": "שְׁבִיעִי",
+   "singular": { "hebrew_letters": "סַאבֶּע", "arabic": "سابِع", "latin": "sabe'" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-07-f",
+   "topic": "ordinals",
+   "hebrew": "שְׁבִיעִית",
+   "singular": { "hebrew_letters": "סַאבְּעַה", "arabic": "سابعة", "latin": "sab'a" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-08",
+   "topic": "ordinals",
+   "hebrew": "שְׁמִינִי",
+   "singular": { "hebrew_letters": "תַאמֶן", "arabic": "تامِن", "latin": "tamen" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-08-f",
+   "topic": "ordinals",
+   "hebrew": "שְׁמִינִית",
+   "singular": { "hebrew_letters": "תַאמְנֶה", "arabic": "تامنة", "latin": "tamne" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-09",
+   "topic": "ordinals",
+   "hebrew": "תְּשִׁיעִי",
+   "singular": { "hebrew_letters": "תַאסֶע", "arabic": "تاسِع", "latin": "tase'" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-09-f",
+   "topic": "ordinals",
+   "hebrew": "תְּשִׁיעִית",
+   "singular": { "hebrew_letters": "תַאסְעַה", "arabic": "تاسعة", "latin": "tas'a" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-10",
+   "topic": "ordinals",
+   "hebrew": "עֲשִׂירִי",
+   "singular": { "hebrew_letters": "עַאשֶׁר", "arabic": "عاشِر", "latin": "'asher" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "ordinal-10-f",
+   "topic": "ordinals",
+   "hebrew": "עֲשִׂירִית",
+   "singular": { "hebrew_letters": "עַאשְׁרַה", "arabic": "عاشرة", "latin": "'ashra" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-01",
+   "topic": "times",
+   "hebrew": "פַּעַם",
+   "singular": { "hebrew_letters": "מַרַה", "arabic": "مَرّة", "latin": "marra" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-02",
+   "topic": "times",
+   "hebrew": "פַּעַם רִאשׁוֹנָה",
+   "singular": {
+    "hebrew_letters": "אַוַל מַרַה",
+    "arabic": "أَوَّل مَرّة",
+    "latin": "awwal marra",
+    "also": [
+     { "hebrew_letters": "מַרַה אוּלַא", "arabic": "مَرّة أولى", "latin": "marra ula" }
+    ]
+   },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-03",
+   "topic": "times",
+   "hebrew": "פַּעַם אַחֲרוֹנָה",
+   "singular": { "hebrew_letters": "אַאחֶ׳ר מַרַה", "arabic": "آخِر مَرّة", "latin": "akher marra" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-04",
+   "topic": "times",
+   "hebrew": "פַּעַם אַחֶרֶת",
+   "singular": {
+    "hebrew_letters": "מַרַה אֻחְ׳רַא",
+    "arabic": "مَرّة أُخرى",
+    "latin": "marra ukhra",
+    "also": [
+     { "hebrew_letters": "מַרַה תַאנְיֶה", "arabic": "مَرّة تانية", "latin": "marra tanye" }
+    ]
+   },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-05",
+   "topic": "times",
+   "hebrew": "פַּעַם קוֹדֶמֶת",
+   "singular": { "hebrew_letters": "הַדִיכּ אֶל-מַרַה", "arabic": "هَديك المَرّة", "latin": "hadik el-marra" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-06",
+   "topic": "times",
+   "hebrew": "פַּעַם הַבָּאָה",
+   "singular": { "hebrew_letters": "מַרַה אֶל-גַ׳איֶה", "arabic": "مَرّة الجاية", "latin": "marra el-jaye" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-07",
+   "topic": "times",
+   "hebrew": "עוֹד פַּעַם",
+   "singular": { "hebrew_letters": "כַּמַאן מַרַה", "arabic": "كَمان مَرّة", "latin": "kaman marra" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-08",
+   "topic": "times",
+   "hebrew": "תּוֹר",
+   "singular": { "hebrew_letters": "דוֹר", "arabic": "دور", "latin": "dor" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-09",
+   "topic": "times",
+   "hebrew": "שְׁאָר",
+   "singular": { "hebrew_letters": "בַּאקִי", "arabic": "باقي", "latin": "baki" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-10",
+   "topic": "times",
+   "hebrew": "פּוֹעֵל",
+   "singular": { "hebrew_letters": "עַאמֶל", "arabic": "عامِل", "latin": "'amel" },
+   "plural": {
+    "hebrew": "פּוֹעֲלִים",
+    "hebrew_letters": "עֻמַאל",
+    "arabic": "عُمّال",
+    "latin": "'ummal"
+   },
+   "note": ""
+  },
+  {
+   "id": "times-11",
+   "topic": "times",
+   "hebrew": "אֲחוֹרָה",
+   "singular": { "hebrew_letters": "לַוַרַא", "arabic": "لَوَرا", "latin": "lawara" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-12",
+   "topic": "times",
+   "hebrew": "בְּלִי",
+   "singular": { "hebrew_letters": "בִּדוּן", "arabic": "بِدون", "latin": "bidun" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-13",
+   "topic": "times",
+   "hebrew": "שׁוֹמֵר",
+   "singular": { "hebrew_letters": "חַארֶס", "arabic": "حارِس", "latin": "hares" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-14",
+   "topic": "times",
+   "hebrew": "אֲנִי רוֹצֶה לִרְאוֹת",
+   "singular": { "hebrew_letters": "בִּדִי אַשׁוּף", "arabic": "بِدّي أَشوف", "latin": "biddi ashuf" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-15",
+   "topic": "times",
+   "hebrew": "לֹא יִקְרֶה",
+   "singular": { "hebrew_letters": "בִּיצִירֶשׁ", "arabic": "بيصيرِش", "latin": "bisiresh" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-16",
+   "topic": "times",
+   "hebrew": "מַבְטִיחַ לְךָ",
+   "singular": { "hebrew_letters": "בַּוְעַדַכּ", "arabic": "بَوعَدَك", "latin": "baw'adak" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-17",
+   "topic": "times",
+   "hebrew": "קָרָה",
+   "singular": { "hebrew_letters": "צַאר", "arabic": "صار", "latin": "sar" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-18",
+   "topic": "times",
+   "hebrew": "נָכוֹן",
+   "singular": { "hebrew_letters": "צַח", "arabic": "صَحّ", "latin": "sahh" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-19",
+   "topic": "times",
+   "hebrew": "מוּבָן",
+   "singular": { "hebrew_letters": "מַפְהוּם", "arabic": "مَفهوم", "latin": "mafhum" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-20",
+   "topic": "times",
+   "hebrew": "קָפֶה (מַשְׁקֶה)",
+   "singular": { "hebrew_letters": "קַהְוֶה", "arabic": "قَهوة", "latin": "kahwe" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-21",
+   "topic": "times",
+   "hebrew": "בְּעָיָה",
+   "singular": { "hebrew_letters": "מֻשְׁכִּלֶה", "arabic": "مُشكِلة", "latin": "mushkile" },
+   "plural": {
+    "hebrew": "בְּעָיוֹת",
+    "hebrew_letters": "מַשַׁאכֶּל",
+    "arabic": "مَشاكِل",
+    "latin": "mashakel"
+   },
+   "note": ""
+  },
+  {
+   "id": "times-22",
+   "topic": "times",
+   "hebrew": "קָשֶׁה",
+   "singular": { "hebrew_letters": "צַעֶבּ", "arabic": "صَعِب", "latin": "sa'eb" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-23",
+   "topic": "times",
+   "hebrew": "בָּא",
+   "singular": { "hebrew_letters": "גַ׳אי", "arabic": "جاي", "latin": "jay" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-24",
+   "topic": "times",
+   "hebrew": "טוֹב",
+   "singular": { "hebrew_letters": "מְנִיח", "arabic": "مْنيح", "latin": "mnih" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "times-25",
+   "topic": "times",
+   "hebrew": "כַּמָּה",
+   "singular": { "hebrew_letters": "קַדֶישׁ", "arabic": "قَدّيش", "latin": "kaddesh" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "weapons-01",
+   "topic": "weapons",
+   "hebrew": "סַכִּין",
+   "singular": { "hebrew_letters": "סִכִּינֶה", "arabic": "سكينة", "latin": "sikkine" },
+   "plural": {
+    "hebrew": "סַכִּינִים",
+    "hebrew_letters": "סַכַּאכִּין",
+    "arabic": "سكاكين",
+    "latin": "sakakin"
+   },
+   "note": ""
+  },
+  {
+   "id": "noun-07",
+   "topic": "weapons",
+   "hebrew": "נֶשֶׁק",
+   "singular": { "hebrew_letters": "צְלַאח", "arabic": "سلاح", "latin": "slah" },
+   "plural": {
+    "hebrew": "כְּלֵי נֶשֶׁק",
+    "hebrew_letters": "אַצְלִיחַה",
+    "arabic": "أسلحة",
+    "latin": "asliha"
+   },
+   "note": ""
+  },
+  {
+   "id": "weapons-02",
+   "topic": "weapons",
+   "hebrew": "חָמוּשׁ",
+   "singular": { "hebrew_letters": "מְצַלַח", "arabic": "مسلح", "latin": "msallah" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "weapons-03",
+   "topic": "weapons",
+   "hebrew": "אֶקְדָּח",
+   "singular": { "hebrew_letters": "מְסַדַס", "arabic": "مسدس", "latin": "msaddas" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "weapons-04",
+   "topic": "weapons",
+   "hebrew": "רוֹבֶה",
+   "singular": { "hebrew_letters": "בַּרוּדִי", "arabic": "بارودة", "latin": "barude" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "weapons-05",
+   "topic": "weapons",
+   "hebrew": "קַרְלוֹ",
+   "singular": { "hebrew_letters": "קַרלוֹ", "arabic": "كارلو", "latin": "karlo" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "weapons-06",
+   "topic": "weapons",
+   "hebrew": "קָלָצְ׳נִיקוֹב",
+   "singular": { "hebrew_letters": "קְלַשֶׁן", "arabic": "كلاشن", "latin": "klashen" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "weapons-07",
+   "topic": "weapons",
+   "hebrew": "אֶבֶן",
+   "singular": { "hebrew_letters": "חַגַ׳רָה", "arabic": "حجرة", "latin": "hajara" },
+   "plural": {
+    "hebrew": "אֲבָנִים",
+    "hebrew_letters": "אַחְגַ׳אר",
+    "arabic": "أحجار",
+    "latin": "ahjar"
+   },
+   "note": ""
+  },
+  {
+   "id": "weapons-08",
+   "topic": "weapons",
+   "hebrew": "אֶבֶן (בְּאֹפֶן כְּלָלִי)",
+   "singular": { "hebrew_letters": "חַגַ׳ר", "arabic": "حجر", "latin": "hajar" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "weapons-09",
+   "topic": "weapons",
+   "hebrew": "בַּקְבּוּק",
+   "singular": { "hebrew_letters": "קַנִינֶה", "arabic": "قنينة", "latin": "qannine" },
+   "plural": {
+    "hebrew": "בַּקְבּוּקִים",
+    "hebrew_letters": "קַנַאאֶ׳ן",
+    "arabic": "قنائن",
+    "latin": "qana'en"
+   },
+   "note": ""
+  },
+  {
+   "id": "weapons-10",
+   "topic": "weapons",
+   "hebrew": "בַּקְבּוּק תַּבְעֵרָה (בקת״ב)",
+   "singular": { "hebrew_letters": "קַנִינֶת מוֹלוֹטוֹב", "arabic": "قنينة مولوتوف", "latin": "qanninet molotov" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "weapons-11",
+   "topic": "weapons",
+   "hebrew": "פִּיצוּץ",
+   "singular": { "hebrew_letters": "אִנְפִגַ׳אר", "arabic": "انفجار", "latin": "infijar" },
+   "plural": {
+    "hebrew": "פִּיצוּצִים",
+    "hebrew_letters": "אִנְפִגַ׳רָאת",
+    "arabic": "انفجارات",
+    "latin": "infijarat"
+   },
+   "note": ""
+  },
+  {
+   "id": "weapons-12",
+   "topic": "weapons",
+   "hebrew": "מִטְעָן",
+   "singular": { "hebrew_letters": "עֻבְּוֶה", "arabic": "عبوة", "latin": "'ubwe" },
+   "plural": {
+    "hebrew": "מִטְעָנִים",
+    "hebrew_letters": "עֻבְּוַאת",
+    "arabic": "عبوات",
+    "latin": "'ubwat"
+   },
+   "note": ""
+  },
+  {
+   "id": "weapons-13",
+   "topic": "weapons",
+   "hebrew": "חׇמְרֵי נֶפֶץ",
+   "singular": { "hebrew_letters": "מֻתַפַגִ׳ירָאת", "arabic": "متفجرات", "latin": "mutafajjirat" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "weapons-14",
+   "topic": "weapons",
+   "hebrew": "כַּדּוּר (שֶׁל נֶשֶׁק)",
+   "singular": { "hebrew_letters": "רַצָאצֶה", "arabic": "رصاصة", "latin": "rasase" },
+   "plural": {
+    "hebrew": "כַּדּוּרִים (שֶׁל נֶשֶׁק)",
+    "hebrew_letters": "רָצָאצָאת",
+    "arabic": "رصاصات",
+    "latin": "rasasat"
+   },
+   "note": ""
+  },
+  {
+   "id": "people-01",
+   "topic": "people",
+   "hebrew": "אֶזְרָח",
+   "singular": { "hebrew_letters": "מֻוָטֶן", "arabic": "مواطن", "latin": "muwaten" },
+   "plural": {
+    "hebrew": "אֶזְרָחִים",
+    "hebrew_letters": "מֻוָטְנִין",
+    "arabic": "مواطنين",
+    "latin": "muwatnin"
+   },
+   "note": ""
+  },
+  {
+   "id": "people-02",
+   "topic": "people",
+   "hebrew": "שׁוֹטֵר",
+   "singular": { "hebrew_letters": "שֻׁרְטִי", "arabic": "شرطي", "latin": "shurti" },
+   "plural": {
+    "hebrew": "שׁוֹטְרִים",
+    "hebrew_letters": "שֻׁרְטִיִין",
+    "arabic": "شرطيين",
+    "latin": "shurtiyyin"
+   },
+   "note": ""
+  },
+  {
+   "id": "people-03",
+   "topic": "people",
+   "hebrew": "חַיָּל",
+   "singular": { "hebrew_letters": "גֻ׳נְדִי", "arabic": "جندي", "latin": "jundi" },
+   "plural": {
+    "hebrew": "חַיָּלִים",
+    "hebrew_letters": "גֻ׳נוּד",
+    "arabic": "جنود",
+    "latin": "junud"
+   },
+   "note": ""
+  },
+  {
+   "id": "people-04",
+   "topic": "people",
+   "hebrew": "חַיֶּלֶת",
+   "singular": { "hebrew_letters": "גֻ׳נְדִיֶה", "arabic": "جندية", "latin": "jundiyye" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "people-05",
+   "topic": "people",
+   "hebrew": "חַבְּלָן",
+   "singular": { "hebrew_letters": "חַ׳בִּיר מֻתַפַגִ׳ירָאת", "arabic": "خبير متفجرات", "latin": "khabir mutafajjirat" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "people-06",
+   "topic": "people",
+   "hebrew": "מְחַבֵּל",
+   "singular": { "hebrew_letters": "מְחַ׳רֶבּ", "arabic": "مخرب", "latin": "mkharreb" },
+   "plural": {
+    "hebrew": "מְחַבְּלִים",
+    "hebrew_letters": "מֻחַ׳רִבִּין",
+    "arabic": "مخربين",
+    "latin": "mukharribin"
+   },
+   "note": "יש להבדיל ממֻחָרֶבּ (לוחם)"
+  },
+  {
+   "id": "people-07",
+   "topic": "people",
+   "hebrew": "לוֹחֵם (לֹא מְחַבֵּל!)",
+   "singular": { "hebrew_letters": "מֻחָרֶבּ", "arabic": "محارب", "latin": "muhareb" },
+   "plural": null,
+   "note": "התרגום נוסף על ידי Claude; במקור: יש להבדיל בינו לבין מְחַ׳רֶבּ"
+  },
+  {
+   "id": "people-08",
+   "topic": "people",
+   "hebrew": "הָרוּג (עַל רֶקַע גִּ׳יהָאד)",
+   "singular": { "hebrew_letters": "שַׁהִיד", "arabic": "شهيد", "latin": "shahid" },
+   "plural": {
+    "hebrew": "הֲרוּגִים (עַל רֶקַע גִּ׳יהָאד)",
+    "hebrew_letters": "שֻׁהַדַאא׳",
+    "arabic": "شهداء",
+    "latin": "shuhada'"
+   },
+   "note": ""
+  },
+  {
+   "id": "people-09",
+   "topic": "people",
+   "hebrew": "פָּעִיל",
+   "singular": { "hebrew_letters": "נַשִׁיט", "arabic": "نشيط", "latin": "nashit" },
+   "plural": {
+    "hebrew": "פְּעִילִים",
+    "hebrew_letters": "נַשִׁיטִין",
+    "arabic": "نشيطين",
+    "latin": "nashitin"
+   },
+   "note": ""
+  },
+  {
+   "id": "people-10",
+   "topic": "people",
+   "hebrew": "אָסִיר",
+   "singular": { "hebrew_letters": "אַסִיר", "arabic": "أسير", "latin": "asir" },
+   "plural": {
+    "hebrew": "אֲסִירִים",
+    "hebrew_letters": "אַסְרַאא׳",
+    "arabic": "أسراء",
+    "latin": "asra'"
+   },
+   "note": ""
+  },
+  {
+   "id": "people-11",
+   "topic": "people",
+   "hebrew": "כֶּלֶא",
+   "singular": {
+    "hebrew_letters": "חַבֶּס",
+    "arabic": "حبس",
+    "latin": "habes",
+    "also": [
+     { "hebrew_letters": "סִגֶ׳ן", "arabic": "سجن", "latin": "sijen" }
+    ]
+   },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "people-12",
+   "topic": "people",
+   "hebrew": "כָּלוּא",
+   "singular": {
+    "hebrew_letters": "מַחְבּוּס",
+    "arabic": "محبوس",
+    "latin": "mahbus",
+    "also": [
+     { "hebrew_letters": "מַסְג׳וּן", "arabic": "مسجون", "latin": "masjun" }
+    ]
+   },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "people-13",
+   "topic": "people",
+   "hebrew": "רְעוּל פָּנִים",
+   "singular": { "hebrew_letters": "מֻלַתַ׳ם", "arabic": "ملثم", "latin": "mulaththam" },
+   "plural": {
+    "hebrew": "רְעוּלֵי פָּנִים",
+    "hebrew_letters": "מֻלַתַ׳מִין",
+    "arabic": "ملثمين",
+    "latin": "mulaththamin"
+   },
+   "note": ""
+  },
+  {
+   "id": "actions-01",
+   "topic": "actions",
+   "hebrew": "פִּגּוּעַ / נִתּוּחַ",
+   "singular": { "hebrew_letters": "עַמַלִיֶה", "arabic": "عملية", "latin": "'amaliyye" },
+   "plural": {
+    "hebrew": "פִּגּוּעִים / נִתּוּחִים",
+    "hebrew_letters": "עַמַלִיַאת",
+    "arabic": "عمليات",
+    "latin": "'amaliyyat"
+   },
+   "note": ""
+  },
+  {
+   "id": "actions-02",
+   "topic": "actions",
+   "hebrew": "יְרִי",
+   "singular": { "hebrew_letters": "טַחְ׳טַחֶ׳ה", "arabic": "طخطخة", "latin": "takhtakha" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "actions-03",
+   "topic": "actions",
+   "hebrew": "דְּקִירָה",
+   "singular": { "hebrew_letters": "טַעְן", "arabic": "طعن", "latin": "ta'n" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "actions-04",
+   "topic": "actions",
+   "hebrew": "הִסְתַּנְּנוּת / חֲדִירָה",
+   "singular": { "hebrew_letters": "תַסַלֹל", "arabic": "تسلل", "latin": "tasallol" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "actions-05",
+   "topic": "actions",
+   "hebrew": "פְּרוֹבוֹקַצְיָה",
+   "singular": { "hebrew_letters": "אִסתִפְזַאז", "arabic": "استفزاز", "latin": "istifzaz" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "actions-06",
+   "topic": "actions",
+   "hebrew": "הַצָּגָה",
+   "singular": { "hebrew_letters": "מַסְרָחִיֶה", "arabic": "مسرحية", "latin": "masrahiyye" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "actions-07",
+   "topic": "actions",
+   "hebrew": "מַעֲצָר",
+   "singular": { "hebrew_letters": "אִעְתִקַאל", "arabic": "اعتقال", "latin": "i'tiqal" },
+   "plural": {
+    "hebrew": "מַעֲצָרִים",
+    "hebrew_letters": "אִעְתִקַאלַאת",
+    "arabic": "اعتقالات",
+    "latin": "i'tiqalat"
+   },
+   "note": ""
+  },
+  {
+   "id": "general-01",
+   "topic": "general",
+   "hebrew": "מַחְסוֹם",
+   "singular": { "hebrew_letters": "חַאגֶ׳ז", "arabic": "حاجز", "latin": "hajez" },
+   "plural": {
+    "hebrew": "מַחְסוֹמִים",
+    "hebrew_letters": "חַוַאגֶ׳ז",
+    "arabic": "حواجز",
+    "latin": "hawajez"
+   },
+   "note": ""
+  },
+  {
+   "id": "general-02",
+   "topic": "general",
+   "hebrew": "כֹּחַ",
+   "singular": { "hebrew_letters": "קֻוֶה", "arabic": "قوة", "latin": "quwwe" },
+   "plural": {
+    "hebrew": "כֹּחוֹת",
+    "hebrew_letters": "קֻוַאת",
+    "arabic": "قوات",
+    "latin": "quwwat"
+   },
+   "note": ""
+  },
+  {
+   "id": "general-03",
+   "topic": "general",
+   "hebrew": "הָאֲדָמוֹת הַכְּבוּשׁוֹת",
+   "singular": { "hebrew_letters": "אֶל-מַנַאתֶק אֶל-מֻחְתַלַה", "arabic": "المناطق المحتلة", "latin": "el-manateq el-muhtalle" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "noun-08",
+   "topic": "general",
+   "hebrew": "מַחֲנֶה צְבָאִי / בָּסִיס צְבָאִי",
+   "singular": { "hebrew_letters": "מְעַסְכַּר", "arabic": "معسكر", "latin": "m'askar" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "crime-01",
+   "topic": "crime",
+   "hebrew": "גַּנָּב",
+   "singular": { "hebrew_letters": "חַרַאמִי", "arabic": "حرامي", "latin": "harami" },
+   "plural": {
+    "hebrew": "גַּנָּבִים",
+    "hebrew_letters": "חַרַאמִיִין",
+    "arabic": "حراميين",
+    "latin": "haramiyyin"
+   },
+   "note": ""
+  },
+  {
+   "id": "crime-02",
+   "topic": "crime",
+   "hebrew": "טֵרוֹר",
+   "singular": { "hebrew_letters": "אִרְהַאבּ", "arabic": "إرهاب", "latin": "irhab" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "crime-03",
+   "topic": "crime",
+   "hebrew": "טֵרוֹרִיסְט",
+   "singular": { "hebrew_letters": "אִרְהַאבִּי", "arabic": "إرهابي", "latin": "irhabi" },
+   "plural": {
+    "hebrew": "טֵרוֹרִיסְטִים",
+    "hebrew_letters": "אִרְהַאבִּיִין",
+    "arabic": "إرهابيين",
+    "latin": "irhabiyyin"
+   },
+   "note": ""
+  },
+  {
+   "id": "crime-04",
+   "topic": "crime",
+   "hebrew": "הַפְגָּנָה / תַּהֲלוּכָה",
+   "singular": { "hebrew_letters": "מֻזַאהַרָה", "arabic": "مظاهرة", "latin": "muzahara" },
+   "plural": {
+    "hebrew": "הַפְגָּנוֹת / תַּהֲלוּכוֹת",
+    "hebrew_letters": "מֻזַאהַרָאת",
+    "arabic": "مظاهرات",
+    "latin": "muzaharat"
+   },
+   "note": ""
+  },
+  {
+   "id": "crime-05",
+   "topic": "crime",
+   "hebrew": "רֶצַח / חִסּוּל",
+   "singular": { "hebrew_letters": "אִעְ׳תִיַאל", "arabic": "اغتيال", "latin": "ightiyal" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "crime-06",
+   "topic": "crime",
+   "hebrew": "אֹנֶס",
+   "singular": { "hebrew_letters": "אִעְ׳תִצָאבּ", "arabic": "اغتصاب", "latin": "ightisab" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "crime-07",
+   "topic": "crime",
+   "hebrew": "פֶּשַׁע",
+   "singular": { "hebrew_letters": "גַ׳רִימֶה", "arabic": "جريمة", "latin": "jarime" },
+   "plural": {
+    "hebrew": "פְּשָׁעִים",
+    "hebrew_letters": "גַ׳רָאאֶ׳ם",
+    "arabic": "جرائم",
+    "latin": "jara'em"
+   },
+   "note": ""
+  },
+  {
+   "id": "crime-08",
+   "topic": "crime",
+   "hebrew": "רֶכֶב גָּנוּב",
+   "singular": { "hebrew_letters": "סַיַארַה מַסְרוּקַה", "arabic": "سيارة مسروقة", "latin": "sayyara masruqa" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "crime-09",
+   "topic": "crime",
+   "hebrew": "רֶכֶב שֶׁהוּרַד מֵהַכְּבִישׁ",
+   "singular": { "hebrew_letters": "מַשְׁטוּבַּה", "arabic": "مشطوبة", "latin": "mashtuba" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "crime-10",
+   "topic": "crime",
+   "hebrew": "רֶכֶב עִם רִשּׁוּי",
+   "singular": { "hebrew_letters": "מְרַחַ׳צַה", "arabic": "مرخصة", "latin": "mrakhkhasa" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "crime-11",
+   "topic": "crime",
+   "hebrew": "סַמִּים",
+   "singular": { "hebrew_letters": "מֻחַ׳אדַרָאת", "arabic": "مخدرات", "latin": "mukhaddarat" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "orgs-01",
+   "topic": "orgs",
+   "hebrew": "מִשְׁטָרָה",
+   "singular": { "hebrew_letters": "שֻׁרְטָה", "arabic": "شرطة", "latin": "shurta" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "orgs-02",
+   "topic": "orgs",
+   "hebrew": "צָבָא",
+   "singular": { "hebrew_letters": "גֶ׳ישׁ", "arabic": "جيش", "latin": "jeish" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "orgs-03",
+   "topic": "orgs",
+   "hebrew": "רש״פ (הָרָשׁוּת הַפָלַסְטִינִית)",
+   "singular": { "hebrew_letters": "סֻלְטָה", "arabic": "سلطة", "latin": "sulta" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "orgs-04",
+   "topic": "orgs",
+   "hebrew": "חמא״ס (מִלּוּלִית: הִתְנַגְּדוּת)",
+   "singular": { "hebrew_letters": "מֻקַאוַמֶה", "arabic": "مقاومة", "latin": "muqawame" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "orgs-05",
+   "topic": "orgs",
+   "hebrew": "מת״ק",
+   "singular": { "hebrew_letters": "אִרְתִבָּאט", "arabic": "ارتباط", "latin": "irtibat" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "orgs-06",
+   "topic": "orgs",
+   "hebrew": "מִשְׂרָד מֶמְשַׁלְתִּי",
+   "singular": { "hebrew_letters": "וִזַארָה", "arabic": "وزارة", "latin": "wizara" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "orgs-07",
+   "topic": "orgs",
+   "hebrew": "שב״כ",
+   "singular": { "hebrew_letters": "מֻחַ׳אבַּרָאת", "arabic": "مخابرات", "latin": "mukhabarat" },
+   "plural": null,
+   "note": ""
+  },
+  {
+   "id": "orgs-08",
+   "topic": "orgs",
+   "hebrew": "רַכַּז שב״כ",
+   "singular": { "hebrew_letters": "קֶפְּטֶן מֻחַ׳אבַּרָאת", "arabic": "كابتن مخابرات", "latin": "kepten mukhabarat" },
+   "plural": null,
+   "note": ""
+  }
+ ]
+}

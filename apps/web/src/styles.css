@@ -443,3 +443,31 @@
   .print-sheet .big { font-size: 14pt; }
   .print-sheet tr { break-inside: avoid; }
 }
+
+/* ---------- endings (הטיות): one row per person ---------- */
+.end-rows { margin-top: 18px; }
+.end-row { display: grid; grid-template-columns: 116px 64px minmax(0, 1fr); align-items: center; gap: 4px 12px;
+           padding: 8px 0; border-bottom: 1px solid var(--line); }
+.end-who { display: flex; flex-direction: column; line-height: 1.35; }
+.end-who .of { font-size: var(--fs-lg); font-weight: 700; }
+.end-who .sub { color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+.end-suffix { color: var(--accent); font-size: 24px; text-align: center; white-space: nowrap; }
+.end-field { grid-column: 3; width: 100%; min-width: 0; min-height: var(--tap); padding: 4px 12px; border: 1px solid var(--line);
+             border-radius: 10px; background: var(--field); color: var(--ink); font-size: 24px; line-height: 1.5;
+             scroll-margin-block: 20px 320px; }
+.end-field:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.end-row.exact .end-field { background: var(--accent-soft); border-color: var(--got-line); }
+.end-row.letters .end-field { background: var(--warn-soft); border-color: var(--almost-line); }
+.end-row.wrong .end-field { background: var(--rec-soft); border-color: var(--miss-line); }
+.end-answer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+.end-answer .he { color: var(--accent); font-size: var(--fs-lg); }
+.end-answer .lat { color: var(--muted); font-size: var(--fs-sm); }
+.end-answer .verdict { font-size: var(--fs-sm); font-weight: 600; }
+.end-row.exact .verdict { color: var(--accent); }
+.end-row.letters .verdict { color: var(--warn); }
+.end-row.wrong .verdict { color: var(--rec); }
+.end-keyboard { position: sticky; bottom: 0; z-index: 2; background: var(--card); padding-block: 6px calc(8px + env(safe-area-inset-bottom)); }
+@media (max-width: 600px) {
+  .end-row { grid-template-columns: 84px 46px minmax(0, 1fr); gap: 4px 8px; }
+  .end-field { font-size: 21px; }
+}

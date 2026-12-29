@@ -101,9 +101,9 @@ describe.each(loaded.filter(([, , l]) => l.sentences?.length))("lesson %s senten
     expect(unknown).toEqual([]);
   });
 
-  it("has nikud on every Hebrew word, so it is read aloud right", () => {
+  it("has nikud on every Hebrew word (digits aside), so it is read aloud right", () => {
     const bare = sentences.flatMap((s) => s.hebrew.split(/[\s/()?,]+/)
-      .filter((w) => w && !/[\u05B0-\u05BC]/.test(w)).map((w) => `${s.id}: ${w}`));
+      .filter((w) => /[\u05D0-\u05EA]/.test(w) && !/[\u05B0-\u05BC]/.test(w)).map((w) => `${s.id}: ${w}`));
     expect(bare).toEqual([]);
   });
 
@@ -125,7 +125,9 @@ describe.each(loaded.filter(([, , l]) => l.sentences?.length))("lesson %s senten
     }
   });
 
-  it("has a clip for every answer, and no clip without an answer", () => {
+  // As for words: a lesson with no sentence clips yet is skipped; once it has any, every answer needs one.
+  const hasClips = sentenceClipFiles.some((f) => f.includes(`/libs/lessons/${lesson.id}/`));
+  it.runIf(hasClips)("has a clip for every answer, and no clip without an answer", () => {
     const missing = sentences.flatMap((s) => s.answers.filter((a) => !a.audio).map((a) => `${s.id} ${a.latin}`));
     expect(missing).toEqual([]);
     const names = new Set(sentences.flatMap((s) => s.answers.map((_, i) => (i ? `${s.id}-${i + 1}` : s.id))));
@@ -135,4 +137,56 @@ describe.each(loaded.filter(([, , l]) => l.sentences?.length))("lesson %s senten
       .filter((n) => !names.has(n));
     expect(orphans).toEqual([]);
   });
+});
+
+// Ending tables (הטיות): only lessons that have them
+describe.each(loaded.filter(([, , l]) => l.endings))("lesson %s endings", (_, entry, lesson) => {
+  const { persons, nouns } = lesson.endings!;
+
+  it("says so in its catalog entry (meta.ts hasEndings), so the tab shows", () => {
+    expect(entry.hasEndings).toBe(true);
+  });
+
+  it("has a form of every noun for every person, which is also a sentence", () => {
+    const ids = new Set(lesson.sentences?.map((s) => s.id));
+    for (const n of nouns) {
+      expect(Object.keys(n.forms), n.id).toEqual(persons.map((p) => p.id));
+      for (const p of persons) expect(ids).toContain(`${n.id}-${p.id}`);
+    }
+  });
+
+  it("ends every form with the person's ending", () => {
+    // without dagesh: the noun's own dagesh (כְּתַאבּ) sits among the ending's points
+    const plain = (text: string) => text.replace(/\u05BC/g, "");
+    const wrong = nouns.flatMap((n) => persons.flatMap((p) => n.forms[p.id]
+      .filter((a) => !plain(a.hebrew_letters).endsWith(plain(p.ending)))
+      .map((a) => `${n.id}-${p.id}: ${a.hebrew_letters}`)));
+    expect(wrong).toEqual([]);
+  });
+
+  it("writes the forms the teacher's slides give", () => {
+    const form = (noun: string, person: string) => nouns.find((n) => n.id === noun)!.forms[person][0].hebrew_letters;
+    expect(persons.map((p) => form("beit", p.id)))
+      .toEqual(["בֶּיתִי", "בֶּיתַכּ", "בֶּיתֶכּ", "בֶּיתוֹ", "בֶּיתְהַא", "בֶּיתְנַא", "בֶּיתְכֹּם", "בֶּיתְהֹם"]);
+    expect(form("ktab", "he")).toBe("כְּתַאבּוֹ");
+    expect(form("tasrih", "she")).toBe("תַצְרִיחְהַא");
+    expect(form("sayyara", "we")).toBe("סַיַארֶתְנַא");
+    expect(form("jamaa", "we")).toBe("גַ׳מַאעֶתְנַא");
+  });
+});
+
+it("lesson 3 has every number of the slides' exercise as a word card", async () => {
+  const lesson3 = loaded.find(([id]) => id === "lesson3")![2];
+  expect(lesson3.words.filter((w) => w.topic === "exercise").map((w) => w.hebrew.replace(",", ""))).toEqual(
+    ("23 54 76 99 14 123 214 345 115 983 871 1012 1021 1121 1432 1500 1501 1510 2013 2021 2500 3542 6052 "
+      + "10456 10981 20001 123456").split(" "));
+});
+
+it("lesson 3 has everything on the two practice sheets", async () => {
+  const lesson3 = loaded.find(([id]) => id === "lesson3")![2];
+  const numbers = "1 2 4 6 8 11 14 18 21 23 27 34 36 48 49 99 100 107 114 121 136 147 174 200 209 290 299 1000 1437".split(" ");
+  expect(lesson3.sentences!.filter((s) => s.set === "num-sheet").map((s) => s.hebrew)).toEqual(numbers);
+  expect(lesson3.words.filter((w) => w.topic === "num-sheet").map((w) => w.hebrew)).toEqual(numbers);
+  expect(lesson3.endings!.nouns.filter((n) => n.set === "sheet").map((n) => n.id)).toEqual(
+    ["mahal", "tariq", "amud", "doctor", "matam", "mudir", "makhzan", "ibn", "bint", "dawle", "karye", "madrase", "hanafiye", "jid", "jidde"]);
 });
