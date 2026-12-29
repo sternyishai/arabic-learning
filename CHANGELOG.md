@@ -1,3 +1,9 @@
+# [1.22.0](https://github.com/sternyishai/arabic-learning/compare/v1.21.0...v1.22.0) (2026-12-29)
+
+### Features
+
+* **sentences:** hands-free mode and nikud on the Hebrew sentences ([7abb864](https://github.com/sternyishai/arabic-learning/commit/7abb864d87b11543042396f544e35b6a590f59c1))
+
 # [1.21.0](https://github.com/sternyishai/arabic-learning/compare/v1.20.0...v1.21.0) (2026-12-29)
 
 ### Bug Fixes
