@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Word } from "@arabic/lesson-types";
-import { currentWord, drawWord, goToStep, growPool, newRound, nextWord, poolOf, type DrawOptions, type Round } from "./round";
+import { currentPosition, currentWord, drawWord, goToStep, growPool, newRound, nextWord, poolOf, type DrawOptions, type Round } from "./round";
 
 const word = (id: string): Word => ({
   id, topic: "t", hebrew: id, singular: { hebrew_letters: id, arabic: id, latin: id }, plural: null,
@@ -53,9 +53,24 @@ describe("going back", () => {
   });
 
   it("restores the direction the word was asked in", () => {
-    const r = { ...play(newRound(), 2), steps: [{ word: words[0], reverse: true }, { word: words[1], reverse: false }] };
+    const r = { ...play(newRound(), 2), steps: [{ word: words[0], reverse: true, position: 1 }, { word: words[1], reverse: false, position: 2 }] };
     expect(goToStep(r, 0).mixReverse).toBe(true);
     expect(goToStep(r, 1).mixReverse).toBe(false);
+  });
+
+  it("moves the counter back and forward with the word", () => {
+    const three = play(newRound(), 3);
+    expect(currentPosition(three)).toBe(3);
+    const back = goToStep(three, 1);
+    expect(currentPosition(back)).toBe(2);
+    expect(currentPosition(play(back, 1))).toBe(3);
+    expect(currentPosition(play(back, 2))).toBe(4);
+  });
+
+  it("shows the last number of the previous round when going back into it", () => {
+    const r = play(newRound(), words.length + 1);
+    expect(currentPosition(r)).toBe(1);
+    expect(currentPosition(goToStep(r, r.at - 1))).toBe(words.length);
   });
 
   it("stays put before the first word", () => {

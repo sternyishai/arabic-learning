@@ -67,7 +67,7 @@ export function PracticePage() {
   };
 
   const {
-    word, turn, reverse, activeCount, seenCount, next, previous, redrawDirection,
+    word, turn, reverse, activeCount, position, next, previous, redrawDirection,
     buildUp, toggleBuildUp, offerMore, addMore, declineMore, handsFreeToggled,
   } = usePracticeWords({ words, topic, progress, plural, direction: dirMode, handsFree, onWordChange: resetAttempt });
   const showPlural = plural && !!word?.plural;
@@ -187,7 +187,7 @@ export function PracticePage() {
       <div className="card">
         <div className="prompt">
           <div className="label">{t(reverse ? (showPlural ? "what_means_plural" : "what_means") : (showPlural ? "how_say_plural" : "how_say"))}</div>
-          {activeCount > 0 && <div className="round">{seenCount} / {activeCount}</div>}
+          {activeCount > 0 && <div className="round">{position} / {activeCount}</div>}
           {reverse ? (
             <div className="prompt-ar">
               <div className="ar" lang="ar">

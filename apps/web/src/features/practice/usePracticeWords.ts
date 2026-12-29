@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { Word } from "@arabic/lesson-types";
 import type { Progress } from "../../shared/progress";
 import { loadBuildUp, saveBuildUp } from "./handsFree";
-import { currentWord, drawReverse, drawWord, goToStep, growPool, newRound, nextWord, poolOf, type Direction, type Round } from "./round";
+import { currentPosition, currentWord, drawReverse, drawWord, goToStep, growPool, newRound, nextWord, poolOf, type Direction, type Round } from "./round";
 
 /** The word on screen and moving between words. The rules themselves are in round.ts. */
 export function usePracticeWords({ words, topic, progress, plural, direction, handsFree, onWordChange }: {
@@ -40,9 +40,9 @@ export function usePracticeWords({ words, topic, progress, plural, direction, ha
     /** Changes on every move, even when the same word comes again */
     turn: round.turn,
     reverse: direction === "ar" || (direction === "mix" && round.mixReverse),
-    /** Words in play now, and how many of them this round has shown */
+    /** Words in play now, and the number of the word on screen among them */
     activeCount: active.length,
-    seenCount: Math.min(round.seen.size, active.length),
+    position: Math.min(currentPosition(round), active.length),
     next: () => show(nextWord(round, { pool: active, progress, plural, direction, skipId: word?.id, canGrow: canAddMore })),
     previous: round.at > 0 ? () => show(goToStep(round, round.at - 1)) : null,
     /** Mixed mode was just turned on: draw a direction for the word on screen */

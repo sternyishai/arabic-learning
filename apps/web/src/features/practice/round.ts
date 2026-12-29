@@ -8,8 +8,14 @@ import { BUILD_START, BUILD_STEP } from "./handsFree";
 /** he: Hebrew → Arabic, ar: Arabic → Hebrew, mix: each word goes one way or the other at random */
 export type Direction = "he" | "ar" | "mix";
 
-/** A word that was shown, and which way it was asked in mixed mode */
-export interface TrailStep { word: Word; reverse: boolean }
+/** A word that was shown */
+export interface TrailStep {
+  word: Word;
+  /** Which way it was asked in mixed mode */
+  reverse: boolean;
+  /** Its number in the round, from 1: the counter goes back with the word */
+  position: number;
+}
 
 export interface Round {
   /** The words shown so far and where we are in them, for going back (and forward again) */
@@ -46,6 +52,9 @@ export const newRound = (turn = 0): Round => ({
 
 export const currentWord = (r: Round): Word | null => r.steps[r.at]?.word ?? null;
 
+/** The number of the word on screen in its round (0 when there is no word) */
+export const currentPosition = (r: Round): number => r.steps[r.at]?.position ?? 0;
+
 /** The words in play: in build-up, only the first `size` of the round's words */
 export const poolOf = (words: Word[], size: number, buildUp: boolean) => (buildUp ? words.slice(0, size) : words);
 
@@ -57,11 +66,12 @@ export function drawWord(r: Round, { pool, progress, plural, direction, skipId, 
   if (!word) return { ...next, at: r.steps.length - 1 };
   // a word that was already seen means the round is over and a new one starts with it
   const roundOver = r.seen.has(word.id);
+  const seen = roundOver ? new Set([word.id]) : new Set(r.seen).add(word.id);
   return {
     ...next,
-    steps: [...r.steps, { word, reverse }],
+    steps: [...r.steps, { word, reverse, position: seen.size }],
     at: r.steps.length,
-    seen: roundOver ? new Set([word.id]) : new Set(r.seen).add(word.id),
+    seen,
     askMore: r.askMore || (roundOver && !!canGrow),
   };
 }
