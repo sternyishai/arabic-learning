@@ -1,3 +1,9 @@
+## [1.23.1](https://github.com/sternyishai/arabic-learning/compare/v1.23.0...v1.23.1) (2026-12-29)
+
+### Bug Fixes
+
+* **styles:** adjust margin and padding for answer and hidden-answer elements ([3cad1c7](https://github.com/sternyishai/arabic-learning/commit/3cad1c7d36f9132ca38c951377148e6840d0e460))
+
 # [1.23.0](https://github.com/sternyishai/arabic-learning/compare/v1.22.0...v1.23.0) (2026-12-29)
 
 ### Features
