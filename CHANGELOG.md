@@ -1,3 +1,9 @@
+# [1.25.0](https://github.com/sternyishai/arabic-learning/compare/v1.24.0...v1.25.0) (2026-12-29)
+
+### Features
+
+* **lessons:** remove ordinals, "time" phrases and short numbers from lesson 3 ([379263f](https://github.com/sternyishai/arabic-learning/commit/379263fb022453ef055866c3e01b54f73e69f2ce))
+
 # [1.24.0](https://github.com/sternyishai/arabic-learning/compare/v1.23.1...v1.24.0) (2026-12-29)
 
 ### Features
