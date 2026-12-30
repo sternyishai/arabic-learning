@@ -1,3 +1,9 @@
+# [1.26.0](https://github.com/sternyishai/arabic-learning/compare/v1.25.0...v1.26.0) (2026-12-30)
+
+### Features
+
+* **lessons:** add word recordings for lesson 3 security vocabulary ([a9e0e87](https://github.com/sternyishai/arabic-learning/commit/a9e0e8737e8ff9c34b7b863258b3f5b171cb9514))
+
 # [1.25.0](https://github.com/sternyishai/arabic-learning/compare/v1.24.0...v1.25.0) (2026-12-29)
 
 ### Features
