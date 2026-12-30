@@ -13,6 +13,12 @@ const KNOWN_MISSING_CLIPS: Record<string, string[]> = {
     "landscape-06 maidan", // the recording says دوار; the PDF's ميدان has no clip
     "landscape-09-pl", "more-04",
   ],
+  lesson3: ["weapons-08", "people-07"],
+};
+
+// Topics with no recordings at all yet. Remove a topic once its clips are in audio/words/.
+const UNRECORDED_TOPICS: Record<string, string[]> = {
+  lesson3: ["nouns", "adjectives", "numbers", "big", "exercise", "num-sheet"],
 };
 
 // The catalog loads lessons lazily; the tests load all of them up front.
@@ -51,10 +57,11 @@ describe.each(loaded)("lesson %s", (_, entry, lesson) => {
   });
 
   // A lesson whose word clips have not been cut yet (no audio/words/ files) is skipped;
-  // once it has any, every form needs one.
+  // once it has any, every form needs one, except in UNRECORDED_TOPICS.
   const hasClips = clipFiles.some((f) => f.includes(`/libs/lessons/${lesson.id}/`));
   it.runIf(hasClips)("has a teacher clip for every singular and plural form", () => {
-    const missing = lesson.words.flatMap((w) => [
+    const recorded = lesson.words.filter((w) => !UNRECORDED_TOPICS[lesson.id]?.includes(w.topic));
+    const missing = recorded.flatMap((w) => [
       ...(w.singular.audio ? [] : [w.id]),
       ...(w.plural && !w.plural.audio ? [`${w.id}-pl`] : []),
       ...[w.singular, w.plural].flatMap((f) => (f?.also ?? []).filter((a) => !a.audio).map((a) => `${w.id} ${a.latin}`)),
